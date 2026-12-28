@@ -16,7 +16,7 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#home"><img src="assets/walvers-mark.svg" alt=""><span>WALVERS<span class="brand-light"> HUB</span></span></a>
-    <nav class="desktop-nav"><a class="active" href="#home">Home</a><a href="#database">Database</a><a href="#planner">Build planner</a><a href="#guides">Guides</a></nav>
+    <nav class="desktop-nav"><a class="active" href="#home">Home</a><a href="#database">Database</a><a href="#planner">Build planner</a><a href="#sea-tools">Progression</a><a href="#guides">Guides</a></nav>
     <a class="discord-btn" href="https://dc.gg/walvers" target="_blank" rel="noopener"> <span class="discord-dot">◉</span> Support server <span class="external">↗</span></a>
   </header>
 
@@ -63,7 +63,22 @@
       </div>
     </section>
 
-    <section class="section guides-section" id="guides">
+
+    <section class="section sea-tools" id="sea-tools">
+      <div class="section-head"><div><div class="eyebrow">PROGRESSION CONTROL ROOM</div><h2>Your sea, your <span>next move.</span></h2><p>Switch seas to see relevant progression goals, unlock routes, and event preparation.</p></div><span class="section-index">04 / PROGRESSION</span></div>
+      <div class="sea-switch" role="tablist" aria-label="Choose your sea">
+        <button class="sea-tab active" data-sea="First Sea" role="tab" aria-selected="true">01 · First Sea</button>
+        <button class="sea-tab" data-sea="Second Sea" role="tab" aria-selected="false">02 · Second Sea</button>
+        <button class="sea-tab" data-sea="Third Sea" role="tab" aria-selected="false">03 · Third Sea</button>
+      </div>
+      <div class="sea-dashboard"><div class="sea-overview"><span class="sea-kicker" id="seaKicker">BEGINNER ROUTE</span><h3 id="seaTitle">Start your journey.</h3><p id="seaDescription">Learn the controls, build your first setup, and work through the early island progression.</p><div class="sea-progress"><div><span>YOUR CHECKLIST</span><b id="progressText">0 / 5 completed</b></div><div class="progress-track"><i id="progressBar"></i></div></div></div><div class="task-list" id="seaTasks"></div></div>
+      <div class="tracker-grid">
+        <article class="tracker-card"><div class="tracker-symbol">❄</div><div class="tracker-tag">THIRD SEA · SEA EVENT</div><h3>Leviathan prep tracker</h3><p>Keep track of preparation and coordination. This is a manual checklist, not an automated event finder.</p><div class="check-stack" id="leviTasks"></div></article>
+        <article class="tracker-card"><div class="tracker-symbol">♜</div><div class="tracker-tag">RACE PROGRESSION</div><h3>Race V3 / V4 roadmap</h3><p>Record the requirements and milestones you have completed. Check current in-game requirements as updates may change them.</p><div class="check-stack" id="raceTasks"></div></article>
+        <article class="tracker-card"><div class="tracker-symbol">⚔</div><div class="tracker-tag">MASTERY & UNLOCKS</div><h3>Mastery & fighting styles</h3><p>Plan which mastery or unlock goal you want to work on next.</p><label class="tracker-label">Current goal<select id="masteryGoal"><option>Level a fruit mastery</option><option>Level a sword mastery</option><option>Unlock a fighting style</option><option>Prepare materials for an upgrade</option></select></label><label class="tracker-label">Target mastery<input id="masteryTarget" type="number" min="1" max="600" value="300"></label><p class="tracker-hint" id="masteryHint">Set a goal and keep your progress in your browser.</p></article>
+      </div>
+    </section>
+\n    <section class="section guides-section" id="guides">
       <div class="section-head"><div><div class="eyebrow">FIND YOUR WAY</div><h2>Guides for every <span>sea.</span></h2><p>Quick orientation for your journey through the three seas.</p></div><span class="section-index">03 / GUIDES</span></div>
       <div class="guide-grid">
         <article class="guide-card sea-one"><div class="guide-top"><span>01</span><span>BEGINNER</span></div><div class="sea-orb">Ⅰ</div><h3>First Sea</h3><p>Learn the basics, explore starter islands, and build your first loadout.</p><a href="https://blox-fruits.fandom.com/wiki/First_Sea" target="_blank" rel="noopener">Explore First Sea wiki ↗</a></article>
