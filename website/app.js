@@ -55,3 +55,25 @@ document.querySelector("#copyBuild").addEventListener("click",async()=>{
  catch{status.textContent="Clipboard unavailable. You can copy the build details from the preview.";}
 });
 render();
+const seaPlans={
+ "First Sea":{kicker:"BEGINNER ROUTE",title:"Start your journey.",description:"Learn the controls, build your first setup, and work through early island progression.",tasks:["Learn combat, dash, and movement controls","Choose a fruit that suits your play style","Complete quests and explore each island","Save Beli and fragments for future progression","Prepare for the level requirement to enter Second Sea"]},
+ "Second Sea":{kicker:"MID-GAME ROUTE",title:"Build your power.",description:"Explore the Second Sea, unlock key systems, and prepare for harder bosses and raids.",tasks:["Unlock the Second Sea and explore the main islands","Work toward a useful fighting style upgrade","Learn raid and awakening requirements","Check accessory and sword unlock routes","Prepare the level requirement and travel route for Third Sea"]},
+ "Third Sea":{kicker:"ENDGAME ROUTE",title:"Master the endgame.",description:"Organize your endgame goals: advanced races, sea events, bosses, and mastery builds.",tasks:["Review Race V3 and V4 prerequisites","Prepare a crew and equipment for sea events","Track Leviathan preparation and materials","Plan boss unlocks including rip_indra","Set a mastery goal for your main build"]}
+};
+let activeSea="First Sea";
+const seaTasks=document.querySelector("#seaTasks");
+function renderSea(){
+ const plan=seaPlans[activeSea];document.querySelector("#seaKicker").textContent=plan.kicker;document.querySelector("#seaTitle").textContent=plan.title;document.querySelector("#seaDescription").textContent=plan.description;
+ seaTasks.innerHTML=plan.tasks.map((task,i)=>{const key="walvers-sea-"+activeSea+"-"+i,done=localStorage.getItem(key)==="1";return `<label class="task-row ${done?"done":""}"><input type="checkbox" data-sea-task="${i}" ${done?"checked":""}><span>${task}</span></label>`}).join("");updateSeaProgress();
+}
+function updateSeaProgress(){const boxes=[...seaTasks.querySelectorAll("input")],done=boxes.filter(x=>x.checked).length;document.querySelector("#progressText").textContent=done+" / "+boxes.length+" completed";document.querySelector("#progressBar").style.width=(done/Math.max(1,boxes.length)*100)+"%";}
+document.querySelectorAll(".sea-tab").forEach(btn=>btn.addEventListener("click",()=>{activeSea=btn.dataset.sea;document.querySelectorAll(".sea-tab").forEach(b=>{const on=b===btn;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});renderSea();}));
+seaTasks.addEventListener("change",e=>{if(!e.target.matches("[data-sea-task]"))return;localStorage.setItem("walvers-sea-"+activeSea+"-"+e.target.dataset.seaTask,e.target.checked?"1":"0");e.target.closest(".task-row").classList.toggle("done",e.target.checked);updateSeaProgress();});
+function makeChecks(id,items,prefix){const el=document.getElementById(id);el.innerHTML=items.map((label,i)=>{const key="walvers-"+prefix+"-"+i,done=localStorage.getItem(key)==="1";return `<label><input type="checkbox" data-check-key="${key}" ${done?"checked":""}><span>${label}</span></label>`}).join("");}
+makeChecks("leviTasks",["Reach the appropriate sea and progression stage","Review current Leviathan event requirements","Coordinate a crew and designated roles","Prepare boats, equipment, and supplies","Track scales and related upgrade materials"],"levi");
+makeChecks("raceTasks",["Review current Race V3 unlock requirements","Complete the required race quest and boss steps","Gather the required currency and materials","Review Race V4 puzzle and trial prerequisites","Coordinate trial timing with eligible players"],"race");
+document.querySelectorAll("[data-check-key]").forEach(box=>box.addEventListener("change",()=>localStorage.setItem(box.dataset.checkKey,box.checked?"1":"0")));
+const masteryGoal=document.querySelector("#masteryGoal"),masteryTarget=document.querySelector("#masteryTarget"),masteryHint=document.querySelector("#masteryHint");
+function updateMastery(){masteryHint.textContent="Goal saved locally: "+masteryGoal.value+" · Target: "+masteryTarget.value+" mastery. Track actual progress in-game.";}
+[masteryGoal,masteryTarget].forEach(el=>el.addEventListener("change",updateMastery));
+renderSea();updateMastery();
