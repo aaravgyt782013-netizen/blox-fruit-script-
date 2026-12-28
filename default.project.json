@@ -1,0 +1,18 @@
+{
+  "name": "LightCore",
+  "tree": {
+    "$className": "DataModel",
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "LightCore": {
+          "$path": "src/LightCore.lua"
+        },
+        "DemoPanel": {
+          "$path": "src/DemoPanel.client.lua"
+        }
+      }
+    }
+  }
+}
