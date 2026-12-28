@@ -2,56 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090b">
-  <meta name="description" content="A clean hub for Roblox game guides, Studio utilities and community resources.">
-  <title>NO-LAG — Roblox tools & game hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7048f5">
+  <meta name="description" content="Walvers Hub — Blox Fruits guides, fruit database, build planner and community resources.">
+  <title>Walvers Hub — Blox Fruits Companion</title>
+  <link rel="icon" href="assets/walvers-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav wrap">
-    <a class="brand" href="#"><span class="brand-mark">N</span> NO-LAG</a>
-    <nav><a href="#home">Home</a><a href="#games">Games</a></nav>
-    <a class="button light small" href="#community">◉ Join the Discord</a>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><img src="assets/walvers-mark.svg" alt=""><span>WALVERS<span class="brand-light"> HUB</span></span></a>
+    <nav class="desktop-nav"><a class="active" href="#home">Home</a><a href="#database">Database</a><a href="#planner">Build planner</a><a href="#guides">Guides</a></nav>
+    <a class="discord-btn" href="https://dc.gg/walvers" target="_blank" rel="noopener"> <span class="discord-dot">◉</span> Support server <span class="external">↗</span></a>
   </header>
 
-  <main>
-    <section class="hero wrap" id="home">
+  <main id="home">
+    <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow">ROBLOX COMMUNITY • TOOLS • GUIDES</div>
-        <h1>Roblox tools<br><span>without the lag.</span></h1>
-        <p>A clean hub for supported games, useful Roblox Studio utilities and community resources. Explore what's available and build smarter.</p>
-        <div class="copybar"><code>-- Explore tools and game resources</code><button id="copyButton" aria-label="Copy text">Copy</button></div>
-        <div class="actions"><a class="button light" href="#community">◉ Join the Discord</a><a class="button dark" href="#games">Explore games</a></div>
-        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        <div class="pill"><span class="pulse"></span> THE COMMUNITY COMPANION</div>
+        <h1>YOUR NEXT<br><span>ADVENTURE</span><br>STARTS HERE.</h1>
+        <p class="hero-desc">Your Blox Fruits companion for discovering fruits, planning builds, and finding your next quest. Everything you need, in one place.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#database">Explore the hub <span>↗</span></a><a class="secondary-btn" href="https://dc.gg/walvers" target="_blank" rel="noopener">Join our Discord</a></div>
+        <div class="hero-stats"><div><b>3</b><span>Seas to explore</span></div><i></i><div><b>∞</b><span>Ways to build</span></div><i></i><div><b>1</b><span>Community</span></div></div>
       </div>
-      <div class="hero-art" aria-label="Abstract pixel-style N artwork"><div class="pixel-grid"></div><div class="orb">N</div><span class="art-caption">NO-LAG / HUB</span></div>
+      <div class="hero-visual"><img class="banner-art" src="assets/walvers-banner.svg" alt="Walvers Hub purple banner and mascot"><div class="floating-chip chip-top"><span class="chip-icon">✦</span> DISCOVER</div><div class="floating-chip chip-bottom"><span class="online-dot"></span> COMMUNITY ONLINE</div></div>
     </section>
 
-    <section class="games wrap" id="games">
-      <div class="section-heading"><div><h2>Supported games<span>.</span></h2><p>Browse game hubs and community guides.</p></div><span class="count">01 — 06</span></div>
-      <div class="game-grid">
-        <a class="game-card" href="#game-info"><div class="game-art art-egg"><b>STEAL AN EGG</b><span>GAME HUB</span></div><strong>Steal an Egg</strong><small>Game information</small></a>
-        <a class="game-card" href="#game-info"><div class="game-art art-pet"><b>RIDE A PET</b><span>GAME HUB</span></div><strong>Ride a Pet</strong><small>Game information</small></a>
-        <a class="game-card" href="#game-info"><div class="game-art art-fruit"><b>BLOX FRUITS</b><span>GAME HUB</span></div><strong>Blox Fruits</strong><small>Guides & resources</small></a>
-        <a class="game-card" href="#game-info"><div class="game-art art-mystery"><b>MURDER MYSTERY 2</b><span>GAME HUB</span></div><strong>Murder Mystery 2</strong><small>Game information</small></a>
-        <a class="game-card" href="#game-info"><div class="game-art art-forge"><b>THE FORGE</b><span>GAME HUB</span></div><strong>The Forge</strong><small>Game information</small></a>
-        <a class="game-card" href="#game-info"><div class="game-art art-anime"><b>ANIME PIXEL LEGENDS</b><span>GAME HUB</span></div><strong>Anime Pixel Legends</strong><small>Game information</small></a>
-        <a class="game-card" href="#game-info"><div class="game-art art-wings"><b>GROW WINGS</b><span>GAME HUB</span></div><strong>Grow Wings</strong><small>Game information</small></a>
-        <a class="game-card request-card" href="mailto:requests@example.com?subject=Game%20request"><div class="plus">＋</div><strong>Request a game</strong><small>Suggest the next addition</small></a>
+    <section class="quick-grid" aria-label="Hub sections">
+      <a class="quick-card" href="#database"><span class="quick-icon">◈</span><span><b>Fruit database</b><small>Explore abilities and details</small></span><span class="arrow">↗</span></a>
+      <a class="quick-card" href="#planner"><span class="quick-icon">⌘</span><span><b>Build planner</b><small>Plan stats and loadouts</small></span><span class="arrow">↗</span></a>
+      <a class="quick-card" href="#guides"><span class="quick-icon">▤</span><span><b>Quest guides</b><small>Find your next destination</small></span><span class="arrow">↗</span></a>
+    </section>
+
+    <section class="section" id="database">
+      <div class="section-head"><div><div class="eyebrow">KNOW YOUR LOADOUT</div><h2>Explore the <span>database.</span></h2><p>Search the starter catalogue and save the entries you want to revisit.</p></div><span class="section-index">01 / DATABASE</span></div>
+      <div class="database-panel">
+        <div class="db-toolbar"><div class="tabs" role="tablist" aria-label="Database category"><button class="tab active" data-category="Fruits" role="tab" aria-selected="true">Fruits</button><button class="tab" data-category="Swords" role="tab" aria-selected="false">Swords</button><button class="tab" data-category="Fighting Styles" role="tab" aria-selected="false">Fighting styles</button><button class="tab" data-category="Accessories" role="tab" aria-selected="false">Accessories</button></div><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search the database…" autocomplete="off"></label></div>
+        <div class="filter-row"><span id="resultCount">FRUITS · 8 ENTRIES</span><button id="favoritesToggle" class="favorites-toggle" aria-pressed="false">♡ Saved only</button></div>
+        <div class="entry-grid" id="entryGrid" aria-live="polite"></div>
+      </div>
+      <p class="data-note">Catalogue is a starter reference and may not include every current game update. Verify in-game values before making trade or build decisions.</p>
+    </section>
+
+    <section class="section planner-section" id="planner">
+      <div class="section-head"><div><div class="eyebrow">MAKE A GAME PLAN</div><h2>Build your <span>loadout.</span></h2><p>Experiment with a build outline and copy it for your notes.</p></div><span class="section-index">02 / PLANNER</span></div>
+      <div class="planner">
+        <div class="planner-form">
+          <label>Play style<select id="playStyle"><option>PvP / Combo</option><option>Grinding</option><option>Boss hunting</option><option>Balanced</option></select></label>
+          <label>Fruit<select id="buildFruit"><option>Light</option><option>Buddha</option><option>Portal</option><option>Ice</option><option>Flame</option><option>Dragon</option><option>Control</option><option>Other / undecided</option></select></label>
+          <label>Fighting style<select id="buildStyle"><option>Water Kung Fu</option><option>Superhuman</option><option>Sharkman Karate</option><option>Death Step</option><option>Electric Claw</option><option>Godhuman</option><option>Other / undecided</option></select></label>
+          <label>Sword<select id="buildSword"><option>Shark Anchor</option><option>Dark Blade</option><option>True Triple Katana</option><option>Rengoku</option><option>Spikey Trident</option><option>Other / undecided</option></select></label>
+          <label>Stat focus<select id="statFocus"><option>Melee + Defense + Fruit</option><option>Melee + Defense + Sword</option><option>Melee + Defense + Gun</option><option>Balanced experiment</option></select></label>
+          <button class="primary-btn copy-build" id="copyBuild">Copy build notes <span>⧉</span></button><p id="buildStatus" class="status" aria-live="polite"></p>
+        </div>
+        <div class="build-preview"><div class="preview-top"><span>YOUR LOADOUT</span><span class="preview-live"><i></i> EDITING</span></div><div class="preview-emblem">✦</div><h3 id="previewStyle">PvP / Combo</h3><p>A starting point for your next adventure.</p><div class="preview-list"><div><span>FRUIT</span><b id="previewFruit">Light</b></div><div><span>FIGHTING STYLE</span><b id="previewFighting">Water Kung Fu</b></div><div><span>SWORD</span><b id="previewSword">Shark Anchor</b></div><div><span>STAT FOCUS</span><b id="previewStats">Melee + Defense + Fruit</b></div></div><small>Personal planning tool · Not connected to your Roblox account</small></div>
       </div>
     </section>
 
-    <section class="community wrap" id="community">
-      <div><div class="eyebrow">THE COMMUNITY</div><h2>Build, share, and<br><span>level up together.</span></h2><p>Join the community to share ideas and request new game guides.</p><a class="button light" href="#" aria-label="Discord invite placeholder">◉ Join the Discord</a></div>
-      <div class="community-pattern" aria-hidden="true"></div>
+    <section class="section guides-section" id="guides">
+      <div class="section-head"><div><div class="eyebrow">FIND YOUR WAY</div><h2>Guides for every <span>sea.</span></h2><p>Quick orientation for your journey through the three seas.</p></div><span class="section-index">03 / GUIDES</span></div>
+      <div class="guide-grid">
+        <article class="guide-card sea-one"><div class="guide-top"><span>01</span><span>BEGINNER</span></div><div class="sea-orb">Ⅰ</div><h3>First Sea</h3><p>Learn the basics, explore starter islands, and build your first loadout.</p><a href="https://blox-fruits.fandom.com/wiki/First_Sea" target="_blank" rel="noopener">Explore First Sea wiki ↗</a></article>
+        <article class="guide-card sea-two"><div class="guide-top"><span>02</span><span>INTERMEDIATE</span></div><div class="sea-orb">Ⅱ</div><h3>Second Sea</h3><p>Discover new islands, unlock progression systems, and refine your build.</p><a href="https://blox-fruits.fandom.com/wiki/Second_Sea" target="_blank" rel="noopener">Explore Second Sea wiki ↗</a></article>
+        <article class="guide-card sea-three"><div class="guide-top"><span>03</span><span>ADVANCED</span></div><div class="sea-orb">Ⅲ</div><h3>Third Sea</h3><p>Prepare for late-game challenges, raids, bosses, and endgame goals.</p><a href="https://blox-fruits.fandom.com/wiki/Third_Sea" target="_blank" rel="noopener">Explore Third Sea wiki ↗</a></article>
+      </div>
     </section>
-    <section class="info wrap" id="game-info"><h2>Useful resources. Clear and simple.</h2><p>This starter site is for game information, community links and legitimate Roblox Studio utilities. It does not run third-party code.</p></section>
+
+    <section class="community-banner"><div class="community-mark"><img src="assets/walvers-mark.svg" alt=""></div><div><div class="eyebrow">BETTER TOGETHER</div><h2>Find your crew.</h2><p>Get support, share suggestions, and keep up with the Walvers Hub community.</p></div><a class="primary-btn" href="https://dc.gg/walvers" target="_blank" rel="noopener">Join support server <span>↗</span></a></section>
   </main>
-  <footer class="wrap"><span>© 2026 NO-LAG HUB</span><span>Made for the Roblox community</span></footer>
+  <footer><a class="brand footer-brand" href="#home"><img src="assets/walvers-mark.svg" alt=""><span>WALVERS<span class="brand-light"> HUB</span></span></a><span>Fan-made companion · Not affiliated with Roblox or the Blox Fruits developers.</span><a href="https://dc.gg/walvers" target="_blank" rel="noopener">Support ↗</a></footer>
   <script src="app.js"></script>
 </body>
 </html>
