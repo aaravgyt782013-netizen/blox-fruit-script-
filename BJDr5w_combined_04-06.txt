@@ -1,0 +1,1322 @@
+if v194 and huge and huge < getdis(p52) then
+pcall(function()
+if _G.TweenCache then
+_G.TweenCache:Cancel()
+end
+end)
+
+local ok = not (typeof(v194) == "Vector3" and v194.X == 3024.1709 and v194.Y == 2280.69434 and v194.Z == -7325.12793)
+
+if not ok then
+ok = not (ReplicatedStorage.Remotes.CommF_:InvokeServer("RaceV4Progress", "Check") >= 2)
+end
+
+if ok then
+if huge < getdis(p52) then
+ReplicatedStorage.Remotes.CommF_:InvokeServer("requestEntrance", typeof(v194) == "Vector3" and v194 or v194.Position)
+wait(1)
+end
+else
+totopofgreattree()
+wait(1)
+end
+end
+end
+_tp = function(p53)
+local cFrame3
+
+if typeof(p53) == "Vector3" then
+cFrame3 = CFrame.new(p53)
+elseif typeof(p53) == "CFrame" then
+cFrame3 = p53
+else
+cFrame3 = p53 and p53.CFrame
+end
+
+if not cFrame3 then
+return
+end
+
+if not plr.Character or not plr.Character:FindFirstChild("HumanoidRootPart") then
+return
+end
+
+local HumanoidRootPart = plr.Character.HumanoidRootPart
+
+getgenv().OnFarm = false
+pcall(function()
+if CanBypassTeleport(cFrame3) then
+BypassTP(cFrame3)
+task.wait(0.5)
+end
+end)
+pcall(function()
+requestentrance(p53)
+end)
+
+if sea3 then
+if getdis(cFrame3.Position, cFrame.Position) < 2000 then
+local HumanoidRootPart2 = plr.Character.HumanoidRootPart
+
+if math.abs(cFrame.Position.Y - HumanoidRootPart2.CFrame.Y) > 1000 then
+repeat
+task.wait()
+old_tp(cFrame2)
+
+if getdis(cFrame2) < 10 then
+local Net = ReplicatedStorage.Modules.Net
+
+Net["RF/SubmarineWorkerSpeak"]:InvokeServer("AskKilledTikiBoss")
+task.wait(0.5)
+Net["RF/SubmarineWorkerSpeak"]:InvokeServer("TravelToSubmergedIsland")
+end
+until getdis(cFrame3.Position) < 2000
+
+task.wait(0.6)
+pcall(function()
+if HumanoidRootPart2:FindFirstChild("BodyClip") then
+HumanoidRootPart2.BodyClip:Destroy()
+end
+end)
+end
+end
+end
+
+local Magnitude = (cFrame3.Position - HumanoidRootPart.Position).Magnitude
+local tweenInfo = TweenInfo.new(Magnitude / (Magnitude <= 15 and (getgenv().TweenSpeedNear or 180) or getgenv().TweenSpeedFar or 150), Enum.EasingStyle.Linear)
+local tween = game:GetService("TweenService"):Create(Part, tweenInfo, {
+CFrame = CFrame.new(cFrame3.Position)
+})
+
+if plr.Character.Humanoid.Sit == true then
+Part.CFrame = CFrame.new(Part.Position.X, cFrame3.Y, Part.Position.Z)
+end
+
+tween:Play()
+task.spawn(function()
+while tween.PlaybackState == Enum.PlaybackState.Playing do
+if shouldTween then
+task.wait(0.1)
+else
+tween:Cancel()
+
+break
+end
+end
+
+getgenv().OnFarm = true
+end)
+
+return tween
+end
+end
+
+old_tp = function(p54)
+if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+plr.Character.HumanoidRootPart.CFrame = p54
+end
+end
+TeleportToTarget = function(p55)
+local v207 = _tp(p55)
+
+if v207 then
+v207.Completed:Wait()
+end
+
+task.wait(0.1)
+end
+notween = function(p56)
+plr.Character.HumanoidRootPart.CFrame = p56
+end
+
+do
+BTP = function(p57)
+local LocalPlayer = game.Players.LocalPlayer
+local HumanoidRootPart = LocalPlayer.Character.HumanoidRootPart
+local Humanoid = LocalPlayer.Character.Humanoid
+local Main = LocalPlayer.PlayerGui.Main
+local Position = HumanoidRootPart.Position
+
+repeat
+Humanoid.Health = 0
+HumanoidRootPart.CFrame = p57
+Main.Quest.Visible = false
+
+if (HumanoidRootPart.Position - Position).Magnitude > 1 then
+Position = HumanoidRootPart.Position
+HumanoidRootPart.CFrame = p57
+end
+
+task.wait(0.5)
+until (p57.Position - HumanoidRootPart.Position).Magnitude <= 2000
+end
+end
+
+do
+spawn(function()
+while task.wait() do
+pcall(function()
+if _G.Auto_StartRaid or _G.SailBoat_Hydra or _G.WardenBoss or _G.AutoFactory or _G.HighestMirage or _G.HCM or _G.PGB or _G.Leviathan1 or _G.UPGDrago or _G.Complete_Trials or _G.TpDrago_Prehis or _G.BuyDrago or _G.AutoFireFlowers or _G.DT_Uzoth or _G.AutoBerry or _G.Prefully or _G.Prehis_Find or _G.Prehis_Skills or _G.Prehis_DB or _G.Prehis_DE or _G.FarmBlazeEM or _G.Dojoo or _G.CollectPresent or _G.AutoLawKak or _G.TpLab or _G.AutoPhoenixF or _G.AutoFarmChest or _G.AutoHytHallow or _G.LongsWord or _G.BlackSpikey or _G.AutoHolyTorch or _G.TrainDrago or _G.AutoSaber or _G.FarmMastery_Dev or _G.CitizenQuest or _G.AutoEctoplasm or _G.KeysRen or _G.Auto_Rainbow_Haki or _G.obsFarm or _G.AutoBigmom or _G.Doughv2 or _G.AuraBoss or _G.Raiding or _G.Auto_Cavender or _G.TpPly or _G.Bartilo_Quest or _G.Level or _G.FarmEliteHunt or _G.AutoZou or _G.AutoFarm_Bone or getgenv().AutoMaterial or _G.CraftVM or _G.FrozenTP or _G.TPDoor or _G.AcientOne or _G.AutoFarmNear or _G.AutoRaidCastle or _G.DarkBladev3 or _G.AutoFarmRaid or _G.Auto_Cake_Prince or _G.Addealer or _G.TPNpc or _G.TwinHook or _G.FindMirage or _G.FarmChestM or _G.Shark or _G.TerrorShark or _G.Piranha or _G.MobCrew or _G.SeaBeast1 or _G.FishBoat or _G.AutoPole or _G.AutoPoleV2 or _G.Auto_SuperHuman or _G.AutoDeathStep or _G.Auto_SharkMan_Karate or _G.Auto_Electric_Claw or _G.AutoDragonTalon or _G.Auto_Def_DarkCoat or _G.Auto_God_Human or _G.Auto_Tushita or _G.AutoMatSoul or _G.AutoKenVTWO or _G.AutoSerpentBow or _G.AutoFMon or _G.Auto_Soul_Guitar or _G.TPGEAR or _G.AutoSaw or _G.AutoTridentW2 or _G.AutoEvoRace or _G.AutoGetQuestBounty or _G.MarinesCoat or _G.TravelDres or _G.Defeating or _G.DummyMan or _G.Auto_Yama or _G.Auto_SwanGG or _G.SwanCoat or _G.AutoEcBoss or _G.Auto_Mink or _G.Auto_Human or _G.Auto_Skypiea or _G.Auto_Fish or _G.CDK_TS or _G.CDK_YM or _G.CDK or _G.AutoFarmGodChalice or _G.AutoFistDarkness or _G.AutoMiror or _G.Teleport or _G.AutoKilo or _G.AutoGetUsoap or _G.Praying or _G.TryLucky or _G.AutoColShad or _G.AutoUnHaki or _G.Auto_DonAcces or _G.AutoRipIngay or _G.DragoV3 or _G.DragoV1 or _G.SailBoats or NextIs or _G.FarmGodChalice or _G.IceBossRen or senth or senth2 or _G.Lvthan or _G.beasthunter or _G.DangerLV or _G.Relic123 or _G.tweenKitsune or _G.Collect_Ember or _G.AutofindKitIs or _G.snaguine or _G.TwFruits or _G.tweenKitShrine or _G.Tp_LgS or _G.Tp_MasterA or _G.tweenShrine or _G.FarmMastery_G or _G.FarmMastery_S or _G.FarmBoss or _G.AutoFarmAllBoss or _G.AutoFishSlap or _G.FarmTyrant or _G.FarmPhaBinh or _G.AutoSpawnCP or _G.AutoBerryH or _G.AutoChestBP or _G.FarmEliteHop or _G.AutoHop_Dough or _G.AutoDoughKing or _G.AutoAttackDoughKing or _G.StartEvent or _G.AutoMysticIsland or _G.AutoPlayerHunter or _G.SafeMode or _G.AutoKillMob or _G.AutoStartPrehistoric or _G.AutoUnHaki or _G.AutoAttackRipIndra or _G.AutoFarmIsland or _G.AutoFarmDungeon or _G.AutoFarmCandy or _G.AutoTP_Gift or _G.AutoTPGift or _G.AutoTPAndCollect or _G.MasterAutoLevel or _G.MasterAutoCandy or _G.TPFloor1 or _G.TPFloor2 or _G.TPFloor3 or _G.TPFloor4 or _G.AutoMagnetToken then
+shouldTween = true
+
+if not plr.Character.HumanoidRootPart:FindFirstChild("BodyClip") then
+local BodyVelocity = Instance.new("BodyVelocity")
+
+BodyVelocity.Name = "BodyClip"
+BodyVelocity.Parent = plr.Character.HumanoidRootPart
+BodyVelocity.MaxForce = Vector3.new(100000, 100000, 100000)
+BodyVelocity.Velocity = Vector3.new(0, 0, 0)
+end
+
+if not plr.Character:FindFirstChild("highlight") then
+local Highlight = Instance.new("Highlight")
+
+Highlight.Name = "highlight"
+Highlight.Enabled = true
+Highlight.FillColor = Color3.fromRGB(0, 255, 254)
+Highlight.OutlineColor = Color3.fromRGB(0, 255, 254)
+Highlight.FillTransparency = 0.5
+Highlight.OutlineTransparency = 0.2
+Highlight.Parent = plr.Character
+end
+
+for _, descendant in pairs(plr.Character:GetDescendants()) do
+if descendant:IsA("BasePart") then
+descendant.CanCollide = false
+end
+end
+else
+shouldTween = false
+
+if plr.Character.HumanoidRootPart:FindFirstChild("BodyClip") then
+plr.Character.HumanoidRootPart:FindFirstChild("BodyClip"):Destroy()
+end
+
+if plr.Character:FindFirstChild("highlight") then
+plr.Character:FindFirstChild("highlight"):Destroy()
+end
+end
+end)
+end
+end)
+end
+
+QuestB = function()
+if World1 then
+if _G.FindBoss == "The Gorilla King" then
+bMon = "The Gorilla King"
+Qname = "JungleQuest"
+Qdata = 3
+PosQBoss = CFrame.new(-1601.6553955078, 36.85213470459, 153.38809204102)
+PosB = CFrame.new(-1088.75977, 8.13463783, -488.559906, -0.707134247, 0, 0.707079291, 0, 1, 0, -0.707079291, 0, -0.707134247)
+elseif _G.FindBoss == "Bobby" then
+bMon = "Bobby"
+Qname = "BuggyQuest1"
+Qdata = 3
+PosQBoss = CFrame.new(-1140.1761474609, 4.752049446106, 3827.4057617188)
+PosB = CFrame.new(-1087.3760986328, 46.949409484863, 4040.1462402344)
+elseif _G.FindBoss == "The Saw" then
+bMon = "The Saw"
+PosB = CFrame.new(-784.89715576172, 72.427383422852, 1603.5822753906)
+elseif _G.FindBoss == "Yeti" then
+bMon = "Yeti"
+Qname = "SnowQuest"
+Qdata = 3
+PosQBoss = CFrame.new(1386.8073730469, 87.272789001465, -1298.3576660156)
+PosB = CFrame.new(1218.7956542969, 138.01184082031, -1488.0262451172)
+elseif _G.FindBoss == "Mob Leader" then
+bMon = "Mob Leader"
+PosB = CFrame.new(-2844.7307128906, 7.4180502891541, 5356.6723632813)
+elseif _G.FindBoss == "Vice Admiral" then
+bMon = "Vice Admiral"
+Qname = "MarineQuest2"
+Qdata = 2
+PosQBoss = CFrame.new(-5036.2465820313, 28.677835464478, 4324.56640625)
+PosB = CFrame.new(-5006.5454101563, 88.032081604004, 4353.162109375)
+elseif _G.FindBoss == "Saber Expert" then
+bMon = "Saber Expert"
+PosB = CFrame.new(-1458.89502, 29.8870335, -50.633564)
+elseif _G.FindBoss == "Warden" then
+bMon = "Warden"
+Qname = "ImpelQuest"
+Qdata = 1
+PosB = CFrame.new(5278.04932, 2.15167475, 944.101929, 0.220546961, -4.49946401e-06, 0.975376427, -1.95412576e-05, 1, 9.03162072e-06, -0.975376427, -2.10519756e-05, 0.220546961)
+PosQBoss = CFrame.new(5191.86133, 2.84020686, 686.438721, -0.731384635, 0, 0.681965172, 0, 1, 0, -0.681965172, 0, -0.731384635)
+elseif _G.FindBoss == "Chief Warden" then
+bMon = "Chief Warden"
+Qname = "ImpelQuest"
+Qdata = 2
+PosB = CFrame.new(5206.92578, 0.997753382, 814.976746, 0.342041343, -0.00062915677, 0.939684749, 0.00191645394, 0.999998152, -2.80422337e-05, -0.939682961, 0.00181045406, 0.342041939)
+PosQBoss = CFrame.new(5191.86133, 2.84020686, 686.438721, -0.731384635, 0, 0.681965172, 0, 1, 0, -0.681965172, 0, -0.731384635)
+elseif _G.FindBoss == "Swan" then
+bMon = "Swan"
+Qname = "ImpelQuest"
+Qdata = 3
+PosB = CFrame.new(5325.09619, 7.03906584, 719.570679, -0.309060812, 0, 0.951042235, 0, 1, 0, -0.951042235, 0, -0.309060812)
+PosQBoss = CFrame.new(5191.86133, 2.84020686, 686.438721, -0.731384635, 0, 0.681965172, 0, 1, 0, -0.681965172, 0, -0.731384635)
+elseif _G.FindBoss == "Magma Admiral" then
+bMon = "Magma Admiral"
+Qname = "MagmaQuest"
+Qdata = 3
+PosQBoss = CFrame.new(-5314.6220703125, 12.262420654297, 8517.279296875)
+PosB = CFrame.new(-5765.8969726563, 82.92064666748, 8718.3046875)
+elseif _G.FindBoss == "Fishman Lord" then
+bMon = "Fishman Lord"
+Qname = "FishmanQuest"
+Qdata = 3
+PosQBoss = CFrame.new(61122.65234375, 18.497442245483, 1569.3997802734)
+PosB = CFrame.new(61260.15234375, 30.950881958008, 1193.4329833984)
+elseif _G.FindBoss == "Wysper" then
+bMon = "Wysper"
+Qname = "SkyExp1Quest"
+Qdata = 3
+PosQBoss = CFrame.new(-7861.947265625, 5545.517578125, -379.85974121094)
+PosB = CFrame.new(-7866.1333007813, 5576.4311523438, -546.74816894531)
+elseif _G.FindBoss == "Thunder God" then
+bMon = "Thunder God"
+Qname = "SkyExp2Quest"
+Qdata = 3
+PosQBoss = CFrame.new(-7903.3828125, 5635.9897460938, -1410.923828125)
+PosB = CFrame.new(-7994.984375, 5761.025390625, -2088.6479492188)
+elseif _G.FindBoss == "Cyborg" then
+bMon = "Cyborg"
+Qname = "FountainQuest"
+Qdata = 3
+PosQBoss = CFrame.new(5258.2788085938, 38.526931762695, 4050.044921875)
+PosB = CFrame.new(6094.0249023438, 73.770050048828, 3825.7348632813)
+elseif _G.FindBoss == "Ice Admiral" then
+bMon = "Ice Admiral"
+Qdata = nil
+PosQBoss = CFrame.new(1266.08948, 26.1757946, -1399.57678, -0.573599219, 0, -0.81913656, 0, 1, 0, 0.81913656, 0, -0.573599219)
+PosB = CFrame.new(1266.08948, 26.1757946, -1399.57678, -0.573599219, 0, -0.81913656, 0, 1, 0, 0.81913656, 0, -0.573599219)
+elseif _G.FindBoss == "Greybeard" then
+bMon = "Greybeard"
+Qdata = nil
+PosQBoss = CFrame.new(-5081.3452148438, 85.221641540527, 4257.3588867188)
+PosB = CFrame.new(-5081.3452148438, 85.221641540527, 4257.3588867188)
+end
+end
+
+if World2 then
+if _G.FindBoss == "Diamond" then
+bMon = "Diamond"
+Qname = "Area1Quest"
+Qdata = 3
+PosQBoss = CFrame.new(-427.5666809082, 73.313781738281, 1835.4208984375)
+PosB = CFrame.new(-1576.7166748047, 198.59265136719, 13.724286079407)
+elseif _G.FindBoss == "Jeremy" then
+bMon = "Jeremy"
+Qname = "Area2Quest"
+Qdata = 3
+PosQBoss = CFrame.new(636.79943847656, 73.413787841797, 918.00415039063)
+PosB = CFrame.new(2006.9261474609, 448.95666503906, 853.98284912109)
+elseif _G.FindBoss == "Orbitus" then
+bMon = "Orbitus"
+Qname = "MarineQuest3"
+Qdata = 3
+PosQBoss = CFrame.new(-2441.986328125, 73.359344482422, -3217.5324707031)
+PosB = CFrame.new(-2172.7399902344, 103.32216644287, -4015.025390625)
+elseif _G.FindBoss == "Don Swan" then
+bMon = "Don Swan"
+PosB = CFrame.new(2286.2004394531, 15.177839279175, 863.8388671875)
+elseif _G.FindBoss == "Smoke Admiral" then
+bMon = "Smoke Admiral"
+Qname = "IceSideQuest"
+Qdata = 3
+PosQBoss = CFrame.new(-5429.0473632813, 15.977565765381, -5297.9614257813)
+PosB = CFrame.new(-5275.1987304688, 20.757257461548, -5260.6669921875)
+elseif _G.FindBoss == "Awakened Ice Admiral" then
+bMon = "Awakened Ice Admiral"
+Qname = "FrostQuest"
+Qdata = 3
+PosQBoss = CFrame.new(5668.9780273438, 28.519989013672, -6483.3520507813)
+PosB = CFrame.new(6403.5439453125, 340.29766845703, -6894.5595703125)
+elseif _G.FindBoss == "Tide Keeper" then
+bMon = "Tide Keeper"
+Qname = "ForgottenQuest"
+Qdata = 3
+PosQBoss = CFrame.new(-3053.9814453125, 237.18954467773, -10145.0390625)
+PosB = CFrame.new(-3795.6423339844, 105.88877105713, -11421.307617188)
+elseif _G.FindBoss == "Darkbeard" then
+bMon = "Darkbeard"
+Qdata = nil
+PosQBoss = CFrame.new(3677.08203125, 62.751937866211, -3144.8332519531)
+PosB = CFrame.new(3677.08203125, 62.751937866211, -3144.8332519531)
+elseif _G.FindBoss == "Cursed Captaim" then
+bMon = "Cursed Captain"
+Qdata = nil
+PosQBoss = CFrame.new(916.928589, 181.092773, 33422)
+PosB = CFrame.new(916.928589, 181.092773, 33422)
+elseif _G.FindBoss == "Order" then
+bMon = "Order"
+Qdata = nil
+PosQBoss = CFrame.new(-6217.2021484375, 28.047645568848, -5053.1357421875)
+PosB = CFrame.new(-6217.2021484375, 28.047645568848, -5053.1357421875)
+end
+end
+
+if World3 then
+if _G.FindBoss == "Stone" then
+bMon = "Stone"
+Qname = "PiratePortQuest"
+Qdata = 3
+PosQBoss = CFrame.new(-289.76705932617, 43.819011688232, 5579.9384765625)
+PosB = CFrame.new(-1027.6512451172, 92.404174804688, 6578.8530273438)
+elseif _G.FindBoss == "Hydra Leader" then
+bMon = "Hydra Leader"
+Qname = "VenomCrewQuest"
+Qdata = 3
+PosQBoss = CFrame.new(5211.021484375, 1004.35778859375, 758.18475341796875)
+PosB = CFrame.new(5821.89794921875, 1019.0950927734375, -73.719230651855469)
+elseif _G.FindBoss == "Kilo Admiral" then
+bMon = "Kilo Admiral"
+Qname = "MarineTreeIsland"
+Qdata = 3
+PosQBoss = CFrame.new(2179.3010253906, 28.731239318848, -6739.9741210938)
+PosB = CFrame.new(2764.2233886719, 432.46154785156, -7144.4580078125)
+elseif _G.FindBoss == "Captain Elephant" then
+bMon = "Captain Elephant"
+Qname = "DeepForestIsland"
+Qdata = 3
+PosQBoss = CFrame.new(-13232.682617188, 332.40396118164, -7626.01171875)
+PosB = CFrame.new(-13376.7578125, 433.28689575195, -8071.392578125)
+elseif _G.FindBoss == "Beautiful Pirate" then
+bMon = "Beautiful Pirate"
+Qname = "DeepForestIsland2"
+Qdata = 3
+PosQBoss = CFrame.new(-12682.096679688, 390.88653564453, -9902.1240234375)
+PosB = CFrame.new(5283.609375, 22.56223487854, -110.78285217285)
+elseif _G.FindBoss == "Cake Queen" then
+bMon = "Cake Queen"
+Qname = "IceCreamIslandQuest"
+Qdata = 3
+PosQBoss = CFrame.new(-819.376709, 64.9259796, -10967.2832, -0.766061664, 0, 0.642767608, 0, 1, 0, -0.642767608, 0, -0.766061664)
+PosB = CFrame.new(-678.648804, 381.353943, -11114.2012, -0.908641815, 0.00149294338, 0.41757378, 0.00837114919, 0.999857843, 0.0146408929, -0.417492568, 0.0167988986, -0.90852499)
+elseif _G.FindBoss == "Longma" then
+bMon = "Longma"
+Qdata = nil
+PosQBoss = CFrame.new(-10238.875976563, 389.7912902832, -9549.7939453125)
+PosB = CFrame.new(-10238.875976563, 389.7912902832, -9549.7939453125)
+elseif _G.FindBoss == "Soul Reaper" then
+bMon = "Soul Reaper"
+Qdata = nil
+PosQBoss = CFrame.new(-9524.7890625, 315.80429077148, 6655.7192382813)
+PosB = CFrame.new(-9524.7890625, 315.80429077148, 6655.7192382813)
+end
+end
+end
+QuestBeta = function()
+QuestB()
+
+return {
+[0] = _G.FindBoss,
+bMon,
+Qdata,
+Qname,
+PosB,
+PosQBoss
+}
+end
+
+do
+local Quests = require(game:GetService("ReplicatedStorage"):WaitForChild("Quests"))
+local GuideModule = require(game:GetService("ReplicatedStorage"):WaitForChild("GuideModule"))
+local t13 = {
+"MarineQuest",
+"BartiloQuest",
+"CitizenQuest",
+"Trainees"
+}
+
+CheckSea = function(p58)
+if (game.PlaceId == 2753915549 or game.PlaceId == 85211729168715) and p58 == 1 then
+return true
+end
+
+if (game.PlaceId == 4442272183 or game.PlaceId == 79091703265657) and p58 == 2 then
+return true
+end
+
+if (game.PlaceId == 7449423635 or game.PlaceId == 100117331123089) and p58 == 3 then
+return true
+end
+
+return false
+end
+GetQuestPointFromNPC = function(p59)
+for _, child in pairs(workspace.NPCs:GetChildren()) do
+if child.Name == p59 and child:FindFirstChild("HumanoidRootPart") then
+return child.HumanoidRootPart.CFrame
+end
+end
+
+for _, child in pairs(replicated.NPCs:GetChildren()) do
+if child.Name == p59 and child:FindFirstChild("HumanoidRootPart") then
+return child.HumanoidRootPart.CFrame
+end
+end
+
+return nil
+end
+GetQuests = function()
+local Value = plr.Data.Level.Value
+local n1 = 0
+local t14 = {}
+
+if Value >= 700 and CheckSea(1) then
+t14.Mob = "Galley Captain"
+t14.NameQuest = "FountainQuest"
+t14.ID = 2
+t14.LevelReq = 700
+elseif Value >= 1500 and CheckSea(2) then
+t14.Mob = "Water Fighter"
+t14.NameQuest = "ForgottenQuest"
+t14.ID = 2
+t14.LevelReq = 1450
+else
+for k, Quest in pairs(Quests) do
+for k2, v1 in pairs(Quest) do
+local LevelReq = v1.LevelReq
+
+for k3 in pairs(v1.Task) do
+if LevelReq <= Value and n1 <= LevelReq and v1.Task[k3] > 1 then
+if not table.find(t13, k) then
+n1 = LevelReq
+t14.Mob = k3
+t14.NameQuest = k
+t14.ID = k2
+t14.LevelReq = LevelReq
+end
+end
+end
+end
+end
+end
+
+return t14
+end
+GetQuestPoint = function()
+if GuideModule and GuideModule.Data then
+if GuideModule.Data.LastClosestNPC then
+return GetQuestPointFromNPC(GuideModule.Data.LastClosestNPC)
+end
+end
+
+return nil
+end
+end
+
+MaterialMon = function()
+local LocalPlayer = game.Players.LocalPlayer
+local HumanoidRootPart = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+
+if not HumanoidRootPart then
+return
+end
+
+shouldRequestEntrance = function(p60, p61)
+if p61 <= (HumanoidRootPart.Position - p60).Magnitude then
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", p60)
+end
+end
+
+if World1 then
+if SelectMaterial == "Angel Wings" then
+MMon = {
+"Shanda",
+"Royal Squad",
+"Royal Soldier",
+"Wysper",
+"Thunder God"
+}
+MPos = CFrame.new(-4698, 845, -1912)
+SP = "Default"
+shouldRequestEntrance(Vector3.new(-4607.82275, 872.54248, -1667.55688), 10000)
+elseif SelectMaterial == "Leather + Scrap Metal" then
+MMon = {
+"Brute",
+"Pirate"
+}
+MPos = CFrame.new(-1145, 15, 4350)
+SP = "Default"
+elseif SelectMaterial == "Magma Ore" then
+MMon = {
+"Military Soldier",
+"Military Spy",
+"Magma Admiral"
+}
+MPos = CFrame.new(-5815, 84, 8820)
+SP = "Default"
+elseif SelectMaterial == "Fish Tail" then
+MMon = {
+"Fishman Warrior",
+"Fishman Commando",
+"Fishman Lord"
+}
+MPos = CFrame.new(61123, 19, 1569)
+SP = "Default"
+shouldRequestEntrance(Vector3.new(61163.8515625, 5.3423423767089844, 1819.7841796875), 17000)
+end
+elseif World2 then
+if SelectMaterial == "Leather + Scrap Metal" then
+MMon = { "Marine Captain" }
+MPos = CFrame.new(-2010.5059814453125, 73.00115966796875, -3326.620849609375)
+SP = "Default"
+elseif SelectMaterial == "Magma Ore" then
+MMon = {
+"Magma Ninja",
+"Lava Pirate"
+}
+MPos = CFrame.new(-5428, 78, -5959)
+SP = "Default"
+elseif SelectMaterial == "Ectoplasm" then
+MMon = {
+"Ship Deckhand",
+"Ship Engineer",
+"Ship Steward",
+"Ship Officer"
+}
+MPos = CFrame.new(911.35827636719, 125.95812988281, 33159.5390625)
+SP = "Default"
+shouldRequestEntrance(Vector3.new(61163.8515625, 5.3423423767089844, 1819.7841796875), 18000)
+elseif SelectMaterial == "Mystic Droplet" then
+MMon = { "Water Fighter" }
+MPos = CFrame.new(-3385, 239, -10542)
+SP = "Default"
+elseif SelectMaterial == "Radioactive Material" then
+MMon = { "Factory Staff" }
+MPos = CFrame.new(295, 73, -56)
+SP = "Default"
+elseif SelectMaterial == "Vampire Fang" then
+MMon = { "Vampire" }
+MPos = CFrame.new(-6033, 7, -1317)
+SP = "Default"
+end
+elseif World3 then
+if SelectMaterial == "Scrap Metal" then
+MMon = {
+"Jungle Pirate",
+"Forest Pirate"
+}
+MPos = CFrame.new(-11975.78515625, 331.77340698242188, -10620.0302734375)
+SP = "Default"
+elseif SelectMaterial == "Fish Tail" then
+MMon = {
+"Fishman Raider",
+"Fishman Captain"
+}
+MPos = CFrame.new(-10993, 332, -8940)
+SP = "Default"
+elseif SelectMaterial == "Conjured Cocoa" then
+MMon = {
+"Chocolate Bar Battler",
+"Cocoa Warrior"
+}
+MPos = CFrame.new(620.63446044921875, 78.936447143554688, -12581.369140625)
+SP = "Default"
+elseif SelectMaterial == "Dragon Scale" then
+MMon = {
+"Dragon Crew Archer",
+"Dragon Crew Warrior"
+}
+MPos = CFrame.new(6594, 383, 139)
+SP = "Default"
+elseif SelectMaterial == "Gunpowder" then
+MMon = { "Pistol Billionaire" }
+MPos = CFrame.new(-84.855690002441406, 85.620613098144531, 6132.0087890625)
+SP = "Default"
+elseif SelectMaterial == "Mini Tusk" then
+MMon = { "Mythological Pirate" }
+MPos = CFrame.new(-13545, 470, -6917)
+SP = "Default"
+elseif SelectMaterial == "Demonic Wisp" then
+MMon = { "Demonic Soul" }
+MPos = CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125)
+SP = "Default"
+end
+end
+end
+
+do
+QuestNeta = function()
+local v235 = GetQuests()
+
+return {
+v235.Mob,
+v235.ID,
+v235.NameQuest,
+v235.LevelReq,
+v235.Mob,
+(GetQuestPoint())
+}
+end
+end
+
+local lib = {}
+do
+local HUB_NAME = "leakD  Hub X Banana [BloxFruit]"
+local OPEN_IMAGE = "rbxassetid://5009915795"
+local WindUI
+do
+local okLoad, res = pcall(function()
+return loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+end)
+if not okLoad or not res then
+okLoad, res = pcall(function()
+return loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+end)
+end
+WindUI = res
+end
+
+local function safe(cb, ...)
+if type(cb) == "function" then
+local args = table.pack(...)
+task.spawn(function()
+pcall(cb, table.unpack(args, 1, args.n))
+end)
+end
+end
+
+local tabIcons = {
+["Info And Status"] = "info",
+["Farming"] = "sword",
+["Setting"] = "settings",
+["Fishing"] = "fish",
+["Quest And Item"] = "scroll",
+["Sea Event"] = "anchor",
+["Mirage And Race"] = "eye",
+["Volcano Event"] = "flame",
+["Stats And Esp"] = "activity",
+["Fruit And Raid"] = "apple",
+["Local Player"] = "user",
+["Teleport"] = "map-pin",
+["Shopping"] = "shopping-cart",
+["Miscellaneous"] = "layout-grid",
+}
+
+pcall(function()
+WindUI:AddTheme({
+Name = "Banana",
+Accent = Color3.fromHex("#FFC81E"),
+Dialog = Color3.fromHex("#16140C"),
+Outline = Color3.fromHex("#FFC81E"),
+Text = Color3.fromHex("#FFF8E1"),
+Placeholder = Color3.fromHex("#9C8F63"),
+Background = Color3.fromHex("#0E0C07"),
+Button = Color3.fromHex("#2A2410"),
+Icon = Color3.fromHex("#FFC81E"),
+})
+end)
+
+local function pick(a, b)
+if type(a) == "string" then
+return a, (b or {})
+end
+return nil, (a or {})
+end
+
+local function makeGroup(tab, name)
+local container = tab
+local okS, sec = pcall(function()
+return tab:Section({ Title = name, Opened = false })
+end)
+if okS and type(sec) == "table" and type(sec.Toggle) == "function" then
+container = sec
+end
+
+local group = {}
+
+function group:AddToggle(a, b)
+local _, cfg = pick(a, b)
+local default = cfg.Default and true or false
+local t = container:Toggle({
+Title = cfg.Text or "Toggle",
+Desc = cfg.Description,
+Value = default,
+Callback = function(v)
+safe(cfg.Callback, v)
+end,
+})
+if default then
+safe(cfg.Callback, true)
+end
+return t
+end
+
+function group:AddButton(a, b)
+local _, cfg = pick(a, b)
+local fn = cfg.Func or cfg.Callback
+return container:Button({
+Title = cfg.Text or "Button",
+Desc = cfg.Description,
+Callback = function()
+safe(fn)
+end,
+})
+end
+
+function group:AddDropdown(a, b)
+local _, cfg = pick(a, b)
+local values = cfg.Values or {}
+local multi = cfg.Multi and true or false
+local default = cfg.Default
+local initial
+if multi then
+initial = {}
+if type(default) == "table" then
+for k, v in pairs(default) do
+if type(k) == "string" and v then
+table.insert(initial, k)
+elseif type(k) == "number" and type(v) == "string" then
+table.insert(initial, v)
+end
+end
+end
+else
+if type(default) == "number" then
+initial = values[default]
+elseif type(default) == "string" then
+initial = default
+else
+initial = values[1]
+end
+end
+local d = container:Dropdown({
+Title = cfg.Text or "Dropdown",
+Desc = cfg.Description,
+Values = values,
+Value = initial,
+Multi = multi,
+AllowNone = multi,
+Callback = function(v)
+if multi then
+local map = {}
+if type(v) == "table" then
+for k, val in pairs(v) do
+if type(val) == "string" then
+map[val] = true
+elseif type(k) == "string" and val then
+map[k] = true
+end
+end
+end
+safe(cfg.Callback, map)
+else
+if type(v) == "table" then
+v = v.Title or v[1]
+end
+safe(cfg.Callback, v)
+end
+end,
+})
+if multi then
+local map = {}
+for _, k in ipairs(initial) do
+map[k] = true
+end
+safe(cfg.Callback, map)
+elseif initial ~= nil then
+safe(cfg.Callback, initial)
+end
+return d
+end
+
+function group:AddSlider(a, b)
+local _, cfg = pick(a, b)
+local rounding = cfg.Rounding or 0
+local step = rounding > 0 and (1 / (10 ^ rounding)) or 1
+if rounding == 1 then
+step = 1
+end
+local default = cfg.Default or cfg.Min or 0
+local s = container:Slider({
+Title = cfg.Text or "Slider",
+Desc = cfg.Description,
+Step = step,
+Value = { Min = cfg.Min or 0, Max = cfg.Max or 100, Default = default },
+Callback = function(v)
+safe(cfg.Callback, v)
+end,
+})
+safe(cfg.Callback, default)
+return s
+end
+
+function group:AddInput(a, b)
+local _, cfg = pick(a, b)
+local i = container:Input({
+Title = cfg.Text or "Input",
+Desc = cfg.Description,
+Value = cfg.Default or "",
+Placeholder = cfg.Placeholder or "",
+Callback = function(v)
+safe(cfg.Callback, v)
+end,
+})
+if cfg.Default and cfg.Default ~= "" then
+safe(cfg.Callback, cfg.Default)
+end
+return i
+end
+
+function group:AddLabel(text)
+local p = container:Paragraph({
+Title = (text and text ~= "") and text or " ",
+})
+local label = {}
+function label:SetText(t)
+t = (t and t ~= "") and t or " "
+pcall(function()
+if p.SetTitle then
+p:SetTitle(t)
+elseif p.SetDesc then
+p:SetDesc(t)
+end
+end)
+end
+return label
+end
+
+function group:AddDivider()
+pcall(function()
+container:Divider()
+end)
+end
+
+return group
+end
+
+function lib:CreateWindow(cfg)
+cfg = cfg or {}
+local window
+local ok = pcall(function()
+window = WindUI:CreateWindow({
+Title = HUB_NAME,
+Icon = OPEN_IMAGE,
+Author = "Blox Fruits  •  by leakD",
+Folder = "leakD_Banana_BloxFruit",
+Size = UDim2.fromOffset(620, 460),
+Theme = "Banana",
+Transparent = true,
+Resizable = true,
+SideBarWidth = 190,
+HideSearchBar = false,
+ScrollBarEnabled = true,
+})
+end)
+if not ok or not window then
+window = WindUI:CreateWindow({
+Title = HUB_NAME,
+Icon = OPEN_IMAGE,
+Folder = "leakD_Banana_BloxFruit",
+Theme = "Dark",
+})
+end
+
+pcall(function()
+window:EditOpenButton({
+Title = "leakD Hub X Banana",
+Icon = OPEN_IMAGE,
+CornerRadius = UDim.new(0, 16),
+StrokeThickness = 2,
+Color = ColorSequence.new(Color3.fromHex("#FFC81E"), Color3.fromHex("#FF7A00")),
+OnlyMobile = false,
+Enabled = true,
+Draggable = true,
+})
+end)
+pcall(function()
+window:Tag({ Title = "Banana", Color = Color3.fromHex("#FFC81E") })
+end)
+
+local winObj = {}
+function winObj:AddTab(name)
+local tab
+local okT = pcall(function()
+tab = window:Tab({ Title = name, Icon = tabIcons[name] or "circle" })
+end)
+if not okT or not tab then
+tab = window:Tab({ Title = name })
+end
+local tabObj = {}
+function tabObj:AddLeftGroupbox(n)
+return makeGroup(tab, n)
+end
+tabObj.AddRightGroupbox = tabObj.AddLeftGroupbox
+return tabObj
+end
+return winObj
+end
+
+function lib:Notify(cfg)
+cfg = cfg or {}
+pcall(function()
+WindUI:Notify({
+Title = HUB_NAME,
+Content = cfg.Description or cfg.Content or "",
+Icon = OPEN_IMAGE,
+Duration = cfg.Duration or 5,
+})
+end)
+end
+
+lib.ToggleUI = function() end
+end
+local v237 = lib:CreateWindow({
+Title = "leakD  Hub X Banana [BloxFruit]",
+Subtitle = "Blox Fruit Script",
+Image = "rbxassetid://5009915795"
+})
+local t15 = {
+Info = v237:AddTab("Info And Status"),
+Main = v237:AddTab("Farming"),
+Settings = v237:AddTab("Setting"),
+Fish = v237:AddTab("Fishing"),
+Quests = v237:AddTab("Quest And Item"),
+SeaEvent = v237:AddTab("Sea Event"),
+Race = v237:AddTab("Mirage And Race"),
+Prehistoric = v237:AddTab("Volcano Event"),
+Esp = v237:AddTab("Stats And Esp"),
+Raids = v237:AddTab("Fruit And Raid"),
+Combat = v237:AddTab("Local Player"),
+Travel = v237:AddTab("Teleport"),
+Shop = v237:AddTab("Shopping"),
+Misc = v237:AddTab("Miscellaneous")
+}
+
+lib.ToggleUI()
+
+do
+local v239 = t15.Info:AddLeftGroupbox("Time Zone"):AddLabel("")
+
+UpdateOS = function()
+local v240 = os.date("*t")
+local v241 = v240.hour % 24
+local v242 = v241 < 12 and "AM"
+local v243 = string.format("%02i:%02i:%02i %s", (v241 - 1) % 12 + 1, v240.min, v240.sec, v242 or "PM")
+local v244 = string.format("%02d/%02d/%04d", v240.day, v240.month, v240.year)
+local LocalizationService = game:GetService("LocalizationService")
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local countryRegionCode
+
+if getgenv().countryRegionCode then
+countryRegionCode = getgenv().countryRegionCode
+else
+local ok
+
+ok, countryRegionCode = pcall(function()
+return LocalizationService:GetCountryRegionForPlayerAsync(LocalPlayer)
+end)
+
+if ok then
+getgenv().countryRegionCode = countryRegionCode
+else
+getgenv().countryRegionCode = "Unknown"
+end
+end
+
+v239:SetText(v244 .. " - " .. v243 .. " [ " .. countryRegionCode .. " ]")
+end
+end
+
+spawn(function()
+while true do
+UpdateOS()
+wait(1)
+end
+end)
+
+do
+local v249 = t15.Info:AddLeftGroupbox("Game Time"):AddLabel("")
+
+UpdateGameTime = function()
+local v250 = math.floor(workspace.DistributedGameTime + 0.5)
+
+v249:SetText(math.floor(v250 / 3600) % 24 .. " Hour (h) " .. math.floor(v250 / 60) % 60 .. " Minute (m) " .. math.floor(v250 / 1) % 60 .. " Second (s)")
+end
+end
+
+spawn(function()
+while true do
+UpdateGameTime()
+wait(1)
+end
+end)
+
+do
+local v251 = t15.Info:AddLeftGroupbox("Mirage Island"):AddLabel("Status: ")
+local s1 = ""
+
+spawn(function()
+pcall(function()
+while true do
+wait(1)
+
+local status = game.Workspace._WorldOrigin.Locations:FindFirstChild("Mirage Island") ~= nil and "✅" or "❌"
+
+if status ~= s1 then
+v251:SetText("Status: " .. status)
+s1 = status
+end
+end
+end)
+end)
+end
+
+do
+local v254 = t15.Info:AddLeftGroupbox("Kitsune Island"):AddLabel("Status: ")
+local s2 = ""
+
+spawn(function()
+while task.wait(1) do
+local status = game:GetService("Workspace").Map:FindFirstChild("KitsuneIsland") and "✅" or "❌"
+
+if status ~= s2 then
+v254:SetText("Status: " .. status)
+s2 = status
+end
+end
+end)
+end
+
+do
+local v257 = t15.Info:AddLeftGroupbox("Prehistoric Island"):AddLabel("Status: ")
+local s3 = ""
+
+task.spawn(function()
+while task.wait(1) do
+local status = game.Workspace._WorldOrigin.Locations:FindFirstChild("Prehistoric Island") and "✅" or "❌"
+
+if status ~= s3 then
+v257:SetText("Status: " .. status)
+s3 = status
+end
+end
+end)
+end
+
+do
+local v260 = t15.Info:AddLeftGroupbox("Frozen Dimension"):AddLabel("Status: ")
+local s4 = ""
+
+spawn(function()
+while wait(1) do
+local status = game.Workspace._WorldOrigin.Locations:FindFirstChild("Frozen Dimension") and "✅" or "❌"
+
+if status ~= s4 then
+v260:SetText("Status: " .. status)
+s4 = status
+end
+end
+end)
+end
+
+do
+local v263 = t15.Info:AddLeftGroupbox("Cake Prince Status"):AddLabel("")
+
+spawn(function()
+while wait(1) do
+local response = game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("CakePrinceSpawner")
+local s5 = "Cake Prince: ✅"
+
+if string.len(response) >= 86 then
+s5 = "Killed: " .. string.sub(response, 39, 41)
+end
+
+v263:SetText(s5)
+end
+end)
+end
+
+do
+local v266 = t15.Info:AddLeftGroupbox("Rip Indra"):AddLabel("Status: ")
+local s6 = ""
+
+spawn(function()
+while wait(1) do
+local RipIndraTrueForm = game:GetService("ReplicatedStorage"):FindFirstChild("rip_indra True Form")
+
+RipIndraTrueForm = (RipIndraTrueForm or game:GetService("Workspace").Enemies:FindFirstChild("rip_indra")) and "✅"
+RipIndraTrueForm = RipIndraTrueForm or "❌"
+
+if RipIndraTrueForm ~= s6 then
+v266:SetText("Status: " .. RipIndraTrueForm)
+s6 = RipIndraTrueForm
+end
+end
+end)
+end
+
+do
+local v269 = t15.Info:AddLeftGroupbox("Dough King"):AddLabel("Status: ")
+local s7 = ""
+
+spawn(function()
+while wait(1) do
+local status = (game:GetService("ReplicatedStorage"):FindFirstChild("Dough King") or game:GetService("Workspace").Enemies:FindFirstChild("Dough King")) and "✅" or "❌"
+
+if status ~= s7 then
+v269:SetText("Status: " .. status)
+s7 = status
+end
+end
+end)
+end
+
+do
+local v272 = t15.Info:AddLeftGroupbox("Full Moon"):AddLabel("")
+
+task.spawn(function()
+while task.wait(1) do
+local MoonTextureId = game:GetService("Lighting").Sky.MoonTextureId
+local s8 = "Moon: 0/5"
+
+if MoonTextureId == "http://www.roblox.com/asset/?id=9709149431" then
+s8 = "Moon: 5/5 (Full Moon) ✅"
+elseif MoonTextureId == "http://www.roblox.com/asset/?id=9709149052" then
+s8 = "Moon: 4/5"
+elseif MoonTextureId == "http://www.roblox.com/asset/?id=9709143733" then
+s8 = "Moon: 3/5"
+elseif MoonTextureId == "http://www.roblox.com/asset/?id=9709150401" then
+s8 = "Moon: 2/5"
+elseif MoonTextureId == "http://www.roblox.com/asset/?id=9709149680" then
+s8 = "Moon: 1/5"
+end
+
+v272:SetText(s8)
+end
+end)
+end
+
+do
+local v275 = t15.Info:AddLeftGroupbox("Legendary Sword"):AddLabel("Status: ")
+
+spawn(function()
+while wait(1) do
+local s9 = "Not Found"
+
+if game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("LegendarySwordDealer", "1") then
+s9 = "Shisui ✅"
+elseif game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("LegendarySwordDealer", "2") then
+s9 = "Wando ✅"
+elseif game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("LegendarySwordDealer", "3") then
+s9 = "Saddi ✅"
+end
+
+v275:SetText(s9)
+end
+end)
+end
+
+local v277 = t15.Info:AddLeftGroupbox("Bone"):AddLabel("")
+
+GRP_Main_Select_Weapon = t15.Main:AddLeftGroupbox("Select Weapon")
+WeaponDropdown = GRP_Main_Select_Weapon:AddDropdown("Select_Weapon", {
+Text = "Select Weapon",
+Values = {
+"Melee",
+"Sword",
+"Blox Fruit",
+"Gun"
+},
+Default = "Melee",
+Callback = function(p62)
+_G.ChooseWP = p62
+end
+})
+
+do
+spawn(function()
+while task.wait(0.5) do
+pcall(function()
+if _G.ChooseWP == "Melee" then
+for _, child in pairs(plr.Backpack:GetChildren()) do
+if child.ToolTip == "Melee" then
+_G.SelectWeapon = child.Name
+end
+end
+elseif _G.ChooseWP == "Sword" then
+for _, child in pairs(plr.Backpack:GetChildren()) do
+if child.ToolTip == "Sword" then
+_G.SelectWeapon = child.Name
+end
+end
+elseif _G.ChooseWP == "Gun" then
+for _, child in pairs(plr.Backpack:GetChildren()) do
+if child.ToolTip == "Gun" then
+_G.SelectWeapon = child.Name
+end
+end
+elseif _G.ChooseWP == "Blox Fruit" then
+for _, child in pairs(plr.Backpack:GetChildren()) do
+if child.ToolTip == "Blox Fruit" then
+_G.SelectWeapon = child.Name
+end
+end
+end
+end)
+end
+end)
+end
+
+GRP_Main_Farming = t15.Main:AddLeftGroupbox("Farming")
+FarmLevel = GRP_Main_Farming:AddToggle("Auto_Farm_Level", {
+Text = "Auto Farm Level",
+Default = false,
+Callback = function(p63)
+_G.Level = p63
+
+if not p63 then
+alreadyTeleported = false
+teleporting = false
+end
+end
+})
+
+do
+local u286 = false
+local u287 = false
+
+_G.CheckQuestVisible = function(p64)
+local LocalPlayer = p64 or game.Players.LocalPlayer
+local Quest = LocalPlayer.PlayerGui:FindFirstChild("Main") and LocalPlayer.PlayerGui.Main:FindFirstChild("Quest")
+local TrackedQuestFrame = LocalPlayer.PlayerGui:FindFirstChild("TrackedQuestFrame")
+
+if Quest and Quest.Visible then
+local s10 = ""
+
+pcall(function()
+s10 = Quest.Container.QuestTitle.Title.Text
+end)
+
+return true, s10
+end
+
+if TrackedQuestFrame then
+if TrackedQuestFrame.Enabled then
+local s11 = ""
+
+pcall(function()
+s11 = TrackedQuestFrame.Frame.header.textLabel.Text
+end)
+
+if s11 == "" then
+pcall(function()
+s11 = TrackedQuestFrame.Frame.header.textLabel.textLabel.Text
+end)
+end
+
+return true, s11
+end
+end
+
+return false, ""
+end
+
+local function v293()
+if not plr.Character then
+return false
+end
+
+local HumanoidRootPart = plr.Character:FindFirstChild("HumanoidRootPart")

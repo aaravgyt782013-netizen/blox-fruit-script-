@@ -1,0 +1,1662 @@
+if magnetEventSpawnIndex > #magnetEventSpawnRoute then
+magnetEventSpawnIndex = 1
+end
+
+_G.MagnetEventSpawnIndex = magnetEventSpawnIndex
+task.wait(0.2)
+end
+else
+v631("Idle")
+_G.MagnetEventSpawnIndex = magnetEventSpawnIndex
+task.wait(1)
+end
+end
+end)
+end
+
+GRP_Settings_Settings_Configure = t15.Settings:AddLeftGroupbox("Settings / Configure")
+
+do
+Initialize = GRP_Settings_Settings_Configure:AddToggle("Fast_Attack", {
+Text = "Fast Attack",
+Default = true,
+Callback = function(p133)
+_G.Seriality = p133
+end
+})
+end
+
+do
+Bringmob = GRP_Settings_Settings_Configure:AddToggle("Bring_Mobs", {
+Text = "Bring Mobs",
+Default = true,
+Callback = function(p134)
+_B = p134
+end
+})
+end
+
+do
+GRP_Settings_Settings_Configure:AddToggle("Auto_Hop_Server_with_time", {
+Text = "Auto Hop Server with time",
+Default = false,
+Callback = function(p135)
+_G.AutoHopServer = p135
+
+if not p135 then
+_G.HopTimer = nil
+end
+end
+})
+end
+
+do
+Spawn(function()
+while Wait(1) do
+if _G.AutoHopServer then
+pcall(function()
+if not _G.HopTimer then
+_G.HopTimer = tick()
+end
+
+if _G.HopDelay <= tick() - _G.HopTimer then
+_G.HopTimer = tick()
+
+if syn and syn.queue_on_teleport then
+syn.queue_on_teleport("loadstring(game:HttpGet('https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Chest'))()")
+end
+
+game:GetService("TeleportService"):Teleport(game.PlaceId, game.Players.LocalPlayer)
+end
+end)
+end
+end
+end)
+end
+
+do
+GRP_Settings_Settings_Configure:AddSlider({
+Text = "Hop Delay (Minutes)",
+Min = 5,
+Max = 120,
+Default = 30,
+Rounding = 0,
+Callback = function(p136)
+_G.HopDelay = p136 * 60
+end
+})
+end
+
+do
+GRP_Settings_Settings_Configure:AddToggle("Auto_Set_Spawn_Point", {
+Text = "Auto Set Spawn Point",
+Default = false,
+Callback = function(p137)
+getgenv().Set = p137
+
+if p137 then
+pcall(function()
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("SetSpawnPoint")
+end)
+end
+end
+})
+end
+
+BusuAura = GRP_Settings_Settings_Configure:AddToggle("Auto_Turn_on_Buso", {
+Text = "Auto Turn on Buso",
+Default = true,
+Callback = function(p138)
+Boud = p138
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if Boud then
+local t36 = {
+"HasBuso",
+"Buso"
+}
+
+if not plr.Character:FindFirstChild(t36[1]) then
+replicated.Remotes.CommF_:InvokeServer(t36[2])
+end
+end
+end)
+end
+end)
+end
+
+do
+GRP_Settings_Settings_Configure:AddToggle("Auto_Haki_Observation", {
+Text = "Auto Haki Observation",
+Default = false,
+Callback = function(p139)
+getgenv().Observation = p139
+end
+})
+end
+
+spawn(function()
+while wait() do
+if getgenv().Observation then
+pcall(function()
+game:GetService("ReplicatedStorage").Remotes.CommE:FireServer("Ken", true)
+end)
+end
+end
+end)
+RaceV3Aura = GRP_Settings_Settings_Configure:AddToggle("AutoTurnonRaceV3", {
+Text = "Auto Turn on Race V3",
+Default = false,
+Callback = function(p140)
+_G.RaceClickAutov3 = p140
+end
+})
+
+do
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if _G.RaceClickAutov3 then
+repeat
+replicated.Remotes.CommE:FireServer("ActivateAbility")
+wait(30)
+until not _G.RaceClickAutov3
+end
+end)
+end
+end)
+end
+
+do
+RaceV4Aura = GRP_Settings_Settings_Configure:AddToggle("Auto_Turn_on_Race_V4", {
+Text = "Auto Turn on Race V4",
+Default = false,
+Callback = function(p141)
+_G.RaceClickAutov4 = p141
+end
+})
+end
+
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if _G.RaceClickAutov4 then
+if plr.Character:FindFirstChild("RaceEnergy") then
+if plr.Character:FindFirstChild("RaceEnergy").Value == 1 then
+Useskills("nil", "Y")
+end
+end
+end
+end)
+end
+end)
+RandomAround = GRP_Settings_Settings_Configure:AddToggle("Auto_Turn_on_Spin__xyz", {
+Text = "Auto Turn on Spin  xyz",
+Default = false,
+Callback = function(p142)
+RandomCFrame = p142
+end
+})
+SafeModes = GRP_Settings_Settings_Configure:AddToggle("Safe_Mode", {
+Text = "Safe Mode",
+Default = false,
+Callback = function(p143)
+_G.Safemode = p143
+end
+})
+spawn(function()
+while task.wait(Sec) do
+pcall(function()
+if _G.Safemode then
+if plr.Character.Humanoid.Health / plr.Character.Humanoid.MaxHealth * 100 < Num_self then
+shouldTween = true
+_tp(Root.CFrame * CFrame.new(0, 500, 0))
+else
+shouldTween = false
+end
+end
+end)
+end
+end)
+
+do
+DisableHitVFX = GRP_Settings_Settings_Configure:AddToggle("Remove_Hit_VFX", {
+Text = "Remove Hit VFX",
+Default = false,
+Callback = function(p144)
+_G.DestroyHit = p144
+end
+})
+end
+
+do
+local t37 = {
+"SlashHit",
+"CurvedRing",
+"SwordSlash",
+"SlashTail"
+}
+
+task.spawn(function()
+while task.wait(Sec) do
+if _G.DestroyHit then
+pcall(function()
+for _, child in pairs(workspace._WorldOrigin:GetChildren()) do
+if table.find(t37, child.Name) then
+child:Destroy()
+end
+end
+end)
+end
+end
+end)
+end
+
+RmvVFX = GRP_Settings_Settings_Configure:AddToggle("Remove_Death_&_Respawned_VFX", {
+Text = "Remove Death & Respawned VFX",
+Default = false,
+Callback = function(p145)
+RDeath = p145
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if RDeath then
+if replicated.Effect.Container:FindFirstChild("Death") then
+replicated.Effect.Container.Death:Destroy()
+end
+
+if replicated.Effect.Container:FindFirstChild("Respawn") then
+replicated.Effect.Container.Respawn:Destroy()
+end
+end
+end)
+end
+end)
+end
+
+DisblesNotify = GRP_Settings_Settings_Configure:AddToggle("Disable_Notify", {
+Text = "Disable Notify",
+Default = false,
+Callback = function(p146)
+RemoveDamage = p146
+end
+})
+spawn(function()
+if wait(Sec) then
+repeat
+pcall(function()
+if RemoveDamage then
+replicated.Assets.GUI.DamageCounter.Enabled = false
+plr.PlayerGui.Notifications.Enabled = false
+else
+replicated.Assets.GUI.DamageCounter.Enabled = true
+plr.PlayerGui.Notifications.Enabled = true
+end
+end)
+until not wait(Sec)
+end
+end)
+GRP_Settings_Settings_Configure:AddToggle("Anti_AFK", {
+Text = "Anti AFK",
+Default = true,
+Callback = function(p147)
+if p147 then
+local VirtualUser = game:GetService("VirtualUser")
+
+repeat
+wait()
+until game:IsLoaded()
+
+game:GetService("Players").LocalPlayer.Idled:Connect(function()
+VirtualUser:Button2Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+wait(1)
+VirtualUser:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+end)
+end
+end
+})
+
+do
+GRP_Settings_Settings_Configure:AddToggle("Auto_Anti_-_Admin_Join_Server", {
+Text = "Auto Anti - Admin Join Server",
+Default = true,
+Callback = function(p148)
+getgenv().HopServerAdmin = p148
+end
+})
+end
+
+spawn(function()
+while wait() do
+pcall(function()
+if getgenv().HopServerAdmin then
+for _, player in pairs(game.Players:GetPlayers()) do
+if table.find({
+"red_game43",
+"rip_indra",
+"Axiore",
+"Polkster",
+"wenlocktoad",
+"Daigrock",
+"toilamvidamme",
+"oofficialnoobie",
+"Uzoth",
+"Azarth",
+"arlthmetic",
+"Death_King",
+"Lunoven",
+"TheGreateAced",
+"rip_fud",
+"drip_mama",
+"layandikit12",
+"Hingoi"
+}, player.Name) then
+Hop()
+end
+end
+end
+end)
+end
+end)
+
+do
+GRP_Settings_Settings_Configure:AddToggle("No_Clip", {
+Text = "No Clip",
+Default = false,
+Callback = function(p149)
+getgenv().NoClip = p149
+end
+})
+end
+
+do
+spawn(function()
+pcall(function()
+game:GetService("RunService").Stepped:Connect(function()
+if getgenv().NoClip then
+for _, descendant in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+if descendant:IsA("BasePart") or descendant:IsA("Part") then
+descendant.CanCollide = false
+end
+end
+end
+end)
+end)
+end)
+end
+
+GRP_Esp_Stats_Upgrade = t15.Esp:AddLeftGroupbox("Stats Upgrade")
+StatusSelect = GRP_Esp_Stats_Upgrade:AddSlider({
+Text = "Stats Value",
+Min = 0,
+Max = 1000,
+Default = 10,
+Rounding = 0,
+Callback = function(p150)
+pSats = p150
+end
+})
+StatsUpg = GRP_Esp_Stats_Upgrade:AddToggle("Auto_Melee", {
+Text = "Auto Melee",
+Default = false,
+Callback = function(p151)
+_G.Auto_Melee = p151
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Melee then
+statsSetings("Melee", pSats)
+end
+end)
+end
+end)
+StatsUpg = GRP_Esp_Stats_Upgrade:AddToggle("Auto_Swords", {
+Text = "Auto Swords",
+Default = false,
+Callback = function(p152)
+_G.Auto_Sword = p152
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Sword then
+statsSetings("Sword", pSats)
+end
+end)
+end
+end)
+
+do
+StatsUpg = GRP_Esp_Stats_Upgrade:AddToggle("Auto_Gun", {
+Text = "Auto Gun",
+Default = false,
+Callback = function(p153)
+_G.Auto_Gun = p153
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Gun then
+statsSetings("Gun", pSats)
+end
+end)
+end
+end)
+end
+
+do
+StatsUpg = GRP_Esp_Stats_Upgrade:AddToggle("Auto_Blox_Fruit", {
+Text = "Auto Blox Fruit",
+Default = false,
+Callback = function(p154)
+_G.Auto_DevilFruit = p154
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_DevilFruit then
+statsSetings("Devil", pSats)
+end
+end)
+end
+end)
+
+do
+StatsUpg = GRP_Esp_Stats_Upgrade:AddToggle("Auto_Defense", {
+Text = "Auto Defense",
+Default = false,
+Callback = function(p155)
+_G.Auto_Defense = p155
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Defense then
+statsSetings("Defense", pSats)
+end
+end)
+end
+end)
+GRP_Fish_Fishing = t15.Fish:AddLeftGroupbox("Fishing")
+GRP_Fish_Fishing:AddDropdown("Select_Fishing_Rod", {
+Text = "Select Fishing Rod",
+Values = {
+"Fishing Rod",
+"Gold Rod",
+"Shark Rod",
+"Shell Rod",
+"Treasure Rod"
+},
+Default = "Fishing Rod",
+Callback = function(p156)
+_G.SelectedRod = p156
+end
+})
+BaitDropdown = GRP_Fish_Fishing:AddDropdown("Select_Bait", {
+Text = "Select Bait",
+Values = {
+"Basic Bait",
+"Kelp Bait",
+"Good Bait",
+"Abyssal Bait",
+"Frozen Bait",
+"Epic Bait",
+"Carnivore Bait"
+},
+Default = "Basic Bait",
+Callback = function(p157)
+_G.SelectedBait = p157
+
+if _G.AutoBuyBait then
+pcall(function()
+t8.RFCraft:InvokeServer("Craft", _G.SelectedBait, {})
+end)
+end
+end
+})
+BuyBaitToggle = GRP_Fish_Fishing:AddToggle("Auto_Buy_Bait", {
+Text = "Auto Buy Bait",
+Default = false,
+Callback = function(p158)
+_G.AutoBuyBait = p158
+
+if p158 then
+pcall(function()
+t8.RFCraft:InvokeServer("Craft", _G.SelectedBait, {})
+end)
+end
+end
+})
+task.spawn(function()
+while task.wait(2) do
+if _G.AutoBuyBait and _G.SelectedBait then
+local exitTo
+
+repeat
+pcall(function()
+t8.RFCraft:InvokeServer("Craft", _G.SelectedBait, {})
+end)
+exitTo = nil
+
+while task.wait(2) do
+if _G.AutoBuyBait and _G.SelectedBait then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+FishingToggle = GRP_Fish_Fishing:AddToggle("Auto_Fishing", {
+Text = "Auto Fishing",
+Default = false,
+Callback = function(p159)
+_G.AutoFishing = p159
+end
+})
+
+local Players = game:GetService("Players")
+
+do
+local LocalPlayer = Players.LocalPlayer
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage2 = game:GetService("ReplicatedStorage")
+local FishReplicated = ReplicatedStorage2:WaitForChild("FishReplicated")
+local FishingRequest = FishReplicated:WaitForChild("FishingRequest")
+local Config = require(FishReplicated.FishingClient.Config)
+local GetWaterHeightAtLocation = require(ReplicatedStorage2.Util.GetWaterHeightAtLocation)
+local MaxLaunchDistance = Config.Rod.MaxLaunchDistance
+
+task.spawn(function()
+while task.wait(0.5) do
+if _G.AutoFishing then
+local exitTo
+
+repeat
+pcall(function()
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+
+if not HumanoidRootPart then
+return
+end
+
+local Tool = Character:FindFirstChildOfClass("Tool")
+
+if _G.SelectedRod and (not Tool or Tool.Name ~= _G.SelectedRod) then
+local _GSelectedRod = LocalPlayer.Backpack:FindFirstChild(_G.SelectedRod)
+
+if _GSelectedRod then
+Character.Humanoid:EquipTool(_GSelectedRod)
+Tool = _GSelectedRod
+end
+end
+
+if Tool then
+local v751 = GetWaterHeightAtLocation(HumanoidRootPart.Position)
+local _, v753 = Workspace:FindPartOnRayWithIgnoreList(Ray.new(Character.Head.Position, HumanoidRootPart.CFrame.LookVector * MaxLaunchDistance), {
+Character,
+Workspace.Characters,
+Workspace.Enemies
+})
+local vector3 = v753 and Vector3.new(v753.X, math.max(v753.Y, v751), v753.Z)
+local attribute = Tool:GetAttribute("State")
+local attribute2 = Tool:GetAttribute("ServerState")
+
+if vector3 and (attribute == "ReeledIn" or attribute2 == "ReeledIn") then
+FishingRequest:InvokeServer("StartCasting")
+task.wait()
+FishingRequest:InvokeServer("CastLineAtLocation", vector3, 100, true)
+elseif attribute2 == "Biting" then
+FishingRequest:InvokeServer("Catching", true)
+task.wait(0.1)
+FishingRequest:InvokeServer("Catch", 1)
+end
+end
+end)
+exitTo = nil
+
+while task.wait(0.5) do
+if _G.AutoFishing then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+end
+
+do
+FishingQ = GRP_Fish_Fishing:AddToggle("Auto_Quest_Fishing", {
+Text = "Auto Quest Fishing",
+Default = false,
+Callback = function(p160)
+_G.AutoFishingQuest = p160
+end
+})
+end
+
+do
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local RFJobsRemoteFunction = game:GetService("ReplicatedStorage").Modules.Net:WaitForChild("RF/JobsRemoteFunction")
+
+local function v759()
+local Quest = LocalPlayer.PlayerGui:FindFirstChild("Quest") or LocalPlayer.PlayerGui:FindFirstChild("QuestGui")
+
+if Quest and Quest:FindFirstChild("Container") then
+if Quest.Container:FindFirstChild("QuestTitle") then
+return true
+end
+end
+
+return false
+end
+
+task.spawn(function()
+while task.wait(1) do
+if _G.AutoFishingQuest then
+local exitTo
+
+repeat
+pcall(function()
+if not v759() then
+RFJobsRemoteFunction:InvokeServer("FishingNPC", "Angler", "AskQuest")
+end
+end)
+exitTo = nil
+
+while task.wait(1) do
+if _G.AutoFishingQuest then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+end
+
+QuestToggle = GRP_Fish_Fishing:AddToggle("Auto_Complete_Quest", {
+Text = "Auto Complete Quest",
+Default = false,
+Callback = function(p161)
+_G.AutoQuestComplete = p161
+
+if p161 then
+pcall(function()
+t8.RFJobsRemoteFunction:InvokeServer("FishingNPC", "FinishQuest")
+end)
+end
+end
+})
+
+do
+task.spawn(function()
+while task.wait(5) do
+if _G.AutoQuestComplete then
+pcall(function()
+t8.RFJobsRemoteFunction:InvokeServer("FishingNPC", "FinishQuest")
+end)
+end
+end
+end)
+end
+
+SellFishToggle = GRP_Fish_Fishing:AddToggle("Auto_Sell_Fish", {
+Text = "Auto Sell Fish",
+Default = false,
+Callback = function(p162)
+_G.AutoSellFish = p162
+
+if p162 then
+pcall(function()
+t8.RFJobsRemoteFunction:InvokeServer("FishingNPC", "SellFish")
+end)
+end
+end
+})
+
+do
+task.spawn(function()
+while task.wait(5) do
+if _G.AutoSellFish then
+pcall(function()
+t8.RFJobsRemoteFunction:InvokeServer("FishingNPC", "SellFish")
+end)
+end
+end
+end)
+end
+
+SpamSkillZ = GRP_Fish_Fishing:AddToggle("Auto_Spam_Skill_Z", {
+Text = "Auto Spam Skill Z",
+Default = false,
+Callback = function(p163)
+_G.AutoSkillZ = p163
+end
+})
+
+do
+local RFJobToolAbilities = game:GetService("ReplicatedStorage").Modules.Net:WaitForChild("RF/JobToolAbilities")
+
+task.spawn(function()
+while task.wait(0.5) do
+if _G.AutoSkillZ then
+pcall(function()
+RFJobToolAbilities:InvokeServer("Z", true)
+end)
+end
+end
+end)
+end
+
+GRP_Quests_Auto_Quest_Sea_2 = t15.Quests:AddLeftGroupbox("Auto Quest Sea 2")
+
+do
+TravelDress = GRP_Quests_Auto_Quest_Sea_2:AddToggle("Auto_Quest_Sea_2", {
+Text = "Auto Quest Sea 2",
+Default = false,
+Callback = function(p164)
+_G.TravelDres = p164
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.TravelDres then
+if plr.Data.Level.Value >= 700 then
+if workspace.Map.Ice.Door.CanCollide == true and workspace.Map.Ice.Door.Transparency == 0 then
+replicated.Remotes.CommF_:InvokeServer("DressrosaQuestProgress", "Detective")
+EquipWeapon("Key")
+
+while true do
+wait()
+_tp(CFrame.new(1347.7124, 37.3751602, -1325.6488))
+
+if _G.TravelDres then
+if Root.Position == CFrame.new(1347.7124, 37.3751602, -1325.6488).Position then
+break
+end
+else
+break
+end
+end
+else
+if workspace.Map.Ice.Door.CanCollide ~= false then
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+
+return
+end
+
+if workspace.Map.Ice.Door.Transparency == 1 then
+if Enemies:FindFirstChild("Ice Admiral") then
+for _, child in pairs(Enemies:GetChildren()) do
+if child.Name == "Ice Admiral" and t9.Alive(child) then
+while true do
+task.wait()
+t9.Kill(child, _G.TravelDres)
+
+if _G.TravelDres == false then
+break
+elseif child.Humanoid.Health <= 0 then
+break
+end
+end
+
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+end
+end
+else
+_tp(CFrame.new(1347.7124, 37.3751602, -1325.6488))
+end
+else
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+end
+end
+end
+end
+end)
+end
+end)
+Zou = GRP_Quests_Auto_Quest_Sea_2:AddToggle("Auto_Quest_Sea_3", {
+Text = "Auto Quest Sea 3",
+Default = false,
+Callback = function(p165)
+_G.AutoZou = p165
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.AutoZou and plr.Data.Level.Value >= 1500 then
+if replicated.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo") == 3 then
+if replicated.Remotes.CommF_:InvokeServer("GetUnlockables").FlamingoAccess ~= nil then
+replicated.Remotes.CommF_:InvokeServer("F_", "TravelZou")
+
+if replicated.Remotes.CommF_:InvokeServer("ZQuestProgress", "Check") == 0 then
+local ripIndra = GetConnectionEnemies("rip_indra")
+
+if ripIndra then
+while true do
+wait()
+t9.Kill(ripIndra, _G.AutoZou)
+
+if _G.AutoZou then
+if not ripIndra.Parent or ripIndra.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+
+Check = 2
+
+repeat
+wait()
+replicated.Remotes.CommF_:InvokeServer("F_", "TravelZou")
+until Check == 1
+else
+replicated.Remotes.CommF_:InvokeServer("F_", "ZQuestProgress", "Check")
+wait(0.1)
+replicated.Remotes.CommF_:InvokeServer("F_", "ZQuestProgress", "Begin")
+end
+elseif replicated.Remotes.CommF_:InvokeServer("ZQuestProgress", "Check") == 1 then
+replicated.Remotes.CommF_:InvokeServer("F_", "TravelZou")
+else
+local v766 = GetConnectionEnemies("Don Swan")
+
+if v766 then
+while true do
+wait()
+t9.Kill(v766, _G.AutoZou)
+
+if _G.AutoZou then
+if not v766.Parent or v766.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+while true do
+wait()
+_tp(CFrame.new(2288.802, 15.1870775, 863.034607))
+
+if _G.AutoZou then
+if Root.Position == CFrame.new(2288.802, 15.1870775, 863.034607).Position then
+break
+end
+else
+break
+end
+end
+
+if Root.CFrame == CFrame.new(2288.802, 15.1870775, 863.034607) then
+notween(CFrame.new(2288.802, 15.1870775, 863.034607))
+end
+end
+end
+elseif replicated.Remotes.CommF_:InvokeServer("GetUnlockables").FlamingoAccess == nil then
+TabelDevilFruitStore = {}
+TabelDevilFruitOpen = {}
+
+for _, v1 in pairs(replicated.Remotes.CommF_:InvokeServer("getInventoryFruits")) do
+for k, v2 in pairs(v1) do
+if k == "Name" then
+table.insert(TabelDevilFruitStore, v2)
+end
+end
+end
+
+local next_ = next
+local response, v773 = game.ReplicatedStorage:WaitForChild("Remotes").CommF_:InvokeServer("GetFruits")
+
+for _, v1 in next_, response, v773 do
+if v1.Price >= 1000000 then
+table.insert(TabelDevilFruitOpen, v1.Name)
+end
+end
+
+for _, v1 in pairs(TabelDevilFruitOpen) do
+for _, v2 in pairs(TabelDevilFruitStore) do
+if v1 == v2 then
+if replicated.Remotes.CommF_:InvokeServer("GetUnlockables").FlamingoAccess == nil then
+if plr.Backpack:FindFirstChild(v2) then
+replicated.Remotes.CommF_:InvokeServer("F_", "TalkTrevor", "1")
+replicated.Remotes.CommF_:InvokeServer("F_", "TalkTrevor", "2")
+replicated.Remotes.CommF_:InvokeServer("F_", "TalkTrevor", "3")
+else
+replicated.Remotes.CommF_:InvokeServer("F_", "LoadFruit", v2)
+end
+end
+end
+end
+end
+
+replicated.Remotes.CommF_:InvokeServer("F_", "TalkTrevor", "1")
+replicated.Remotes.CommF_:InvokeServer("F_", "TalkTrevor", "2")
+replicated.Remotes.CommF_:InvokeServer("F_", "TalkTrevor", "3")
+end
+elseif replicated.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo") == 0 then
+if string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Swan Pirates") and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "50") and plr.PlayerGui.Main.Quest.Visible == true then
+local v780 = GetConnectionEnemies("Swan Pirate")
+
+if v780 then
+pcall(function()
+while true do
+wait()
+t9.Kill(v780, _G.AutoZou)
+
+if v780.Parent then
+if v780.Humanoid.Health <= 0 or _G.AutoZou == false or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+else
+break
+end
+end
+end)
+else
+_tp(CFrame.new(1057.92761, 137.614319, 1242.08069))
+end
+else
+_tp(CFrame.new(-456.28952, 73.0200958, 299.895966))
+end
+elseif replicated.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo") == 1 then
+local Jeremy = GetConnectionEnemies("Jeremy")
+
+if Jeremy then
+while true do
+wait()
+t9.Kill(Jeremy, _G.AutoZou)
+
+if Jeremy.Parent then
+if Jeremy.Humanoid.Health <= 0 or _G.AutoZou == false then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(2099.88159, 448.931, 648.997375))
+end
+elseif replicated.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo") == 2 then
+while true do
+wait()
+_tp(CFrame.new(-1836, 11, 1714))
+
+if _G.AutoZou then
+if Root.Position == CFrame.new(-1836, 11, 1714).Position then
+break
+end
+else
+break
+end
+end
+
+if Root.CFrame == CFrame.new(-1836, 11, 1714) then
+notween(CFrame.new(-1836, 11, 1714))
+end
+
+notween(CFrame.new(-1850.49329, 13.1789551, 1750.89685))
+wait(0.1)
+notween(CFrame.new(-1858.87305, 19.3777466, 1712.01807))
+wait(0.1)
+notween(CFrame.new(-1803.94324, 16.5789185, 1750.89685))
+wait(0.1)
+notween(CFrame.new(-1858.55835, 16.8604317, 1724.79541))
+wait(0.1)
+notween(CFrame.new(-1869.54224, 15.987854, 1681.00659))
+wait(0.1)
+notween(CFrame.new(-1800.0979, 16.4978027, 1684.52368))
+wait(0.1)
+notween(CFrame.new(-1819.26343, 14.795166, 1717.90625))
+wait(0.1)
+notween(CFrame.new(-1813.51843, 14.8604736, 1724.79541))
+end
+end
+end)
+end
+end)
+GRP_Quests_Tushita_Yama = t15.Quests:AddLeftGroupbox("Tushita + Yama")
+Q = GRP_Quests_Tushita_Yama:AddToggle("Auto_Tushita_Sword", {
+Text = "Auto Tushita Sword",
+Default = false,
+Callback = function(p166)
+_G.Auto_Tushita = p166
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Tushita then
+if workspace.Map.Turtle:FindFirstChild("TushitaGate") then
+if GetBP("Holy Torch") then
+EquipWeapon("Holy Torch")
+task.wait(1)
+
+while true do
+task.wait()
+_tp(CFrame.new(-10752, 417, -9366))
+
+if _G.Auto_Tushita then
+if (CFrame.new(-10752, 417, -9366).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+break
+end
+else
+break
+end
+end
+
+wait(0.7)
+
+while true do
+task.wait()
+_tp(CFrame.new(-11672, 334, -9474))
+
+if _G.Auto_Tushita then
+if (CFrame.new(-11672, 334, -9474).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+break
+end
+else
+break
+end
+end
+
+wait(0.7)
+
+while true do
+task.wait()
+_tp(CFrame.new(-12132, 521, -10655))
+
+if _G.Auto_Tushita then
+if (CFrame.new(-12132, 521, -10655).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+break
+end
+else
+break
+end
+end
+
+wait(0.7)
+
+while true do
+task.wait()
+_tp(CFrame.new(-13336, 486, -6985))
+
+if _G.Auto_Tushita then
+if (CFrame.new(-13336, 486, -6985).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+break
+end
+else
+break
+end
+end
+
+wait(0.7)
+
+while true do
+task.wait()
+_tp(CFrame.new(-13489, 332, -7925))
+
+if _G.Auto_Tushita then
+if (CFrame.new(-13489, 332, -7925).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(5148.03613, 162.352493, 910.548218))
+wait(0.7)
+end
+else
+local Longma = GetConnectionEnemies("Longma")
+
+if Longma then
+while true do
+task.wait()
+t9.Kill(Longma, _G.Auto_Tushita)
+
+if Longma.Humanoid.Health <= 0 then
+break
+elseif not _G.Auto_Tushita or not Longma.Parent then
+break
+end
+end
+elseif replicated:FindFirstChild("Longma") then
+_tp(replicated:FindFirstChild("Longma").HumanoidRootPart.CFrame * CFrame.new(0, 40, 0))
+end
+end
+end
+end)
+end
+end)
+end
+
+do
+Q = GRP_Quests_Tushita_Yama:AddToggle("Auto_Yama_Sword", {
+Text = "Auto Yama Sword",
+Default = false,
+Callback = function(p167)
+_G.Auto_Yama = p167
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Yama then
+if replicated.Remotes.CommF_:InvokeServer("EliteHunter", "Progress") < 30 then
+_G.FarmEliteHunt = true
+elseif replicated.Remotes.CommF_:InvokeServer("EliteHunter", "Progress") > 30 then
+_G.FarmEliteHunt = false
+
+if (workspace.Map.Waterfall.SealedKatana.Handle.Position - plr.Character.HumanoidRootPart.Position).Magnitude >= 20 then
+_tp(workspace.Map.Waterfall.SealedKatana.Handle.CFrame)
+
+local Ghost = GetConnectionEnemies("Ghost")
+
+if Ghost then
+while true do
+wait()
+t9.Kill(Ghost, _G.Auto_Yama)
+
+if Ghost.Humanoid.Health <= 0 then
+break
+elseif not Ghost.Parent or not _G.Auto_Yama then
+break
+end
+end
+
+fireclickdetector(workspace.Map.Waterfall.SealedKatana.Handle.ClickDetector)
+end
+end
+end
+end
+end)
+end
+end)
+end
+
+GRP_Quests_Skull_Guitars_Misc = t15.Quests:AddLeftGroupbox("Skull Guitars / Misc")
+
+do
+local v784 = GRP_Quests_Skull_Guitars_Misc:AddLabel("")
+
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if Quest1 == true then
+v784:SetText("Quest Number : Quest1")
+elseif Quest2 == true then
+v784:SetText("Quest Number : Quest2")
+elseif Quest3 == true then
+v784:SetText("Quest Number : Quest3")
+elseif Quest4 == true then
+v784:SetText("Quest Number : Quest4")
+elseif GetWP("Skull Guitar") then
+v784:SetText("Quest Number : Collect!!")
+else
+v784:SetText("Quest Number : No Quest!!")
+end
+end)
+end
+end)
+end
+
+do
+GRP_Quests_Skull_Guitars_Misc:AddToggle("Auto_Skull_Guitar", {
+Text = "Auto Skull Guitar",
+Default = false,
+Callback = function(p168)
+_G.Auto_Soul_Guitar = p168
+end
+})
+end
+
+do
+task.spawn(function()
+while wait() do
+if _G.Auto_Soul_Guitar then
+pcall(function()
+local v785 = GetConnectionEnemies("Living Zombie")
+
+if v785 then
+v785.HumanoidRootPart.CFrame = CFrame.new(-10138.3974609375, 138.6524658203125, 5902.89208984375)
+v785.Head.CanCollide = false
+v785.Humanoid.Sit = false
+v785.HumanoidRootPart.CanCollide = false
+v785.Humanoid.JumpPower = 0
+v785.Humanoid.WalkSpeed = 0
+
+if v785.Humanoid:FindFirstChild("Animator") then
+v785.Humanoid:FindFirstChild("Animator"):Destroy()
+end
+end
+end)
+end
+end
+end)
+end
+
+do
+getT = function(p169)
+local Rotation
+
+if p169 == 1 then
+Rotation = workspace.Map["Haunted Castle"].Tablet.Segment1.Line.Rotation
+elseif p169 == 3 then
+Rotation = workspace.Map["Haunted Castle"].Tablet.Segment3.Line.Rotation
+elseif p169 == 4 then
+Rotation = workspace.Map["Haunted Castle"].Tablet.Segment4.Line.Rotation
+elseif p169 == 7 then
+Rotation = workspace.Map["Haunted Castle"].Tablet.Segment7.Line.Rotation
+elseif p169 == 10 then
+Rotation = workspace.Map["Haunted Castle"].Tablet.Segment10.Line.Rotation
+end
+
+if Rotation then
+return Rotation.Z
+end
+end
+end
+
+do
+getRT = function(p170)
+local Rotation
+
+for _, child in pairs(workspace.Map["Haunted Castle"].Trophies.Quest:GetChildren()) do
+if p170 == 1 and child.Name == "Trophy1" and child:FindFirstChild("Handle") then
+Rotation = child.Handle.Rotation
+elseif p170 == 2 and child.Name == "Trophy2" and child:FindFirstChild("Handle") then
+Rotation = child.Handle.Rotation
+elseif p170 == 3 and child.Name == "Trophy3" and child:FindFirstChild("Handle") then
+Rotation = child.Handle.Rotation
+elseif p170 == 4 and child.Name == "Trophy4" and child:FindFirstChild("Handle") then
+Rotation = child.Handle.Rotation
+elseif p170 == 5 and child.Name == "Trophy5" and child:FindFirstChild("Handle") then
+Rotation = child.Handle.Rotation
+end
+
+if Rotation then
+return Rotation.Z
+end
+end
+end
+end
+
+do
+GetFirePlacard = function(p171, p172)
+if tostring(workspace.Map["Haunted Castle"]["Placard" .. p171][p172].Indicator.BrickColor) ~= "Pearl" then
+fireclickdetector(workspace.Map["Haunted Castle"]["Placard" .. p171][p172].ClickDetector)
+end
+end
+end
+
+do
+spawn(function()
+repeat
+task.wait()
+until _G.Auto_Soul_Guitar
+
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Soul_Guitar and World3 then
+replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 2)
+replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 2, true)
+
+if replicated.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Check") == nil then
+_tp(CFrame.new(-8655.0166015625, 141.31669616699219, 6160.0224609375))
+replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 2)
+replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 2, true)
+elseif replicated.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Check").Swamp == false then
+Quest1 = true
+Quest2 = false
+Quest3 = false
+Quest4 = false
+
+local v790 = GetConnectionEnemies("Living Zombie")
+
+if v790 then
+while true do
+task.wait()
+t9.Kill(v790, _G.Auto_Soul_Guitar)
+
+if _G.Auto_Soul_Guitar then
+if v790.Humanoid.Health <= 0 or not v790.Parent or workspace.Map["Haunted Castle"].SwampWater.Color ~= Color3.fromRGB(117, 0, 0) then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-10170.7275390625, 138.6524658203125, 5934.26513671875))
+end
+elseif replicated.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Check").Gravestones == false then
+Quest1 = false
+Quest2 = true
+Quest3 = false
+Quest4 = false
+GetFirePlacard("7", "Left")
+GetFirePlacard("6", "Left")
+GetFirePlacard("5", "Left")
+GetFirePlacard("4", "Right")
+GetFirePlacard("3", "Left")
+GetFirePlacard("2", "Right")
+GetFirePlacard("1", "Right")
+elseif replicated.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Check").Ghost == false then
+replicated.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Ghost")
+replicated.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Ghost", true)
+elseif replicated.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Check").Trophies == false then
+Quest1 = false
+Quest2 = false
+Quest3 = true
+Quest4 = false
+_tp(CFrame.new(-9532.8232421875, 6.4716677665710449, 6078.068359375))
+
+local v791, v792
+
+repeat
+wait()
+v792 = getRT(1)
+v791 = getT(1)
+
+if v792 and v791 then
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment1:FindFirstChild("ClickDetector"))
+end
+until v792 == v791
+
+local v793, v794
+
+repeat
+wait()
+v794 = getRT(2)
+v793 = getT(3)
+
+if v794 and v793 then
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment3:FindFirstChild("ClickDetector"))
+end
+until v794 == v793
+
+local v795, v796
+
+repeat
+wait()
+v796 = getRT(3)
+v795 = getT(4)
+
+if v796 and v795 then
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment4:FindFirstChild("ClickDetector"))
+end
+until v796 == v795
+
+local v797, v798
+
+repeat
+wait()
+v798 = getRT(4)
+v797 = getT(7)
+
+if v798 and v797 then
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment7:FindFirstChild("ClickDetector"))
+end
+until v798 == v797
+
+local v799, v800
+
+repeat
+wait()
+v800 = getRT(5)
+v799 = getT(10)
+
+if v800 and v799 then
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment10:FindFirstChild("ClickDetector"))
+end
+until v800 == v799
+
+while true do
+wait()
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment2:FindFirstChild("ClickDetector"))
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment5:FindFirstChild("ClickDetector"))
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment6:FindFirstChild("ClickDetector"))
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment8:FindFirstChild("ClickDetector"))
+fireclickdetector(workspace.Map["Haunted Castle"].Tablet.Segment9:FindFirstChild("ClickDetector"))
+
+if workspace.Map["Haunted Castle"].Tablet.Segment2.Line.Rotation.Z == 0 then
+break
+elseif workspace.Map["Haunted Castle"].Tablet.Segment5.Line.Rotation.Z == 0 or workspace.Map["Haunted Castle"].Tablet.Segment6.Line.Rotation.Z == 0 or workspace.Map["Haunted Castle"].Tablet.Segment8.Line.Rotation.Z == 0 or workspace.Map["Haunted Castle"].Tablet.Segment9.Line.Rotation.Z == 0 then
+break
+end
+end
+elseif replicated.Remotes.CommF_:InvokeServer("GuitarPuzzleProgress", "Check").Pipes == false then
+Quest1 = false
+Quest2 = false
+Quest3 = false
+Quest4 = true
+_tp(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part3.CFrame)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part3.ClickDetector)
+_tp(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part4.CFrame)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part4.ClickDetector)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part4.ClickDetector)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part4.ClickDetector)
+_tp(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part6.CFrame)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part6.ClickDetector)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part6.ClickDetector)
+_tp(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part8.CFrame)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part8.ClickDetector)
+_tp(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part10.CFrame)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part10.ClickDetector)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part10.ClickDetector)
+fireclickdetector(workspace.Map["Haunted Castle"]["Lab Puzzle"].ColorFloor.Model.Part10.ClickDetector)
+end
+end
+end)
+end
+end)
+end
+
+do
+GRP_Quests_Skull_Guitars_Misc:AddToggle("Auto_Farm_Material_Skull_Guitar", {
+Text = "Auto Farm Material Skull Guitar",
+Default = false,
+Callback = function(p173)
+_G.AutoMatSoul = p173
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.AutoMatSoul and GetWP("Skull Guitar") == false then
+if GetM("Bones") >= 500 and GetM("Ectoplasm") >= 250 and GetM("Dark Fragment") >= 1 then
+replicated.Remotes.CommF_:InvokeServer("soulGuitarBuy", true)
+elseif not (GetM("Ectoplasm") <= 250) then
+if GetM("Dark Fragment") < 1 then
+if _G.AutoMatSoul and World2 then
+local Darkbeard = GetConnectionEnemies("Darkbeard")
+
+if Darkbeard then
+while true do
+task.wait()
+t9.Kill(Darkbeard, _G.AutoMatSoul)
+
+if _G.AutoMatSoul then
+break
+elseif Darkbeard.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(3798.4575195313, 13.826690673828, -3399.806640625))
+end
+else
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+end
+
+if not GetConnectionEnemies("Darkbeard") then
+Hop()
+end
+elseif GetM("Bones") <= 500 then
+if _G.AutoMatSoul and World3 then
+local v802 = GetConnectionEnemies({
+"Reborn Skeleton",
+"Living Zombie",
+"Demonic Soul",
+"Posessed Mummy"
+})
+
+if v802 then
+while true do
+task.wait()
+t9.Kill(v802, _G.AutoMatSoul)
+
+if _G.AutoMatSoul then
+if v802.Humanoid.Health <= 0 or not v802.Parent or v802.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-9504.8564453125, 172.14292907714844, 6057.259765625))
+end
+else
+replicated.Remotes.CommF_:InvokeServer("TravelZou")
+end
+end
+elseif _G.AutoMatSoul and World2 then
+local v803 = GetConnectionEnemies({
+"Ship Deckhand",
+"Ship Engineer",
+"Ship Steward",
+"Ship Officer",
+"Arctic Warrior"
+})
+
+if v803 then
+while true do
+task.wait()
+t9.Kill(v803, _G.AutoMatSoul)
+
+if _G.AutoMatSoul then
+if not v803.Parent or v803.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(923.21252441406, 126.9760055542, 32852.83203125))
+end
+else
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+end
+end
+end)
+end
+end)
+GRP_Quests_Cursed_Dual_Katana = t15.Quests:AddLeftGroupbox("Cursed Dual Katana")
+
+do
+local v804 = GRP_Quests_Cursed_Dual_Katana:AddLabel("Quest Numbers :")
+
+spawn(function()
+while wait(0.2) do
+if QuestYama_1 == true then
+v804:SetText("Quest Numbers : yama quest 1")
+elseif QuestYama_2 == true then
+v804:SetText("Quest Numbers : yama quest 2")
+elseif QuestYama_3 == true then
+v804:SetText("Quest Numbers : yama quest 3")
+elseif QuestTushita_1 == true then
+v804:SetText("Quest Numbers : tushita quest 1")
+elseif QuestTushita_2 == true then
+v804:SetText("Quest Numbers : tushita quest 2")
+elseif GetWP("Cursed Dual Katana") then
+v804:SetText("Quest Numbers : CDK done!!")
+end
+end
+end)
+end
+
+do
+Q = GRP_Quests_Cursed_Dual_Katana:AddToggle("Auto_Get_CDK_[_Last_Quest_]", {
+Text = "Auto Get CDK [ Last Quest ]",
+Default = false,
+Callback = function(p174)
+_G.CDK = p174
+end
+})
+end
+
+do
+spawn(function()
+if wait(Sec) then
+repeat
+pcall(function()
+if _G.CDK then
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress", "Good")
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress", "Evil")
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Boss")
+
+local v805 = GetConnectionEnemies("Cursed Skeleton Boss")
+
+if v805 then
+repeat
+wait()
+
+if plr.Character:FindFirstChild("Yama") then
+EquipWeapon("Yama")
+else
+if plr.Backpack:FindFirstChild("Yama") then
+EquipWeapon("Yama")

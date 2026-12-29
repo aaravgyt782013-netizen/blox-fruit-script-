@@ -1,0 +1,1512 @@
+if v1.Price >= 1000000 then
+table.insert(FruitPrice, v1.Name)
+end
+end
+
+for _, v1 in pairs(replicated.Remotes.CommF_:InvokeServer("getInventoryFruits")) do
+for k, v2 in pairs(v1) do
+if k == "Name" then
+table.insert(FruitStore, v2)
+end
+end
+
+replicated.Remotes.CommF_:InvokeServer("Cousin", "Buy")
+
+for _, v2 in pairs(FruitPrice) do
+for _, v3 in pairs(FruitStore) do
+if v2 == v3 then
+if replicated.Remotes.CommF_:InvokeServer("GetUnlockables").FlamingoAccess == nil then
+_G.StoreF = false
+
+if plr.Backpack:FindFirstChild(FruitStore) then
+replicated.Remotes.CommF_:InvokeServer("TalkTrevor", "1")
+replicated.Remotes.CommF_:InvokeServer("TalkTrevor", "2")
+replicated.Remotes.CommF_:InvokeServer("TalkTrevor", "3")
+else
+replicated.Remotes.CommF_:InvokeServer("LoadFruit", tostring(v2))
+end
+end
+end
+end
+end
+
+if replicated.Remotes.CommF_:InvokeServer("GetUnlockables").FlamingoAccess ~= nil then
+_G.StoreF = true
+_G.Auto_DonAcces = false
+end
+end
+end
+end)
+end
+end
+end)
+
+do
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Swan_Glasses", {
+Text = "Auto Swan Glasses",
+Default = false,
+Callback = function(p197)
+_G.Auto_SwanGG = p197
+end
+})
+end
+
+do
+spawn(function()
+while wait(0.2) do
+if _G.Auto_SwanGG then
+pcall(function()
+local v885 = GetConnectionEnemies("Don Swan")
+
+if v885 then
+while true do
+wait()
+t9.Kill(v885, _G.Auto_SwanGG)
+
+if _G.Auto_SwanGG == false then
+break
+elseif not v885.Parent or v885.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(2286.2004394531, 15.177839279175, 863.8388671875))
+end
+end)
+end
+end
+end)
+end
+
+GRP_Quests_Cavender_Twin_Hooks_Bigmom = t15.Quests:AddLeftGroupbox("Cavender + Twin Hooks + Bigmom")
+
+do
+Q = GRP_Quests_Cavender_Twin_Hooks_Bigmom:AddToggle("Auto_Bigmom", {
+Text = "Auto Bigmom",
+Default = false,
+Callback = function(p198)
+_G.AutoBigmom = p198
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.AutoBigmom then
+pcall(function()
+local v886 = GetConnectionEnemies("Cake Queen")
+
+if v886 then
+while true do
+task.wait()
+t9.Kill(v886, _G.AutoBigmom)
+
+if _G.AutoBigmom then
+if not v886.Parent or v886.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-709.31329345703125, 381.6005859375, -11011.396484375))
+end
+end)
+end
+end
+end)
+end
+
+do
+Q = GRP_Quests_Cavender_Twin_Hooks_Bigmom:AddToggle("Auto_Canvendish_Sword", {
+Text = "Auto Canvendish Sword",
+Default = false,
+Callback = function(p199)
+_G.Auto_Cavender = p199
+ender = v
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Cavender then
+local v887 = GetConnectionEnemies("Beautiful Pirate")
+
+if v887 then
+while true do
+wait()
+t9.Kill(v887, _G.Auto_Cavender)
+
+if _G.Auto_Cavender then
+if v887.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(5283.609375, 22.56223487854, -110.78285217285))
+end
+end
+end)
+end
+end)
+
+do
+Q = GRP_Quests_Cavender_Twin_Hooks_Bigmom:AddToggle("Auto_Twin_Hooks", {
+Text = "Auto Twin Hooks",
+Default = false,
+Callback = function(p200)
+_G.TwinHook = p200
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.TwinHook then
+local v888 = GetConnectionEnemies("Captain Elephant")
+
+if v888 then
+while true do
+wait()
+t9.Kill(v888, _G.TwinHook)
+
+if _G.TwinHook then
+if v888.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-12471.169921875, 374.94024658203, -7551.677734375))
+wait(0.2)
+_tp(CFrame.new(-13376.7578125, 433.28689575195, -8071.392578125))
+end
+end
+end)
+end
+end)
+end
+
+Q = GRP_Quests_Cavender_Twin_Hooks_Bigmom:AddToggle("Auto_Serpent_Bow", {
+Text = "Auto Serpent Bow",
+Default = false,
+Callback = function(p201)
+_G.AutoSerpentBow = p201
+end
+})
+spawn(function()
+while wait(Sec) do
+if _G.AutoSerpentBow then
+local v889 = GetConnectionEnemies("Hydra Leader")
+
+if v889 then
+while true do
+wait()
+t9.Kill(v889, _G.AutoSerpentBow)
+
+if _G.AutoSerpentBow then
+if not v889.Parent or v889.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(5821.89794921875, 1019.0950927734375, -73.719230651855469))
+end
+end
+end
+end)
+
+do
+Q = GRP_Quests_Cavender_Twin_Hooks_Bigmom:AddToggle("Auto_Lei_Accessory", {
+Text = "Auto Lei Accessory",
+Default = false,
+Callback = function(p202)
+_G.AutoKilo = p202
+end
+})
+end
+
+spawn(function()
+while wait(0.2) do
+if _G.AutoKilo then
+pcall(function()
+local v890 = GetConnectionEnemies("Kilo Admiral")
+
+if v890 then
+while true do
+task.wait()
+t9.Kill(v890, _G.AutoKilo)
+
+if _G.AutoKilo then
+if not v890.Parent or v890.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(2764.2233886719, 432.46154785156, -7144.4580078125))
+end
+end)
+end
+end
+end)
+GRP_Quests_Buso_Aura_Colours = t15.Quests:AddLeftGroupbox("Buso/Aura Colours")
+Q = GRP_Quests_Buso_Aura_Colours:AddToggle("Auto_Teleport_Barista_Cousin", {
+Text = "Auto Teleport Barista Cousin",
+Default = false,
+Callback = function(p203)
+_G.Tp_MasterA = p203
+end
+})
+
+do
+spawn(function()
+while wait() do
+if _G.Tp_MasterA then
+pcall(function()
+for _, child in pairs(replicated.NPCs:GetChildren()) do
+if child.Name == "Barista Cousin" then
+_tp(child.HumanoidRootPart.CFrame)
+end
+end
+end)
+end
+end
+end)
+end
+
+do
+GRP_Quests_Buso_Aura_Colours:AddButton({
+Text = "Buy Buso Colors",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("ColorsDealer", "2")
+end
+})
+end
+
+Q = GRP_Quests_Buso_Aura_Colours:AddToggle("Auto_Rainbow_Colors", {
+Text = "Auto Rainbow Colors",
+Default = false,
+Callback = function(p204)
+_G.Auto_Rainbow_Haki = p204
+end
+})
+spawn(function()
+pcall(function()
+while wait(Sec) do
+if _G.Auto_Rainbow_Haki then
+if plr.PlayerGui.Main.Quest.Visible == false then
+if _G.GetQFast then
+if plr.PlayerGui.Main.Quest.Visible == false then
+replicated.Remotes.CommF_:InvokeServer("HornedMan", "Bet")
+end
+else
+Rainbow1 = CFrame.new(-11892.0703125, 930.57672119141, -8760.1591796875)
+
+if plr.Character.HumanoidRootPart.CFrame ~= Rainbow1 then
+_tp(Rainbow1)
+elseif plr.Character.HumanoidRootPart.CFrame == Rainbow1 then
+wait(1)
+replicated.Remotes.CommF_:InvokeServer("HornedMan", "Bet")
+end
+end
+elseif plr.PlayerGui.Main.Quest.Visible == true and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Stone") then
+local Stone = GetConnectionEnemies("Stone")
+
+if Stone then
+while true do
+wait()
+t9.Kill(Stone, _G.Auto_Rainbow_Haki)
+
+if _G.Auto_Rainbow_Haki == false then
+break
+elseif Stone.Humanoid.Health <= 0 or not Stone.Parent or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+end
+else
+_tp(CFrame.new(-1086.11621, 38.8425903, 6768.71436, 0.0231462717, -0.592676699, 0.805107772, 2.03251839e-05, 0.805323839, 0.592835128, -0.999732077, -0.0137055516, 0.0186523199))
+end
+elseif plr.PlayerGui.Main.Quest.Visible == true and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Hydra Leader") then
+local v894 = GetConnectionEnemies("Hydra Leader")
+
+if v894 then
+while true do
+task.wait()
+t9.Kill(v894, _G.Auto_Rainbow_Haki)
+
+if _G.Auto_Rainbow_Haki == false then
+break
+elseif v894.Humanoid.Health <= 0 or not v894.Parent or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+end
+else
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(5643.45263671875, 1013.0858154296875, -340.51025390625))
+
+local vector3 = Vector3.new(5643.45263671875, 1013.0858154296875, -340.51025390625)
+local cFrame = CFrame.new(5821.89794921875, 1019.0950927734375, -73.719230651855469)
+
+if plr.Character.HumanoidRootPart.CFrame.Position == vector3 then
+_tp(cFrame)
+end
+end
+elseif plr.PlayerGui.Main.Quest.Visible == true and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Kilo Admiral") then
+local v897 = GetConnectionEnemies("Kilo Admiral")
+
+if v897 then
+while true do
+task.wait()
+t9.Kill(v897, _G.Auto_Rainbow_Haki)
+
+if _G.Auto_Rainbow_Haki == false then
+break
+elseif v897.Humanoid.Health <= 0 or not v897.Parent or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+end
+else
+_tp(CFrame.new(2877.61743, 423.558685, -7207.31006, -0.989591599, -0, -0.143904909, -0, 1.00000012, -0, 0.143904924, 0, -0.989591479))
+end
+elseif plr.PlayerGui.Main.Quest.Visible == true and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Captain Elephant") then
+local v898 = GetConnectionEnemies("Captain Elephant")
+
+if v898 then
+while true do
+task.wait()
+t9.Kill(v898, _G.Auto_Rainbow_Haki)
+
+if _G.Auto_Rainbow_Haki == false then
+break
+elseif v898.Humanoid.Health <= 0 or not v898.Parent or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+end
+else
+local vector3 = Vector3.new(-12471.169921875, 374.94024658203, -7551.677734375)
+local cFrame = CFrame.new(-13376.7578125, 433.28689575195, -8071.392578125)
+
+if plr.Character.HumanoidRootPart.CFrame.Position ~= vector3 then
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-12471.169921875, 374.94024658203, -7551.677734375))
+elseif plr.Character.HumanoidRootPart.CFrame.Position == vector3 then
+_tp(cFrame)
+end
+end
+elseif plr.PlayerGui.Main.Quest.Visible == true and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Beautiful Pirate") then
+local v901 = GetConnectionEnemies("Captain Elephant")
+
+if v901 then
+while true do
+task.wait()
+t9.Kill(v901, _G.Auto_Rainbow_Haki)
+
+if _G.Auto_Rainbow_Haki == false then
+break
+elseif v901.Humanoid.Health <= 0 or not v901.Parent or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+end
+else
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(5314.54638671875, 22.562219619750977, -127.06755065917969))
+end
+end
+end
+end
+end)
+end)
+
+do
+Q = GRP_Quests_Buso_Aura_Colours:AddToggle("Accept_Rainbow_Quest_Faster", {
+Text = "Accept Rainbow Quest Faster",
+Default = false,
+Callback = function(p205)
+_G.GetQFast = p205
+end
+})
+end
+
+GRP_Quests_Instinct_Observation = t15.Quests:AddLeftGroupbox("Instinct / Observation")
+
+do
+Q = GRP_Quests_Instinct_Observation:AddToggle("Auto_Farm_Observation", {
+Text = "Auto Farm Observation",
+Default = false,
+Callback = function(p206)
+_G.obsFarm = p206
+end
+})
+end
+
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if _G.obsFarm then
+replicated.Remotes.CommE:FireServer("Ken", true)
+
+if plr:GetAttribute("KenDodgesLeft") == 0 then
+KenTest = false
+elseif plr:GetAttribute("KenDodgesLeft") > 0 then
+replicated.Remotes.CommE:FireServer("Ken", true)
+KenTest = true
+end
+end
+end)
+end
+end)
+
+do
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if _G.obsFarm then
+if World1 then
+if workspace.Enemies:FindFirstChild("Galley Captain") then
+if KenTest then
+while true do
+wait()
+plr.Character.HumanoidRootPart.CFrame = workspace.Enemies:FindFirstChild("Galley Captain").HumanoidRootPart.CFrame * CFrame.new(3, 0, 0)
+
+if _G.obsFarm == false then
+break
+elseif KenTest == false then
+break
+end
+end
+else
+while true do
+wait()
+plr.Character.HumanoidRootPart.CFrame = workspace.Enemies:FindFirstChild("Galley Captain").HumanoidRootPart.CFrame * CFrame.new(0, 50, 0)
+
+if _G.obsFarm == false then
+break
+elseif KenTest then
+break
+end
+end
+end
+else
+_tp(CFrame.new(5533.29785, 88.1079102, 4852.3916))
+end
+elseif World2 then
+if workspace.Enemies:FindFirstChild("Lava Pirate") then
+if KenTest then
+while true do
+wait()
+plr.Character.HumanoidRootPart.CFrame = workspace.Enemies:FindFirstChild("Lava Pirate").HumanoidRootPart.CFrame * CFrame.new(3, 0, 0)
+
+if _G.obsFarm == false then
+break
+elseif KenTest == false then
+break
+end
+end
+else
+while true do
+wait()
+plr.Character.HumanoidRootPart.CFrame = workspace.Enemies:FindFirstChild("Lava Pirate").HumanoidRootPart.CFrame * CFrame.new(0, 50, 0)
+
+if _G.obsFarm == false then
+break
+elseif KenTest then
+break
+end
+end
+end
+else
+_tp(CFrame.new(-5478.39209, 15.9775667, -5246.9126))
+end
+elseif World3 then
+if workspace.Enemies:FindFirstChild("Venomous Assailant") then
+if KenTest then
+while true do
+wait()
+_tp(workspace.Enemies:FindFirstChild("Venomous Assailant").HumanoidRootPart.CFrame * CFrame.new(3, 0, 0))
+
+if _G.obsFarm == false then
+break
+elseif KenTest == false then
+break
+end
+end
+else
+while true do
+wait()
+_tp(workspace.Enemies:FindFirstChild("Venomous Assailant").HumanoidRootPart.CFrame * CFrame.new(0, 50, 0))
+
+if _G.obsFarm == false then
+break
+elseif KenTest then
+break
+end
+end
+end
+else
+_tp(CFrame.new(4530.3540039063, 656.75695800781, -131.60952758789))
+end
+end
+end
+end)
+end
+end)
+end
+
+Q = GRP_Quests_Instinct_Observation:AddToggle("Auto_Observation_V2", {
+Text = "Auto Observation V2",
+Default = false,
+Callback = function(p207)
+_G.AutoKenVTWO = p207
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.AutoKenVTWO then
+pcall(function()
+local cFrame = CFrame.new(-12444.78515625, 332.40396118164, -7673.1806640625)
+local cFrame2 = CFrame.new(-10920.125, 624.20275878906, -10266.995117188)
+local cFrame3 = CFrame.new(-13277.568359375, 370.34185791016, -7821.1572265625)
+local cFrame4 = CFrame.new(-13493.12890625, 318.89553833008, -8373.7919921875)
+
+if plr.PlayerGui.Main.Quest.Visible == true and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Defeat 50 Forest Pirates") then
+local v906 = GetConnectionEnemies("Forest Pirate")
+
+if v906 then
+while true do
+wait()
+t9.Kill(v906, _G.AutoKenVTWO)
+
+if _G.AutoKenVTWO then
+if v906.Humanoid.Health <= 0 or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+else
+break
+end
+end
+else
+_tp(cFrame3)
+end
+elseif plr.PlayerGui.Main.Quest.Visible == true then
+local v907 = GetConnectionEnemies("Captain Elephant")
+
+if v907 then
+while true do
+wait()
+t9.Kill(v907, _G.AutoKenVTWO)
+
+if _G.AutoKenVTWO then
+if v907.Humanoid.Health <= 0 or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+else
+break
+end
+end
+else
+_tp(cFrame4)
+end
+elseif plr.PlayerGui.Main.Quest.Visible == false then
+replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress", "Citizen")
+wait(0.1)
+replicated.Remotes.CommF_:InvokeServer("StartQuest", "CitizenQuest", 1)
+end
+
+if replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress", "Citizen") == 2 then
+_tp(CFrame.new(-12513.51953125, 340.11373901367188, -9873.048828125))
+end
+
+local ok5 = not plr.Backpack:FindFirstChild("Fruit Bowl")
+
+if not ok5 then
+ok5 = not plr.Character:FindFirstChild("Fruit Bowl")
+end
+
+if ok5 then
+if not GetBP("Fruit Bowl") then
+if not GetBP("Apple") then
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-12471.169921875, 374.94024658203, -7551.677734375))
+
+for _, descendant in pairs(workspace:GetDescendants()) do
+if descendant.Name == "Apple" then
+descendant.Handle.CFrame = plr.Character.HumanoidRootPart.CFrame * CFrame.new(0, 1, 10)
+wait()
+firetouchinterest(plr.Character.HumanoidRootPart, descendant.Handle, 0)
+wait()
+end
+end
+elseif GetBP("Banana") then
+if not GetBP("Pineapple") then
+_tp(CFrame.new(-712.8272705078125, 98.577049255371094, 5711.9541015625))
+
+for _, descendant in pairs(workspace:GetDescendants()) do
+if descendant.Name == "Pineapple" then
+descendant.Handle.CFrame = plr.Character.HumanoidRootPart.CFrame * CFrame.new(0, 1, 10)
+wait()
+firetouchinterest(plr.Character.HumanoidRootPart, descendant.Handle, 0)
+wait()
+end
+end
+end
+else
+_tp(CFrame.new(2286.0078125, 73.133918762207031, -7159.80908203125))
+
+for _, descendant in pairs(workspace:GetDescendants()) do
+if descendant.Name == "Banana" then
+descendant.Handle.CFrame = plr.Character.HumanoidRootPart.CFrame * CFrame.new(0, 1, 10)
+wait()
+firetouchinterest(plr.Character.HumanoidRootPart, descendant.Handle, 0)
+wait()
+end
+end
+end
+end
+
+local ok2 = not plr.Backpack:FindFirstChild("Banana")
+
+if not ok2 then
+ok2 = not plr.Backpack:FindFirstChild("Apple")
+end
+
+local ok3 = ok2
+
+if not ok3 then
+ok3 = not plr.Backpack:FindFirstChild("Pineapple")
+end
+
+local ok
+
+if not ok3 then
+repeat
+wait()
+_tp(cFrame)
+ok = _G.AutoKenVTWO
+
+if not ok then
+ok = plr.Character.HumanoidRootPart.CFrame == cFrame
+
+if ok then
+break
+end
+end
+until ok
+
+end
+
+if plr:FindFirstChild("Banana") then
+if plr:FindFirstChild("Apple") then
+if plr:FindFirstChild("Pineapple") then
+repeat
+wait()
+_tp(cFrame)
+ok = _G.AutoKenVTWO or plr.Character.HumanoidRootPart.CFrame == cFrame
+until ok
+
+replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress", "Citizen")
+end
+end
+end
+
+local ok4 = plr.Backpack:FindFirstChild("Fruit Bowl")
+
+if not ok4 then
+ok4 = not not plr.Character:FindFirstChild("Fruit Bowl")
+end
+
+if ok4 then
+if plr.Character.HumanoidRootPart.CFrame ~= cFrame2 then
+_tp(cFrame2)
+elseif plr.Character.HumanoidRootPart.CFrame == cFrame2 then
+replicated.Remotes.CommF_:InvokeServer("KenTalk2", "Start")
+wait(0.1)
+replicated.Remotes.CommF_:InvokeServer("KenTalk2", "Buy")
+end
+end
+end
+end)
+end
+end
+end)
+end
+
+Bartilo = GRP_Quests_Instinct_Observation:AddToggle("Auto_Done_Bartilo_Quest", {
+Text = "Auto Done Bartilo Quest",
+Default = false,
+Callback = function(p208)
+_G.Bartilo_Quest = p208
+end
+})
+
+do
+spawn(function()
+while wait(0.1) do
+pcall(function()
+if _G.Bartilo_Quest and Lv >= 850 then
+local Quest = plr.PlayerGui.Main.Quest
+
+if replicated.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo") == 0 then
+_G.Level = false
+
+if Quest.Visible == true then
+if GetConnectionEnemies("Swan Pirate") then
+local v920 = GetConnectionEnemies(t3)
+
+if v920 then
+repeat
+task.wait()
+
+if string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Swan Pirate") then
+t9.Kill(v920, _G.Bartilo_Quest)
+else
+replicated.Remotes.CommF_:InvokeServer("AbandonQuest")
+end
+until _G.Bartilo_Quest == false or not v920.Parent or v920.Humanoid.Health <= 0 or Quest.Visible == false or not v920:FindFirstChild("HumanoidRootPart")
+end
+else
+_tp(CFrame.nee(970.369446, 142.653198, 1217.3667, 0.162079468, -4.85452638e-08, -0.986777723, 1.03357589e-08, 1, -4.74980872e-08, 0.986777723, -2.50063148e-09, 0.162079468))
+end
+else
+while true do
+wait()
+_tp(CFrame.new(-461.533203, 72.3478546, 300.311096, 0.050853312, -0, -0.998706102, 0, 1, -0, 0.998706102, 0, 0.050853312))
+
+if (CFrame.new(-461.533203, 72.3478546, 300.311096, 0.050853312, -0, -0.998706102, 0, 1, -0, 0.998706102, 0, 0.050853312).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 20 then
+break
+elseif _G.Bartilo_Quest == false then
+break
+end
+end
+
+if (CFrame.new(-461.533203, 72.3478546, 300.311096, 0.050853312, -0, -0.998706102, 0, 1, -0, 0.998706102, 0, 0.050853312).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 1 then
+replicated.Remotes.CommF_:InvokeServer("StartQuest", "BartiloQuest", 1)
+end
+end
+elseif replicated.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo") == 1 then
+_G.Level = false
+
+local Jeremy = GetConnectionEnemies("Jeremy")
+
+if Jeremy then
+while true do
+task.wait()
+t9.Kill(Jeremy, _G.Bartilo_Quest)
+
+if _G.Bartilo_Quest == false then
+break
+elseif not Jeremy.Parent or Jeremy.Humanoid.Health <= 0 or Quest.Visible == false or not Jeremy:FindFirstChild("HumanoidRootPart") then
+break
+end
+end
+else
+_tp(CFrame.new(2158.97412, 449.056244, 705.411682, -0.754199564, -4.17389057e-09, -0.656645238, -4.47752875e-08, 1, 4.50709301e-08, 0.656645238, 6.3393955e-08, -0.754199564))
+end
+elseif replicated.Remotes.CommF_:InvokeServer("BartiloQuestProgress", "Bartilo") == 2 then
+while true do
+wait()
+_tp(CFrame.new(-1830.83972, 10.5578213, 1680.60229, 0.979988456, -2.02152783e-08, -0.199054286, 2.20792113e-08, 1, 7.1442483e-09, 0.199054286, -1.13962431e-08, 0.979988456))
+
+if (CFrame.new(-1830.83972, 10.5578213, 1680.60229, 0.979988456, -2.02152783e-08, -0.199054286, 2.20792113e-08, 1, 7.1442483e-09, 0.199054286, -1.13962431e-08, 0.979988456).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 1 then
+break
+elseif _G.Bartilo_Quest == false then
+break
+end
+end
+
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Dressrosa.BartiloPlates.Plate1.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Dressrosa.BartiloPlates.Plate2.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Dressrosa.BartiloPlates.Plate3.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Dressrosa.BartiloPlates.Plate4.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Dressrosa.BartiloPlates.Plate5.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Dressrosa.BartiloPlates.Plate6.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Dressrosa.BartiloPlates.Plate7.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Dressrosa.BartiloPlates.Plate8.CFrame
+wait(2.5)
+end
+end
+end)
+end
+end)
+end
+
+CitizenQ = GRP_Quests_Instinct_Observation:AddToggle("Auto_Done_Citizen_Quest", {
+Text = "Auto Done Citizen Quest",
+Default = false,
+Callback = function(p209)
+_G.CitizenQuest = p209
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.CitizenQuest then
+local ok2 = not (Lv >= 1800)
+
+if not ok2 then
+ok2 = replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress").KilledBandits ~= false
+end
+
+if ok2 then
+local ok = not (Lv >= 1800)
+
+if not ok then
+ok = replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress").KilledBoss ~= false
+end
+
+if not ok then
+local v924 = GetConnectionEnemies("Captain Elephant")
+
+if plr.PlayerGui.Main.Quest.Visible and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Captain Elephant") and plr.PlayerGui.Main.Quest.Visible == true then
+if v924 then
+while true do
+task.wait()
+t9.Kill(v924, _G.CitizenQuest)
+
+if _G.CitizenQuest == false then
+break
+elseif v924.Humanoid.Health <= 0 or not v924.Parent or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+end
+else
+_tp(CFrame.new(-13374.889648438, 421.27752685547, -8225.208984375))
+end
+else
+_tp(CFrame.new(-12443.8671875, 332.40396118164, -7675.4892578125))
+
+if (CFrame.new(-12443.8671875, 332.40396118164, -7675.4892578125).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 4 then
+wait(1.5)
+replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress", "Citizen")
+end
+end
+elseif Lv >= 1800 then
+if replicated.Remotes.CommF_:InvokeServer("CitizenQuestProgress", "Citizen") == 2 then
+_tp(CFrame.new(-12512.138671875, 340.39279174805, -9872.8203125))
+end
+end
+elseif string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "Forest Pirate") and string.find(plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, "50") and plr.PlayerGui.Main.Quest.Visible == true then
+local v925 = GetConnectionEnemies("Forest Pirate")
+
+if v925 then
+while true do
+task.wait()
+t9.Kill(v925, _G.CitizenQuest)
+
+if _G.CitizenQuest == false then
+break
+elseif not v925.Parent or v925.Humanoid.Health <= 0 or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+end
+else
+_tp(CFrame.new(-13206.452148438, 425.89199829102, -7964.5537109375))
+end
+else
+_tp(CFrame.new(-12443.8671875, 332.40396118164, -7675.4892578125))
+
+if (Vector3.new(-12443.8671875, 332.40396118164, -7675.4892578125) - plr.Character.HumanoidRootPart.Position).Magnitude <= 30 then
+wait(1.5)
+replicated.Remotes.CommF_:InvokeServer("StartQuest", "CitizenQuest", 1)
+end
+end
+end
+end)
+end
+end)
+Q = GRP_Quests_Instinct_Observation:AddToggle("Auto_Training_Dummy", {
+Text = "Auto Training Dummy",
+Default = false,
+Callback = function(p210)
+_G.DummyMan = p210
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.DummyMan then
+pcall(function()
+if plr.PlayerGui.Main.Quest.Visible == false then
+replicated:WaitForChild("Remotes"):WaitForChild("CommF_"):InvokeServer(unpack({ "ArenaTrainer" }))
+else
+local v926 = GetConnectionEnemies("Training Dummy")
+
+if v926 then
+while true do
+wait()
+t9.Kill(v926, _G.DummyMan)
+
+if _G.DummyMan then
+if not v926.Parent or v926.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(3688.005126953125, 12.746943473815918, 170.20953369140625))
+end
+end
+end)
+end
+end
+end)
+end
+
+GRP_Quests_Fighting_Melee_Styles = t15.Quests:AddLeftGroupbox("Fighting Melee Styles")
+SuperHuman = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_Superhuman", {
+Text = "Auto Superhuman",
+Default = false,
+Callback = function(p211)
+_G.Auto_SuperHuman = p211
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_SuperHuman then
+local Value = plr.Data.Beli.Value
+local Value2 = plr.Data.Fragments.Value
+
+if plr:FindFirstChild("WeaponAssetCache") and not GetBP("Superhuman") then
+if GetBP("Black Leg") then
+if GetBP("Black Leg") and GetBP("Black Leg").Level.Value < 299 then
+_G.Level = true
+elseif GetBP("Black Leg") and GetBP("Black Leg").Level.Value >= 300 then
+_G.Level = false
+end
+elseif Value >= 150000 then
+replicated.Remotes.CommF_:InvokeServer("BuyBlackLeg")
+end
+
+if GetBP("Electro") then
+if GetBP("Electro") and GetBP("Electro").Level.Value < 299 then
+_G.Level = true
+elseif GetBP("Electro") and GetBP("Electro").Level.Value >= 300 then
+_G.Level = false
+end
+elseif Value >= 500000 then
+replicated.Remotes.CommF_:InvokeServer("BuyElectro")
+end
+
+if GetBP("Fishman Karate") then
+if GetBP("Fishman Karate") and GetBP("Fishman Karate").Level.Value < 299 then
+_G.Level = true
+elseif GetBP("Fishman Karate") and GetBP("Fishman Karate").Level.Value >= 300 then
+_G.Level = false
+end
+elseif Value >= 750000 then
+replicated.Remotes.CommF_:InvokeServer("BuyFishmanKarate")
+end
+
+if GetBP("Dragon Claw") then
+if GetBP("Dragon Claw") and GetBP("Dragon Claw").Level.Value < 299 then
+_G.Level = true
+elseif GetBP("Dragon Claw") then
+if GetBP("Dragon Claw").Level.Value >= 300 then
+_G.Level = false
+end
+end
+elseif Value2 >= 1500 then
+replicated.Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+end
+
+replicated.Remotes.CommF_:InvokeServer("BuySuperhuman")
+end
+end
+end)
+end
+end)
+end
+
+do
+DeathStep = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_DeathStep", {
+Text = "Auto DeathStep",
+Default = false,
+Callback = function(p212)
+_G.AutoDeathStep = p212
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.AutoDeathStep then
+pcall(function()
+if plr:FindFirstChild("WeaponAssetCache") and not GetBP("Death Step") then
+if not GetBP("Black Leg") then
+replicated.Remotes.CommF_:InvokeServer("BuyBlackLeg")
+end
+
+if GetBP("Black Leg") and GetBP("Black Leg").Level.Value >= 400 then
+replicated.Remotes.CommF_:InvokeServer("BuyDeathStep")
+_G.Level = false
+elseif GetBP("Black Leg") and GetBP("Black Leg").Level.Value < 399 then
+_G.Level = true
+end
+
+if (GetBP("Black Leg") or GetBP("Black Leg").Level.Value >= 400) and workspace.Map.IceCastle.Hall.LibraryDoor.PhoeyuDoor.Transparency == 0 then
+if GetBP("Library Key") then
+while true do
+wait()
+_tp(CFrame.new(6371.2001953125, 296.63433837890625, -6841.18115234375))
+
+if _G.AutoDeathStep then
+if Root.Position == CFrame.new(6371.2001953125, 296.63433837890625, -6841.18115234375).Position then
+break
+end
+else
+break
+end
+end
+
+if Root.CFrame == CFrame.new(6371.2001953125, 296.63433837890625, -6841.18115234375) then
+replicated.Remotes.CommF_:InvokeServer("BuyDeathStep")
+end
+elseif not GetBP("Library Key") then
+local v929 = GetConnectionEnemies("Awakened Ice Admiral")
+
+if v929 then
+while true do
+wait()
+t9.Kill(v929, _G.AutoDeathStep)
+
+if v929.Parent then
+if v929.Humanoid.Health <= 0 or _G.AutoDeathStep == false or GetBP("Library Key") or GetBP("Death Step") then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(5668.9780273438, 28.519989013672, -6483.3520507813))
+end
+end
+end
+end
+end)
+end
+end
+end)
+end
+
+SharkManV2 = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_Sharkman_Karate", {
+Text = "Auto Sharkman Karate",
+Default = false,
+Callback = function(p213)
+_G.Auto_SharkMan_Karate = p213
+end
+})
+spawn(function()
+while wait(Sec) do
+if _G.Auto_SharkMan_Karate then
+pcall(function()
+if plr:FindFirstChild("WeaponAssetCache") and not GetBP("Sharkman Karate") then
+if not GetBP("Fishman Karate") then
+replicated.Remotes.CommF_:InvokeServer("BuyFishmanKarate")
+end
+
+if GetBP("Fishman Karate") and GetBP("Fishman Karate").Level.Value >= 400 then
+replicated.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+_G.Level = false
+elseif GetBP("Fishman Karate") and GetBP("Fishman Karate").Level.Value < 399 then
+_G.Level = true
+end
+
+if GetBP("Fishman Karate") or GetBP("Fishman Karate").Level.Value >= 400 then
+if GetBP("Water Key") then
+if string.find(replicated.Remotes.CommF_:InvokeServer("BuySharkmanKarate"), "keys") and GetBP("Water Key") then
+while true do
+wait()
+_tp(CFrame.new(-2604.6958, 239.432526, -10315.1982, 0.0425701365, 0, -0.999093413, 0, 1, 0, 0.999093413, 0, 0.0425701365))
+
+if _G.Auto_SharkMan_Karate then
+if Root.Position == CFrame.new(-2604.6958, 239.432526, -10315.1982, 0.0425701365, 0, -0.999093413, 0, 1, 0, 0.999093413, 0, 0.0425701365).Position then
+break
+end
+else
+break
+end
+end
+
+replicated.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+end
+elseif not GetBP("Water Key") then
+local v930 = GetConnectionEnemies("Tide Keeper")
+
+if v930 then
+while true do
+wait()
+t9.Kill(v930, _G.Auto_SharkMan_Karate)
+
+if v930.Parent then
+if v930.Humanoid.Health <= 0 or _G.Auto_SharkMan_Karate == false or GetBP("Water Key") or GetBP("Sharkman Karate") then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-3053.9814453125, 237.18954467773, -10145.0390625))
+end
+end
+end
+end
+end)
+end
+end
+end)
+ElectricClaw = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_ElectricClaw", {
+Text = "Auto ElectricClaw",
+Default = false,
+Callback = function(p214)
+_G.Auto_Electric_Claw = p214
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.Auto_Electric_Claw then
+pcall(function()
+if plr:FindFirstChild("WeaponAssetCache") then
+if not GetBP("Electro") then
+replicated.Remotes.CommF_:InvokeServer("BuyElectro")
+end
+
+if GetBP("Electro") and GetBP("Electro").Level.Value >= 400 then
+if replicated.Remotes.CommF_:InvokeServer("BuyElectricClaw", "Start") == nil then
+notween(CFrame.new(-12548, 337, -7481))
+end
+
+replicated.Remotes.CommF_:InvokeServer("BuyElectricClaw")
+elseif GetBP("Electro") and GetBP("Electro").Level.Value < 400 then
+while true do
+_G.AutoFarm_Bone = true
+wait()
+
+if _G.Auto_Electric_Claw then
+if GetBP("Electric Claw") then
+break
+end
+else
+break
+end
+end
+
+_G.AutoFarm_Bone = false
+end
+end
+end)
+end
+end
+end)
+end
+
+DragonTalon = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_DragonTalon", {
+Text = "Auto DragonTalon",
+Default = false,
+Callback = function(p215)
+_G.AutoDragonTalon = p215
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.AutoDragonTalon then
+pcall(function()
+if plr:FindFirstChild("WeaponAssetCache") then
+if not GetBP("Dragon Claw") then
+replicated.Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+end
+
+if GetBP("Dragon Claw") and GetBP("Dragon Claw").Level.Value >= 400 then
+replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+replicated.Remotes.CommF_:InvokeServer("BuyDragonTalon")
+elseif GetBP("Dragon Claw") and GetBP("Dragon Claw").Level.Value < 400 then
+while true do
+_G.AutoFarm_Bone = true
+wait()
+
+if _G.AutoDragonTalon then
+if GetBP("Dragon Talon") then
+break
+end
+else
+break
+end
+end
+
+_G.AutoFarm_Bone = false
+end
+end
+end)
+end
+end
+end)
+end
+
+do
+Godhuman = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_Godhuman", {
+Text = "Auto Godhuman",
+Default = false,
+Callback = function(p216)
+_G.Auto_God_Human = p216
+end
+})
+end
+
+spawn(function()
+while wait() do
+pcall(function()
+if _G.Auto_God_Human then
+if replicated.Remotes.CommF_:InvokeServer("BuyGodhuman", true) ~= "Bring me 20 Fish Tails, 20 Magma Ore, 10 Dragon Scales and 10 Mystic Droplets." then
+if replicated.Remotes.CommF_:InvokeServer("BuyGodhuman", true) == 3 then
+return nil
+end
+
+replicated.Remotes.CommF_:InvokeServer("BuyGodhuman")
+elseif GetM("Dragon Scale") ~= false and not (GetM("Dragon Scale") < 10) then
+if GetM("Fish Tail") ~= false and not (GetM("Fish Tail") < 20) then
+if GetM("Mystic Droplet") ~= false and not (GetM("Mystic Droplet") < 10) then
+if GetM("Magma Ore") == false or GetM("Magma Ore") < 20 then
+if World2 then
+Lv = 1175
+_G.Level = true
+else
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+end
+end
+elseif World2 then
+Lv = 1425
+_G.Level = true
+else
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+end
+elseif World3 then
+Lv = 1775
+_G.Level = true
+else
+replicated.Remotes.CommF_:InvokeServer("TravelZou")
+end
+elseif World3 then
+Lv = 1575
+_G.Level = true
+else
+replicated.Remotes.CommF_:InvokeServer("TravelZou")
+end
+end
+end)
+end
+end)
+
+do
+SanguineArt = GRP_Quests_Fighting_Melee_Styles:AddToggle("Auto_SanguineArt", {
+Text = "Auto SanguineArt",
+Default = false,
+Callback = function(p217)
+_G.Snaguine = p217
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.Snaguine then
+pcall(function()
+if not GetBP("Sanguine Art") then
+replicated.Remotes.CommF_:InvokeServer("Sanguine Art")
+end
+
+if GetBP("Sanguine Art") then
+replicated.Remotes.CommF_:InvokeServer("BuySanguineArt")
+else
+if GetM("Leviathan Heart") >= 1 then
+print("Completed!!")
+elseif World3 then
+_G.DangerSc = "Lv Infinite"
+_G.SailBoats = true
+else
+_G.SailBoats = false
+end
+
+if GetM("Vampire Fang") <= 19 then
+if World2 then
+local Vampire = GetConnectionEnemies("Vampire")
+
+if Vampire then
+while true do
+task.wait()
+t9.Kill(Vampire, _G.Snaguine)
+
+if _G.Snaguine then
+if Vampire.Humanoid.Health <= 0 or not Vampire.Parent then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-6041.29248046875, 6.4027109146118164, -1304.63330078125))
+end
+else
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+end
+end
+
+if GetM("Vampire Fang") >= 20 and GetM("Demonic Wisp") <= 19 then
+if World3 then
+local v932 = GetConnectionEnemies("Demonic Soul")
+
+if v932 then
+while true do
+task.wait()
+t9.Kill(v932, _G.Snaguine)
+
+if _G.Snaguine then
+if v932.Humanoid.Health <= 0 or not v932.Parent then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+end
+else
+replicated.Remotes.CommF_:InvokeServer("TravelZou")
+end
+end
+
+if GetM("Vampire Fang") >= 20 and GetM("Demonic Wisp") >= 20 and GetM("Dark Fragment") <= 1 then
+if World2 then
+if GetConnectionEnemies("Darkbeard") then
+while true do
+task.wait()
+t9.Kill(black, _G.Snaguine)
+
+if _G.Snaguine then
+break
+elseif black.Humanoid.Health <= 0 or not black.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(3798.4575195313, 13.826690673828, -3399.806640625))
+end
+else
+replicated.Remotes.CommF_:InvokeServer("TravelDressrosa")
+end
+end
+end
+end)
+end
+end
+end)
+end
+
+GRP_Race_Mystic_Island_Full_Moon = t15.Race:AddLeftGroupbox("Mystic Island / Full Moon")
+
+do
+local v933 = GRP_Race_Mystic_Island_Full_Moon:AddLabel("")
+local v934 = GRP_Race_Mystic_Island_Full_Moon:AddLabel("")
+
+spawn(function()
+while wait(0.2) do
+if not workspace.Map:FindFirstChild("MysticIsland") then
+if not workspace._WorldOrigin.Locations:FindFirstChild("Mirage Island") then
+v934:SetText("Mirage Island : False")
+
+continue
+end
+end
+
+v934:SetText("Mirage Island : True")
+end
+end)
+spawn(function()
+while wait(0.2) do
+pcall(function()
+local v935 = Getmoon()
+
+if v935 == "http://www.roblox.com/asset/?id=9709135895" then
+v933:SetText("Moon : 0 / 8")
+elseif v935 == "http://www.roblox.com/asset/?id=9709139597" then
+v933:SetText("Moon : 1 / 8")
+elseif v935 == "http://www.roblox.com/asset/?id=9709143733" then
+v933:SetText("Moon : 2 / 8")
+elseif v935 == "http://www.roblox.com/asset/?id=9709149052" then
+v933:SetText("Moon : 3 / 8 [ Next Night ]")
+elseif v935 == "http://www.roblox.com/asset/?id=9709149431" then
+v933:SetText("Moon : 4 / 8 [ Full Moon ]")
+elseif v935 == "http://www.roblox.com/asset/?id=9709149680" then
+v933:SetText("Moon : 5 / 8 [ Last Night ]")
+elseif v935 == "http://www.roblox.com/asset/?id=9709150086" then
+v933:SetText("Moon : 6 / 8")
+elseif v935 == "http://www.roblox.com/asset/?id=9709150401" then
+v933:SetText("Moon : 7 / 8")
+end
+end)
+end
+end)
+end
+
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Auto_Find_Mirage_Island", {
+Text = "Auto Find Mirage Island",
+Default = false,
+Callback = function(p218)
+_G.FindMirage = p218
+end
+})
+spawn(function()
+while wait() do
+if _G.FindMirage then
+pcall(function()
+if workspace._WorldOrigin.Locations:FindFirstChild("Mirage Island", true) then
+_tp(workspace.Map:FindFirstChild("MysticIsland").Center.CFrame * CFrame.new(0, 300, 0))
+else
+local v936 = CheckBoat()
+
+if v936 then
+if plr.Character.Humanoid.Sit == false then
+_tp(v936.VehicleSeat.CFrame * CFrame.new(0, 1, 0))
+else
+while true do
+wait()
+
+local cFrame = CFrame.new(-10000000, 31, 37016.25)
+
+if CheckEnemiesBoat() or CheckTerrorShark() or CheckPirateGrandBrigade() then

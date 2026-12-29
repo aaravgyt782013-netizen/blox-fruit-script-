@@ -1,0 +1,1867 @@
+if GetM("Conjured Cocoa") <= 10 then
+local v512 = GetConnectionEnemies({
+"Cocoa Warrior",
+"Chocolate Bar Battler"
+})
+
+if v512 then
+while true do
+task.wait()
+t9.Kill(v512, _G.AutoDoughKing)
+
+if _G.AutoDoughKing == false then
+break
+elseif not v512.Parent or v512.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(402.71890258789062, 81.060501098632812, -12259.54296875))
+end
+end
+end)
+exitTo = nil
+
+while wait() do
+if _G.AutoDoughKing then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+end
+
+GRP_Main_Farming_Cake:AddToggle("Auto_Farm_Dough_King", {
+Text = "Auto Farm Dough King",
+Default = false,
+Callback = function(p99)
+_G.AutoAttackDoughKing = p99
+end
+})
+spawn(function()
+while wait() do
+if _G.AutoAttackDoughKing then
+local exitTo
+
+repeat
+pcall(function()
+local v514 = GetConnectionEnemies("Dough King")
+
+if v514 then
+while true do
+task.wait()
+t9.Kill(v514, _G.AutoAttackDoughKing)
+
+if _G.AutoAttackDoughKing then
+if not v514.Parent or v514.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-1943.6765, 251.5095, -12337.8809))
+end
+end)
+exitTo = nil
+
+while wait() do
+if _G.AutoAttackDoughKing then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+
+do
+GRP_Main_Farming_Cake:AddToggle("Auto_Farm_Dough_King_+_Hop", {
+Text = "Auto Farm Dough King + Hop",
+Default = false,
+Callback = function(p100)
+_G.AutoHop_Dough = p100
+end
+})
+end
+
+do
+local function v515()
+pcall(function()
+local HttpService = game:GetService("HttpService")
+local t26 = {}
+local response = game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100")
+
+for _, v1 in pairs(HttpService:JSONDecode(response).data) do
+if v1.playing < v1.maxPlayers then
+table.insert(t26, v1.id)
+end
+end
+
+if #t26 > 0 then
+game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, t26[math.random(1, #t26)], game.Players.LocalPlayer)
+end
+end)
+end
+
+spawn(function()
+while task.wait() do
+if _G.AutoHop_Dough then
+local exitTo
+
+repeat
+pcall(function()
+local v522 = GetConnectionEnemies("Dough King")
+
+if v522 then
+while true do
+task.wait()
+t9.Kill(v522, _G.AutoHop_Dough)
+
+if _G.AutoHop_Dough then
+if not v522.Parent or v522.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-1943.6765, 251.5095, -12337.8809))
+task.wait(2)
+
+if not GetConnectionEnemies("Dough King") and _G.AutoHop_Dough then
+v515()
+end
+end
+end)
+exitTo = nil
+
+while task.wait() do
+if _G.AutoHop_Dough then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+end
+
+GRP_Main_Farming_Bone = t15.Main:AddLeftGroupbox("Farming Bone")
+
+do
+local v523 = GRP_Main_Farming_Bone:AddLabel("")
+
+spawn(function()
+while wait(1) do
+local response = game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("Bones", "Check") or 0
+
+v523:SetText("You Have: " .. tostring(response) .. " Bones")
+v277:SetText("You Have: " .. tostring(response) .. " Bones")
+end
+end)
+end
+
+do
+GRP_Main_Farming_Bone:AddToggle("Auto_Farm_Bone", {
+Text = "Auto Farm Bone",
+Default = false,
+Callback = function(p101)
+_G.AutoFarm_Bone = p101
+end
+})
+end
+
+do
+spawn(function()
+local LocalPlayer = game.Players.LocalPlayer
+local t27 = {
+"Reborn Skeleton",
+"Living Zombie",
+"Demonic Soul",
+"Possessed Mummy"
+}
+
+while wait(0.5) do
+if _G.AutoFarm_Bone then
+local exitTo
+
+repeat
+pcall(function()
+local Character = LocalPlayer.Character
+local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+if not HumanoidRootPart then
+return
+end
+
+if LocalPlayer.PlayerGui:FindFirstChild("Main") then
+LocalPlayer.PlayerGui.Main:FindFirstChild("Quest")
+end
+
+local v530 = GetConnectionEnemies(t27)
+
+if _G.AcceptQuestB then
+if not _G.CheckQuestVisible(LocalPlayer) then
+local cFrame = CFrame.new(-9516.99316, 172.01718, 6078.46533)
+
+_tp(cFrame)
+
+while true do
+wait(2)
+
+if _G.AutoFarm_Bone then
+if (cFrame.Position - HumanoidRootPart.Position).Magnitude <= 50 then
+break
+end
+else
+break
+end
+end
+
+if not _G.AutoFarm_Bone then
+return
+end
+
+local t28 = {
+{
+"StartQuest",
+"HauntedQuest2",
+2
+},
+{
+"StartQuest",
+"HauntedQuest2",
+1
+},
+{
+"StartQuest",
+"HauntedQuest1",
+1
+},
+{
+"StartQuest",
+"HauntedQuest1",
+2
+}
+}
+
+game.ReplicatedStorage.Remotes.CommF_:InvokeServer(unpack(t28[math.random(1, #t28)]))
+end
+end
+
+if v530 then
+while true do
+wait()
+t9.Kill(v530, true)
+
+if _G.AutoFarm_Bone then
+if not v530.Parent or v530.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+end
+end)
+exitTo = nil
+
+while wait(0.5) do
+if _G.AutoFarm_Bone then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+end
+
+do
+BoneQ = GRP_Main_Farming_Bone:AddToggle("Accept_Quests", {
+Text = "Accept Quests",
+Default = false,
+Callback = function(p102)
+_G.AcceptQuestBoss = p102
+end
+})
+end
+
+GRP_Main_Farming_Bone:AddToggle("Auto_Soul_Reaper", {
+Text = "Auto Soul Reaper",
+Default = false,
+Callback = function(p103)
+_G.AutoHytHallow = p103
+end
+})
+spawn(function()
+while wait(Sec) do
+if _G.AutoHytHallow then
+pcall(function()
+local v533 = GetConnectionEnemies("Soul Reaper")
+
+if v533 then
+while true do
+task.wait()
+t9.Kill(v533, _G.AutoHytHallow)
+
+if v533.Humanoid.Health <= 0 then
+break
+elseif _G.AutoHytHallow == false then
+break
+end
+end
+elseif GetBP("Hallow Essence") then
+while true do
+wait(0.1)
+_tp(CFrame.new(-8932.322265625, 146.83154296875, 6062.55078125))
+
+if _G.AutoHytHallow == false then
+break
+elseif plr.Character.HumanoidRootPart.CFrame == CFrame.new(-8932.322265625, 146.83154296875, 6062.55078125) then
+break
+end
+end
+
+EquipWeapon("Hallow Essence")
+else
+while true do
+task.wait(0.1)
+replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+
+if _G.AutoHytHallow == false then
+break
+elseif GetBP("Hallow Essence") then
+break
+end
+end
+end
+end)
+end
+end
+end)
+RanBone = GRP_Main_Farming_Bone:AddToggle("Auto_Random_Bones", {
+Text = "Auto Random Bones",
+Default = false,
+Callback = function(p104)
+_G.Auto_Random_Bone = p104
+end
+})
+spawn(function()
+if wait(Sec) then
+repeat
+pcall(function()
+if _G.Auto_Random_Bone then
+repeat
+task.wait()
+replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+until not _G.Auto_Random_Bone
+end
+end)
+until not wait(Sec)
+end
+end)
+
+do
+Lucky = GRP_Main_Farming_Bone:AddToggle("Auto_Try_Luck_Gravestone", {
+Text = "Auto Try Luck Gravestone",
+Default = false,
+Callback = function(p105)
+_G.TryLucky = p105
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.TryLucky then
+local cFrame = CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813)
+
+if plr.Character.HumanoidRootPart.CFrame ~= cFrame then
+_tp(CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813))
+elseif plr.Character.HumanoidRootPart.CFrame == cFrame then
+replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 1)
+end
+end
+end
+end)
+end
+
+do
+Pray = GRP_Main_Farming_Bone:AddToggle("Auto_Pray_Gravestone", {
+Text = "Auto Pray Gravestone",
+Default = false,
+Callback = function(p106)
+_G.Praying = p106
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.Praying then
+local cFrame = CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813)
+
+if plr.Character.HumanoidRootPart.CFrame ~= cFrame then
+local exitTo
+
+repeat
+_tp(CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813))
+exitTo = nil
+
+while wait(Sec) do
+if _G.Praying then
+local cFrame2 = CFrame.new(-8761.3154296875, 164.85829162598, 6161.1567382813)
+
+if plr.Character.HumanoidRootPart.CFrame ~= cFrame2 then
+exitTo = 1
+
+break
+elseif plr.Character.HumanoidRootPart.CFrame == cFrame2 then
+replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 2)
+end
+end
+end
+until exitTo ~= 1
+
+return
+elseif plr.Character.HumanoidRootPart.CFrame == cFrame then
+replicated.Remotes.CommF_:InvokeServer("gravestoneEvent", 2)
+end
+end
+end
+end)
+end
+
+GRP_Main_Tyrant_of_the_Skies = t15.Main:AddLeftGroupbox("Tyrant of the Skies")
+
+do
+local v538 = GRP_Main_Tyrant_of_the_Skies:AddLabel("Tyrant of the Skies: ")
+
+spawn(function()
+pcall(function()
+while wait(1) do
+if workspace.Enemies:FindFirstChild("Tyrant of the Skies") then
+v538:SetText("Tyrant of the Skies: ✅")
+else
+v538:SetText("Tyrant of the Skies: ❌")
+end
+end
+end)
+end)
+end
+
+do
+local v539 = GRP_Main_Tyrant_of_the_Skies:AddLabel("Eyes: 0/4")
+
+Check_Eye = function()
+local IslandModel = workspace.Map.TikiOutpost.IslandModel
+local n4 = 0
+
+for _, v1 in ipairs({
+IslandModel.Eye1,
+IslandModel.Eye2,
+IslandModel.IslandChunks.E.Eye3,
+IslandModel.IslandChunks.E.Eye4
+}) do
+if v1 and v1.Transparency ~= 1 then
+n4 += 1
+end
+end
+
+return n4, n4 == 4
+end
+task.spawn(function()
+local v544 = false
+
+while task.wait(1) do
+local v545, v546 = Check_Eye()
+
+v539:SetText("Eyes: " .. v545 .. "/4")
+
+if v546 and not v544 then
+v544 = true
+elseif not v546 then
+v544 = false
+end
+end
+end)
+end
+
+do
+FarmTyrant = GRP_Main_Tyrant_of_the_Skies:AddToggle("Auto_Farm_Boss_TOTS", {
+Text = "Auto Farm Boss TOTS",
+Default = false,
+Callback = function(p107)
+_G.FarmTyrant = p107
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.FarmTyrant then
+pcall(function()
+if not plr.Character then
+return
+end
+
+local HumanoidRootPart = plr.Character:FindFirstChild("HumanoidRootPart")
+
+if not HumanoidRootPart then
+return
+end
+
+local vector3 = Vector3.new(-16268.287, 152.616, 1390.773)
+
+if (HumanoidRootPart.Position - vector3).Magnitude > 5 then
+_tp(CFrame.new(vector3))
+
+while true do
+wait()
+
+if _G.FarmTyrant then
+if plr.Character then
+if not plr.Character:FindFirstChild("HumanoidRootPart") or not ((plr.Character.HumanoidRootPart.Position - vector3).Magnitude <= 5) then
+continue
+end
+else
+continue
+end
+
+break
+end
+
+break
+end
+end
+
+local TyrantOfTheSkies = workspace.Enemies:FindFirstChild("Tyrant of the Skies")
+
+if TyrantOfTheSkies and TyrantOfTheSkies:FindFirstChild("Humanoid") and TyrantOfTheSkies.Humanoid.Health > 0 then
+while _G.FarmTyrant do
+if t9 and t9.Kill then
+t9.Kill(TyrantOfTheSkies, _G.FarmTyrant)
+end
+
+wait()
+
+if not _G.FarmTyrant or not TyrantOfTheSkies.Parent or TyrantOfTheSkies.Humanoid.Health <= 0 then
+break
+end
+end
+
+return
+end
+
+for _, v1 in ipairs({
+"Serpent Hunter",
+"Skull Slayer",
+"Isle Champion",
+"Sun-kissed Warrior"
+}) do
+if not _G.FarmTyrant then
+break
+end
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if not _G.FarmTyrant then
+break
+end
+
+if child and child.Name == v1 and child:FindFirstChild("HumanoidRootPart") and child:FindFirstChild("Humanoid") and child.Humanoid.Health > 0 then
+if (HumanoidRootPart.Position - child.HumanoidRootPart.Position).Magnitude > 5000 then
+_tp(child.HumanoidRootPart.CFrame * CFrame.new(0, 30, 0))
+
+local now = tick()
+
+repeat
+wait()
+HumanoidRootPart = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+until not _G.FarmTyrant or not HumanoidRootPart or (HumanoidRootPart.Position - child.HumanoidRootPart.Position).Magnitude <= 6 or tick() - now > 8
+end
+
+while _G.FarmTyrant do
+if t9 and t9.Kill then
+t9.Kill(child, _G.FarmTyrant)
+end
+
+wait()
+
+if not _G.FarmTyrant or not child.Parent or child.Humanoid.Health <= 0 then
+break
+end
+end
+end
+end
+end
+end)
+end
+end
+end)
+end
+
+FarmPhaBinh = GRP_Main_Tyrant_of_the_Skies:AddToggle("Auto_Summon_Boss", {
+Text = "Auto Summon Boss",
+Default = false,
+Callback = function(p108)
+_G.FarmPhaBinh = p108
+end
+})
+
+do
+local function v555(p109)
+local VirtualInputManager = game:GetService("VirtualInputManager")
+
+VirtualInputManager:SendKeyEvent(true, p109, true, game)
+wait(0.05)
+VirtualInputManager:SendKeyEvent(false, p109, true, game)
+end
+local function v557(p110)
+if not plr.Character or not plr.Character:FindFirstChild("Humanoid") or not (plr.Character.Humanoid.Health > 0) then
+return
+end
+
+for _, child in pairs(plr.Backpack:GetChildren()) do
+if child:IsA("Tool") and child.ToolTip == p110 then
+child.Parent = plr.Character
+wait(0.12)
+
+for _, v1 in ipairs({
+"Z",
+"X",
+"C",
+"V",
+"F"
+}) do
+if not _G.FarmPhaBinh then
+break
+end
+
+pcall(function()
+v555(v1)
+end)
+wait(0.12)
+end
+
+child.Parent = plr.Backpack
+
+return
+end
+end
+end
+
+local t29 = {
+CFrame.new(-16332.5263671875, 158.07200622558594, 1440.324951171875),
+CFrame.new(-16288.609375, 158.16700744628906, 1470.3680419921875),
+CFrame.new(-16245.412109375, 158.43699645996094, 1463.365966796875),
+CFrame.new(-16212.46875, 158.16700744628906, 1466.343994140625),
+CFrame.new(-16211.9462890625, 158.07200622558594, 1322.39794921875),
+CFrame.new(-16260.921875, 154.92100524902344, 1323.615966796875),
+CFrame.new(-16297.0595703125, 159.322998046875, 1317.2239990234375),
+CFrame.new(-16335.0966796875, 159.33399963378906, 1324.885986328125)
+}
+
+spawn(function()
+while wait(Sec) do
+if _G.FarmPhaBinh then
+pcall(function()
+if plr and plr.Character then
+if plr.Character:FindFirstChild("HumanoidRootPart") then
+if plr.Character:FindFirstChild("Humanoid") and plr.Character.Humanoid.Health > 0 then
+for _, v1 in ipairs(t29) do
+if not _G.FarmPhaBinh then
+break
+end
+
+_tp(v1)
+
+local v565 = false
+local now = tick()
+
+while true do
+if tick() - now < 12 and _G.FarmPhaBinh then
+local HumanoidRootPart = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+
+if not HumanoidRootPart then
+break
+end
+
+if not ((HumanoidRootPart.Position - v1.Position).Magnitude <= 3) then
+wait(0.1)
+
+continue
+end
+
+v565 = true
+
+break
+end
+
+break
+end
+
+if _G.FarmPhaBinh and v565 then
+v557("Melee")
+v557("Sword")
+v557("Gun")
+end
+end
+
+return
+end
+end
+end
+end)
+end
+end
+end)
+end
+
+GRP_Main_Farm_Material = t15.Main:AddLeftGroupbox("Farm Material")
+
+do
+Test = GRP_Main_Farm_Material:AddDropdown("Choose_Material", {
+Text = "Choose Material",
+Values = MaterialList,
+Default = 1,
+Callback = function(p111)
+getgenv().SelectMaterial = p111
+end
+})
+end
+
+Toggle = GRP_Main_Farm_Material:AddToggle("Auto_Farm_Materials", {
+Text = "Auto Farm Materials",
+Default = false,
+Callback = function(p112)
+getgenv().AutoMaterial = p112
+end
+})
+spawn(function()
+local function v568(p113, p114)
+if p113:FindFirstChild("Humanoid") and p113:FindFirstChild("HumanoidRootPart") and p113.Humanoid.Health > 0 then
+if p113.Name == p114 then
+while true do
+wait()
+t9.Kill(p113, getgenv().AutoMaterial)
+
+if getgenv().AutoMaterial then
+if not p113.Parent or p113.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+end
+end
+end
+local function v569()
+for _, child in pairs(game:GetService("Workspace")._WorldOrigin.EnemySpawns:GetChildren()) do
+for _, v1 in ipairs(MMon) do
+if string.find(child.Name, v1) and (game.Players.LocalPlayer.Character.HumanoidRootPart.Position - child.Position).Magnitude >= 10 then
+_tp(child.CFrame * Pos)
+end
+end
+end
+end
+
+while wait() do
+if getgenv().AutoMaterial then
+pcall(function()
+if getgenv().SelectMaterial then
+MaterialMon(getgenv().SelectMaterial)
+_tp(MPos)
+end
+
+for _, v1 in ipairs(MMon) do
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+v568(child, v1)
+end
+end
+
+v569()
+end)
+end
+end
+end)
+GRP_Main_Farm_Boss = t15.Main:AddLeftGroupbox("Farm Boss")
+BossDropdown = GRP_Main_Farm_Boss:AddDropdown("Select_Boss", {
+Text = "Select Boss",
+Values = BossList,
+Default = 1,
+Callback = function(p115)
+_G.FindBoss = p115
+end
+})
+FarmBoss = GRP_Main_Farm_Boss:AddToggle("Auto_Farm_Boss", {
+Text = "Auto Farm Boss",
+Default = false,
+Callback = function(p116)
+_G.FarmBoss = p116
+spawn(function()
+while wait(Sec) do
+if _G.FarmBoss then
+local exitTo
+
+repeat
+pcall(function()
+local v579 = QuestBeta()[2] ~= nil
+
+v579 = v579 and QuestBeta()[3] ~= nil
+
+local Text = plr.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text
+
+if _G.AcceptQuestBoss and v579 then
+if not string.find(Text, QuestBeta()[0]) then
+replicated.Remotes.CommF_:InvokeServer("AbandonQuest")
+end
+
+if plr.PlayerGui.Main.Quest.Visible == false then
+_tp(QuestBeta()[5])
+
+if (Root.Position - QuestBeta()[5].Position).Magnitude <= 5 then
+replicated.Remotes.CommF_:InvokeServer("StartQuest", QuestBeta()[3], QuestBeta()[2])
+end
+elseif plr.PlayerGui.Main.Quest.Visible == true then
+if workspace.Enemies:FindFirstChild(QuestBeta()[1]) then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if t9.Alive(child) and child.Name == QuestBeta()[1] then
+if string.find(Text, QuestBeta()[0]) then
+while true do
+wait()
+t9.Kill(child, _G.FarmBoss)
+
+if _G.FarmBoss then
+if child.Humanoid.Health <= 0 or not child.Parent or plr.PlayerGui.Main.Quest.Visible == false then
+break
+end
+else
+break
+end
+end
+else
+replicated.Remotes.CommF_:InvokeServer("AbandonQuest")
+end
+end
+end
+else
+_tp(QuestBeta()[4])
+
+if replicated:FindFirstChild(QuestBeta()[1]) then
+_tp(replicated:FindFirstChild(QuestBeta()[1]).HumanoidRootPart.CFrame * CFrame.new(0, 30, 0))
+end
+end
+end
+elseif workspace.Enemies:FindFirstChild(QuestBeta()[1]) then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if t9.Alive(child) and child.Name == QuestBeta()[1] then
+while true do
+wait()
+t9.Kill(child, _G.FarmBoss)
+
+if _G.FarmBoss then
+if child.Humanoid.Health <= 0 or not child.Parent then
+break
+end
+else
+break
+end
+end
+end
+end
+else
+_tp(QuestBeta()[4])
+
+if replicated:FindFirstChild(QuestBeta()[1]) then
+_tp(replicated:FindFirstChild(QuestBeta()[1]).HumanoidRootPart.CFrame * CFrame.new(0, 30, 0))
+end
+end
+end)
+exitTo = nil
+
+while wait(Sec) do
+if _G.FarmBoss then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+end
+})
+BossQ = GRP_Main_Farm_Boss:AddToggle("Accept_Quests", {
+Text = "Accept Quests",
+Default = true,
+Callback = function(p117)
+_G.AcceptQuestBoss = p117
+end
+})
+FarmAllBoss = GRP_Main_Farm_Boss:AddToggle("Auto_Farm_All_Boss", {
+Text = "Auto Farm All Boss",
+Default = false,
+Callback = function(p118)
+_G.AutoFarmAllBoss = p118
+end
+})
+task.spawn(function()
+while task.wait(0.3) do
+if _G.AutoFarmAllBoss then
+pcall(function()
+local LocalPlayer = game.Players.LocalPlayer
+
+if LocalPlayer.Character then
+if LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+local HumanoidRootPart = LocalPlayer.Character.HumanoidRootPart
+local v587
+local huge = math.huge
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child:FindFirstChild("HumanoidRootPart") and child:FindFirstChild("Humanoid") and child.Humanoid.Health > 0 and table.find(BossList, child.Name) then
+local Magnitude = (HumanoidRootPart.Position - child.HumanoidRootPart.Position).Magnitude
+
+if Magnitude < huge then
+v587 = child
+huge = Magnitude
+end
+end
+end
+
+if v587 and v587:FindFirstChild("HumanoidRootPart") then
+local HumanoidRootPart2 = v587.HumanoidRootPart
+local Humanoid = v587.Humanoid
+
+while true do
+task.wait(0.1)
+
+if _G.AutoFarmAllBoss then
+local v594 = HumanoidRootPart2.CFrame * CFrame.new(0, 5, 0)
+
+if (HumanoidRootPart.Position - v594.Position).Magnitude > 100 then
+LocalPlayer.Character:PivotTo(v594)
+else
+_tp(v594)
+end
+
+if t9 and typeof(t9.Kill) == "function" then
+t9.Kill(v587, true)
+end
+
+if not v587.Parent or Humanoid.Health <= 0 or not _G.AutoFarmAllBoss then
+break
+end
+else
+break
+end
+end
+end
+
+return
+end
+end
+end)
+end
+end
+end)
+_G.MasteryHealthPct = 70
+_G.SelectedMasterySkills = {
+Z = true,
+X = true,
+C = true,
+V = true,
+F = true
+}
+
+do
+local v595 = t15.Main:AddLeftGroupbox("Farming Mastery")
+local s14 = "Cake"
+
+v595:AddDropdown("Choose_Island", {
+Text = "Choose Island",
+Values = {
+"Cake",
+"Bone"
+},
+Default = 1,
+Callback = function(p119)
+s14 = p119
+end
+})
+v595:AddSlider({
+Text = "NPC Health % Switch to Weapon",
+Min = 10,
+Max = 95,
+Default = 70,
+Rounding = 1,
+Callback = function(p120)
+_G.MasteryHealthPct = p120
+end
+})
+v595:AddDropdown("Select_Skills", {
+Text = "Select Skills to Use",
+Values = {
+"Z",
+"X",
+"C",
+"V",
+"F",
+"Y"
+},
+Multi = true,
+Default = {
+Z = true,
+X = true,
+C = true,
+V = true,
+F = true
+},
+Callback = function(p121, p122)
+if type(p121) == "table" then
+_G.SelectedMasterySkills = p121
+elseif type(p121) == "string" then
+if type(_G.SelectedMasterySkills) ~= "table" then
+_G.SelectedMasterySkills = {}
+end
+
+_G.SelectedMasterySkills[p121] = p122 and true or nil
+end
+end
+})
+v595:AddToggle("Auto_Mastery_Fruits", {
+Text = "Auto Mastery Fruits",
+Default = false,
+Callback = function(p123)
+_G.FarmMastery_Dev = p123
+end
+})
+spawn(function()
+RunSer.RenderStepped:Connect(function()
+pcall(function()
+if _G.FarmMastery_Dev or _G.FarmMastery_G or _G.FarmMastery_S then
+for _, child in pairs(plr.PlayerGui.Notifications:GetChildren()) do
+if child.Name == "NotificationTemplate" and string.find(child.Text, "Skill locked!") then
+child:Destroy()
+end
+end
+end
+end)
+end)
+end)
+spawn(function()
+while wait(Sec) do
+if _G.FarmMastery_Dev then
+pcall(function()
+if s14 == "Cake" then
+local v599 = GetConnectionEnemies(t5)
+
+if v599 then
+while true do
+wait()
+HealthM = v599.Humanoid.MaxHealth * (_G.MasteryHealthPct / 100)
+MousePos = v599.HumanoidRootPart.Position
+t9.Mas(v599, _G.FarmMastery_Dev)
+
+if _G.FarmMastery_Dev == false then
+break
+elseif v599.Humanoid.Health <= 0 or not v599.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(-1943.676513671875, 251.50956726074219, -12337.880859375))
+end
+else
+if s14 ~= "Bone" then
+return
+end
+
+local v600 = GetConnectionEnemies(t6)
+
+if v600 then
+while true do
+wait()
+HealthM = v600.Humanoid.MaxHealth * (_G.MasteryHealthPct / 100)
+MousePos = v600.HumanoidRootPart.Position
+t9.Mas(v600, _G.FarmMastery_Dev)
+
+if _G.FarmMastery_Dev == false or v600.Humanoid.Health <= 0 then
+break
+elseif not v600.Parent then
+break
+end
+end
+
+return
+end
+
+_tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+end
+end)
+end
+end
+end)
+v595:AddToggle("Auto_Mastery_Gun", {
+Text = "Auto Mastery Gun",
+Default = false,
+Callback = function(p124)
+_G.FarmMastery_G = p124
+end
+})
+spawn(function()
+while wait(Sec) do
+if _G.FarmMastery_G then
+pcall(function()
+if s14 == "Cake" then
+local v601 = GetConnectionEnemies(t5)
+
+if v601 then
+HealthM = v601.Humanoid.MaxHealth * _G.MasteryHealthPct / 100
+
+repeat
+wait()
+MousePos = v601.HumanoidRootPart.Position
+t9.Masgun(v601, _G.FarmMastery_G)
+
+local REShootGunEvent = replicated:FindFirstChild("Modules"):FindFirstChild("Net"):FindFirstChild("RE/ShootGunEvent")
+
+if plr.Character:FindFirstChildOfClass("Tool").ToolTip ~= "Gun" then
+return
+end
+
+local Character, Character2
+
+if plr.Character:FindFirstChildOfClass("Tool") then
+if plr.Character:FindFirstChildOfClass("Tool").Name == "Skull Guitar" then
+SoulGuitar = true
+plr.Character:FindFirstChildOfClass("Tool").RemoteEvent:FireServer("TAP", MousePos)
+
+if _G.FarmMastery_G then
+vim1:SendMouseButtonEvent(0, 0, 0, true, game, 1)
+wait(0.05)
+vim1:SendMouseButtonEvent(0, 0, 0, false, game, 1)
+wait(0.05)
+end
+else
+Character = plr.Character
+
+if Character:FindFirstChildOfClass("Tool") then
+Character2 = plr.Character
+
+if Character2:FindFirstChildOfClass("Tool").Name ~= "Skull Guitar" then
+SoulGuitar = false
+REShootGunEvent:FireServer(MousePos, { v601.HumanoidRootPart })
+
+if _G.FarmMastery_G then
+vim1:SendMouseButtonEvent(0, 0, 0, true, game, 1)
+wait(0.05)
+vim1:SendMouseButtonEvent(0, 0, 0, false, game, 1)
+wait(0.05)
+end
+end
+end
+end
+else
+Character = plr.Character
+
+if Character:FindFirstChildOfClass("Tool") then
+Character2 = plr.Character
+
+if Character2:FindFirstChildOfClass("Tool").Name ~= "Skull Guitar" then
+SoulGuitar = false
+REShootGunEvent:FireServer(MousePos, { v601.HumanoidRootPart })
+
+if _G.FarmMastery_G then
+vim1:SendMouseButtonEvent(0, 0, 0, true, game, 1)
+wait(0.05)
+vim1:SendMouseButtonEvent(0, 0, 0, false, game, 1)
+wait(0.05)
+end
+end
+end
+
+if _G.FarmMastery_G == false or v601.Humanoid.Health <= 0 or not v601.Parent then
+break
+end
+end
+until _G.FarmMastery_G == false or v601.Humanoid.Health <= 0 or not v601.Parent
+
+SoulGuitar = false
+else
+_tp(CFrame.new(-1943.676513671875, 251.50956726074219, -12337.880859375))
+end
+elseif s14 == "Bone" then
+local v605 = GetConnectionEnemies(t6)
+
+if v605 then
+HealthM = v605.Humanoid.MaxHealth * _G.MasteryHealthPct / 100
+
+repeat
+wait()
+MousePos = v605.HumanoidRootPart.Position
+t9.Masgun(v605, _G.FarmMastery_G)
+
+local REShootGunEvent = replicated:FindFirstChild("Modules"):FindFirstChild("Net"):FindFirstChild("RE/ShootGunEvent")
+
+if plr.Character:FindFirstChildOfClass("Tool").ToolTip ~= "Gun" then
+return
+end
+
+local Character, Character2
+
+if plr.Character:FindFirstChildOfClass("Tool") then
+if plr.Character:FindFirstChildOfClass("Tool").Name == "Skull Guitar" then
+SoulGuitar = true
+plr.Character:FindFirstChildOfClass("Tool").RemoteEvent:FireServer("TAP", MousePos)
+
+if _G.FarmMastery_G then
+vim1:SendMouseButtonEvent(0, 0, 0, true, game, 1)
+wait(0.05)
+vim1:SendMouseButtonEvent(0, 0, 0, false, game, 1)
+wait(0.05)
+end
+else
+Character = plr.Character
+
+if Character:FindFirstChildOfClass("Tool") then
+Character2 = plr.Character
+
+if Character2:FindFirstChildOfClass("Tool").Name ~= "Skull Guitar" then
+SoulGuitar = false
+REShootGunEvent:FireServer(MousePos, { v605.HumanoidRootPart })
+
+if _G.FarmMastery_G then
+vim1:SendMouseButtonEvent(0, 0, 0, true, game, 1)
+wait(0.05)
+vim1:SendMouseButtonEvent(0, 0, 0, false, game, 1)
+wait(0.05)
+end
+end
+end
+end
+else
+Character = plr.Character
+
+if Character:FindFirstChildOfClass("Tool") then
+Character2 = plr.Character
+
+if Character2:FindFirstChildOfClass("Tool").Name ~= "Skull Guitar" then
+SoulGuitar = false
+REShootGunEvent:FireServer(MousePos, { v605.HumanoidRootPart })
+
+if _G.FarmMastery_G then
+vim1:SendMouseButtonEvent(0, 0, 0, true, game, 1)
+wait(0.05)
+vim1:SendMouseButtonEvent(0, 0, 0, false, game, 1)
+wait(0.05)
+end
+end
+end
+
+if _G.FarmMastery_G == false or v605.Humanoid.Health <= 0 or not v605.Parent then
+break
+end
+end
+until _G.FarmMastery_G == false or v605.Humanoid.Health <= 0 or not v605.Parent
+
+SoulGuitar = false
+else
+_tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+end
+end
+end)
+end
+end
+end)
+v595:AddToggle("Auto_Mastery_All_Sword", {
+Text = "Auto Mastery All Sword",
+Default = false,
+Callback = function(p125)
+_G.FarmMastery_S = p125
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if not _G.FarmMastery_S then
+return
+end
+
+if s14 == "Cake" then
+local next_ = next
+local response, v611 = replicated.Remotes.CommF_:InvokeServer("getInventory")
+local exitTo
+local v613
+
+for _, v1 in next_, response, v611 do
+if type(v1) == "table" and v1.Type == "Sword" then
+v613 = v1
+exitTo = 1
+
+break
+end
+end
+
+if exitTo == 1 then
+SwordName = v613.Name
+
+if tonumber(v613.Mastery) >= 1 or tonumber(v613.Mastery) <= 599 then
+local v616 = GetConnectionEnemies(t5)
+
+if not GetBP(SwordName) then
+replicated.Remotes.CommF_:InvokeServer("LoadItem", SwordName)
+
+return
+end
+
+if v616 then
+while true do
+wait()
+t9.Sword(v616, _G.FarmMastery_S)
+
+if _G.FarmMastery_S == false then
+break
+elseif not v616.Parent or v616.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(-1943.676513671875, 251.50956726074219, -12337.880859375))
+end
+
+return
+elseif tonumber(v613.Mastery) >= 600 then
+if GetBP(SwordName) then
+return nil
+end
+
+replicated.Remotes.CommF_:InvokeServer("LoadItem", SwordName)
+end
+end
+else
+if s14 ~= "Bone" then
+return
+end
+
+local next_ = next
+local response, v619 = replicated.Remotes.CommF_:InvokeServer("getInventory")
+local exitTo2
+local v621
+
+for _, v1 in next_, response, v619 do
+if type(v1) == "table" and v1.Type == "Sword" then
+v621 = v1
+exitTo2 = 1
+
+break
+end
+end
+
+if exitTo2 == 1 then
+SwordName = v621.Name
+
+if tonumber(v621.Mastery) >= 1 or tonumber(v621.Mastery) <= 599 then
+local v624 = GetConnectionEnemies(t6)
+
+if not GetBP(SwordName) then
+replicated.Remotes.CommF_:InvokeServer("LoadItem", SwordName)
+
+return
+end
+
+if v624 then
+while true do
+wait()
+t9.Sword(v624, _G.FarmMastery_S)
+
+if _G.FarmMastery_S == false then
+break
+elseif not v624.Parent or v624.Humanoid.Health <= 0 then
+break
+end
+end
+
+return
+end
+
+_tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+
+return
+end
+
+if tonumber(v621.Mastery) >= 600 then
+if GetBP(SwordName) then
+return nil
+end
+
+replicated.Remotes.CommF_:InvokeServer("LoadItem", SwordName)
+end
+end
+end
+end)
+end
+end)
+end
+
+do
+local MagnetEvent26 = require(game.ReplicatedStorage.EventConfig.MagnetEvent26)
+
+local function v626()
+local serverTimeNow = workspace:GetServerTimeNow()
+local _Value = MagnetEvent26.START_AT._Value
+
+return MagnetEvent26.ENABLED and serverTimeNow >= _Value and serverTimeNow < MagnetEvent26.NO_MORE_GAMEPLAY_AT._Value
+end
+end
+
+GRP_Main_Update_30_Magnet_Token = t15.Main:AddLeftGroupbox("Update 30 / Magnet Token")
+
+do
+local v629 = GRP_Main_Update_30_Magnet_Token:AddLabel("Loading...")
+local Idle = GRP_Main_Update_30_Magnet_Token:AddLabel("Idle")
+
+local function v631(p126)
+Idle:SetText(p126)
+end
+
+task.spawn(function()
+while task.wait(1) do
+pcall(function()
+local now = os.time()
+local v633 = os.date("*t", now)
+local min = v633.min
+local sec = v633.sec
+local v636 = min >= 0 and min < 10
+local v637 = false
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child:IsA("Model") and (child:GetAttribute("MagnetEnemy") == true or string.find(string.lower(child.Name), "magnetized")) then
+v637 = true
+
+break
+end
+end
+
+local s15 = "🔴"
+local v641
+
+if v637 then
+local s16 = "🟢"
+local v643 = (10 - min) * 60 - sec
+
+if v643 < 0 then
+v643 = 0
+end
+
+v641 = string.format("%s ACTIVE - Time Left: %02d:%02d (✅ Enemies Found)", s16, math.floor(v643 / 60), v643 % 60)
+elseif v636 then
+local s17 = "🟢"
+local v645 = (10 - min) * 60 - sec
+
+if v645 < 0 then
+v645 = 0
+end
+
+v641 = string.format("%s ACTIVE - Time Left: %02d:%02d", s17, math.floor(v645 / 60), v645 % 60)
+else
+local v646 = (60 - min) * 60 - sec
+
+if v646 <= 0 then
+v646 = 0
+end
+
+v641 = string.format("%s INACTIVE - Next Event: %02d:%02d", s15, math.floor(v646 / 60), v646 % 60)
+end
+
+v629:SetText(v641)
+end)
+end
+end)
+_G.MagnetEventSpawnIndex = _G.MagnetEventSpawnIndex or 1
+
+local t30 = {
+sky = true,
+skyarea2 = true,
+uppersky = true,
+["upper sky"] = true,
+["underwater city"] = true,
+["fishman island"] = true,
+sewers = true,
+["sewer gangs"] = true
+}
+local t31 = {}
+
+local function v649(p127)
+if not p127 then
+return
+end
+
+if p127:IsA("BasePart") then
+return p127.Position
+end
+
+local ok, result = pcall(function()
+return p127:GetPivot()
+end)
+local Position = ok and typeof(result) == "CFrame" and result.Position or nil
+
+return Position
+end
+local function v653(p128)
+local Locations = workspace:FindFirstChild("_WorldOrigin") and workspace._WorldOrigin:FindFirstChild("Locations")
+
+if not Locations then
+return "unknown"
+end
+
+local Name
+local v656
+
+for _, child in ipairs(Locations:GetChildren()) do
+if child:IsA("BasePart") then
+local Magnitude = (child.Position - p128).Magnitude
+
+if not Name or Magnitude < v656 then
+Name = child.Name
+v656 = Magnitude
+end
+end
+end
+
+return Name and string.lower(Name) or "unknown"
+end
+local function v660(p129, p130)
+local v661 = string.lower(tostring(p130 or ""))
+local v662 = string.lower(tostring(p129.Name or ""))
+local v663 = string.lower(tostring(p129:GetAttribute("DisplayName") or ""))
+local v664 = v662 .. " " .. v663
+
+if t30[v661] or v661:find("fishman", 1, true) or v661:find("underwater", 1, true) or v661:find("sewer", 1, true) or v664:find("boss", 1, true) then
+return true
+end
+
+return t31[v662] or t31[v663]
+end
+local function v665()
+local t32 = {}
+local t33 = {}
+local _WorldOrigin = workspace:FindFirstChild("_WorldOrigin")
+local EnemySpawns = _WorldOrigin and _WorldOrigin:FindFirstChild("EnemySpawns")
+
+if not EnemySpawns then
+return t32
+end
+
+for _, child in ipairs(EnemySpawns:GetChildren()) do
+local v672 = v649(child)
+
+if v672 then
+local v673 = v653(v672)
+local v674 = tostring(child:GetAttribute("DisplayName") or child.Name or "")
+
+if v674 ~= "" and not v660(child, v673) then
+t33[v673] = t33[v673] or {}
+t33[v673][v674] = t33[v673][v674] or {}
+t33[v673][v674][#t33[v673][v674] + 1] = v672
+end
+end
+end
+
+local t34 = {}
+
+for k in pairs(t33) do
+t34[#t34 + 1] = k
+end
+
+table.sort(t34)
+
+for _, v1 in ipairs(t34) do
+local v679 = t33[v1]
+local t35 = {}
+local v681, v682, v683 = pairs(v679)
+
+for k in v681, v682, v683 do
+t35[#t35 + 1] = k
+end
+
+table.sort(t35)
+
+local Position
+local Locations = _WorldOrigin and _WorldOrigin:FindFirstChild("Locations")
+
+if Locations then
+local v687, v688, v689 = ipairs(Locations:GetChildren())
+local v690 = geniter(v687, v688, v689)
+
+while true do
+local v691 = table.pack(v690())
+
+if not v691[1] then
+break
+end
+
+local v692 = v691[3]
+
+if v692:IsA("BasePart") and string.lower(v692.Name) == v1 then
+Position = v692.Position
+
+break
+end
+end
+end
+
+local v693, v694, v695 = ipairs(t35)
+
+for _, v2 in v693, v694, v695 do
+local v698 = v679[v2][1]
+
+if #t35 > 1 then
+t32[#t32 + 1] = {
+Island = v1,
+Name = v2,
+CFrame = CFrame.new(v698 + Vector3.new(0, 40, 0))
+}
+else
+local vector3 = Vector3.new(1, 0, 0)
+
+if Position then
+local vector32 = Vector3.new(v698.X - Position.X, 0, v698.Z - Position.Z)
+
+if vector32.Magnitude > 0.01 then
+vector3 = vector32.Unit
+end
+end
+
+t32[#t32 + 1] = {
+Island = v1,
+Name = v2,
+CFrame = CFrame.new(v698 + vector3 * 60 + Vector3.new(0, 40, 0))
+}
+t32[#t32 + 1] = {
+Island = v1,
+Name = v2,
+CFrame = CFrame.new(v698 - vector3 * 60 + Vector3.new(0, 40, 0))
+}
+end
+end
+end
+
+return t32
+end
+local function v701()
+local Enemies_ = workspace:FindFirstChild("Enemies")
+
+if not Enemies_ then
+return
+end
+
+local Character = game.Players.LocalPlayer.Character
+local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+local v705
+local v706
+
+for _, child in ipairs(Enemies_:GetChildren()) do
+if child:IsA("Model") and (child:GetAttribute("MagnetEnemy") == true or string.find(string.lower(child.Name), "magnetized")) and child:FindFirstChild("Humanoid") and child.Humanoid.Health > 0 and child:FindFirstChild("HumanoidRootPart") then
+local Magnitude = HumanoidRootPart and (child.HumanoidRootPart.Position - HumanoidRootPart.Position).Magnitude or 0
+
+if not v705 or Magnitude < v706 then
+v705 = child
+v706 = Magnitude
+end
+end
+end
+
+return v705
+end
+local function v710(p131)
+if not p131 or typeof(p131.CFrame) ~= "CFrame" then
+return false
+end
+
+local LocalPlayer = game.Players.LocalPlayer
+local Character = LocalPlayer.Character
+local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+if not HumanoidRootPart then
+return false
+end
+
+v631("Patrolling - " .. tostring(p131.Island))
+pcall(function()
+_tp(p131.CFrame)
+end)
+
+local now = tick()
+local exitTo
+local v716
+
+while true do
+if not _G.AutoMagnetToken then
+exitTo = 1
+
+break
+end
+
+v716 = v701()
+
+if v716 then
+exitTo = 2
+
+break
+end
+
+local Character2 = LocalPlayer.Character
+local HumanoidRootPart2 = Character2 and Character2:FindFirstChild("HumanoidRootPart")
+
+if HumanoidRootPart2 then
+if not ((p131.CFrame.Position - HumanoidRootPart2.Position).Magnitude <= 15) and not (tick() - now > 10) then
+task.wait(0.1)
+
+continue
+end
+
+exitTo = 1
+
+break
+end
+
+break
+end
+
+if exitTo ~= 1 then
+if exitTo == 2 then
+return v716
+end
+
+return false
+end
+
+if not _G.AutoMagnetToken then
+return false
+end
+
+v631("Searching - " .. tostring(p131.Island))
+
+local now2 = tick()
+
+while _G.AutoMagnetToken and tick() - now2 < 1 do
+local v720 = v701()
+
+if v720 then
+return v720
+end
+
+task.wait(0.05)
+end
+
+local v721 = v701() or false
+
+return v721
+end
+
+GRP_Main_Update_30_Magnet_Token:AddToggle("Auto_Farm_Magnet_Token", {
+Text = "Auto Farm Magnet Token",
+Default = false,
+Callback = function(p132)
+_G.AutoMagnetToken = p132
+v631(p132 and "Starting..." or "Idle")
+
+if not p132 then
+_G.MagnetEventSpawnIndex = 1
+end
+end
+})
+task.spawn(function()
+local magnetEventSpawnRoute = {}
+local magnetEventSpawnIndex = 1
+local v724 = true
+
+while task.wait() do
+if _G.AutoMagnetToken then
+if v724 or #magnetEventSpawnRoute == 0 then
+magnetEventSpawnRoute = v665()
+
+if #magnetEventSpawnRoute == 0 then
+task.wait(5)
+
+continue
+end
+
+magnetEventSpawnIndex = _G.MagnetEventSpawnIndex or 1
+
+if magnetEventSpawnIndex > #magnetEventSpawnRoute then
+magnetEventSpawnIndex = 1
+end
+
+v724 = false
+_G.MagnetEventSpawnRoute = magnetEventSpawnRoute
+end
+
+local v725 = magnetEventSpawnRoute[magnetEventSpawnIndex]
+
+if not v725 then
+magnetEventSpawnIndex = 1
+v725 = magnetEventSpawnRoute[magnetEventSpawnIndex]
+end
+
+local v726 = v710(v725)
+
+if v726 then
+v631("Farming - " .. tostring(v726.Name))
+
+while true do
+task.wait(0.1)
+
+if v726.Parent and v726:FindFirstChild("HumanoidRootPart") then
+_tp(v726.HumanoidRootPart.CFrame * CFrame.new(0, 30, 0))
+t9.Kill(v726, _G.AutoMagnetToken)
+
+if not _G.AutoMagnetToken or v726.Humanoid.Health <= 0 or not v726.Parent then
+break
+end
+else
+break
+end
+end
+
+magnetEventSpawnIndex += 1
+
+if magnetEventSpawnIndex > #magnetEventSpawnRoute then
+magnetEventSpawnIndex = 1
+end
+
+_G.MagnetEventSpawnIndex = magnetEventSpawnIndex
+else
+magnetEventSpawnIndex += 1
+
