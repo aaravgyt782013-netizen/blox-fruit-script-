@@ -1,0 +1,1679 @@
+TextLabel.Text = v1.Name .. " \n" .. v1177((LocalPlayer.Character.Head.Position - v1.Handle.Position).Magnitude / 3) .. " M"
+end
+end
+elseif v1:FindFirstChild("Handle") then
+if v1.Handle:FindFirstChild("NameEsp" .. Number) then
+v1.Handle:FindFirstChild("NameEsp" .. Number):Destroy()
+end
+end
+end)
+end
+end
+flowerEsp = function()
+for _, child in pairs(workspace:GetChildren()) do
+pcall(function()
+if child.Name == "Flower2" or child.Name == "Flower1" then
+if FlowerESP then
+if child:FindFirstChild("NameEsp" .. Number) then
+child["NameEsp" .. Number].TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.Position).Magnitude / 3) .. " M"
+else
+local BillboardGui = Instance.new("BillboardGui", child)
+
+BillboardGui.Name = "NameEsp" .. Number
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = child
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = Enum.Font.Code
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(88, 214, 252)
+
+if child.Name == "Flower1" then
+TextLabel.Text = "Blue Flower" .. " \n" .. v1177((LocalPlayer.Character.Head.Position - child.Position).Magnitude / 3) .. " M"
+elseif child.Name == "Flower2" then
+TextLabel.Text = "Red Flower" .. " \n" .. v1177((LocalPlayer.Character.Head.Position - child.Position).Magnitude / 3) .. " M"
+end
+end
+elseif child:FindFirstChild("NameEsp" .. Number) then
+child:FindFirstChild("NameEsp" .. Number):Destroy()
+end
+end
+end)
+end
+end
+EventIslandEsp = function()
+for _, child in pairs(workspace._WorldOrigin.Locations:GetChildren()) do
+pcall(function()
+if EspEventIsland then
+if child.Name == "Mirage Island" or child.Name == "Prehistoric Island" or child.Name == "Kitsune Island" then
+if child:FindFirstChild("NameEsp") then
+child.NameEsp.TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.Position).Magnitude / 3) .. " M"
+else
+local BillboardGui = Instance.new("BillboardGui", child)
+
+BillboardGui.Name = "NameEsp"
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = child
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = "Code"
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(80, 245, 245)
+TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.Position).Magnitude / 3) .. " M"
+end
+end
+elseif child:FindFirstChild("NameEsp") then
+child:FindFirstChild("NameEsp"):Destroy()
+end
+end)
+end
+end
+gearEsp = function()
+local MysticIsland = workspace.Map:FindFirstChild("MysticIsland")
+
+for _, descendant in pairs(MysticIsland:GetDescendants()) do
+pcall(function()
+if ESPGear then
+if descendant.Name == "Part" and descendant.Material == Enum.Material.Neon then
+if descendant:FindFirstChild("NameEsp") then
+descendant.NameEsp.TextLabel.Text = "Gear" .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - descendant.Position).Magnitude / 3) .. " M"
+else
+local BillboardGui = Instance.new("BillboardGui", descendant)
+
+BillboardGui.Name = "NameEsp"
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = descendant
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = "Code"
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(80, 245, 245)
+TextLabel.Text = "Gear" .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - descendant.Position).Magnitude / 3) .. " M"
+end
+end
+elseif descendant:FindFirstChild("NameEsp") then
+descendant:FindFirstChild("NameEsp"):Destroy()
+end
+end)
+end
+end
+AdvanFruitEsp = function()
+if advanEsp then
+for _, child in pairs(ReplicatedStorage2.NPCs:GetChildren()) do
+if child.Name == "Advanced Fruit Dealer" then
+if not workspace:FindFirstChild("Adv") then
+Adv = Instance.new("Part")
+Adv.Name = "Adv"
+Adv.Transparency = 1
+Adv.Size = Vector3.new(1, 1, 1)
+Adv.Anchored = true
+Adv.CanCollide = false
+Adv.Parent = workspace
+Adv.CFrame = child.HumanoidRootPart.CFrame
+elseif workspace:FindFirstChild("Adv") then
+if Adv:FindFirstChild("NameEsp") then
+Adv.NameEsp.TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.HumanoidRootPart.Position).Magnitude / 3) .. " M"
+else
+local BillboardGui = Instance.new("BillboardGui", Adv)
+
+BillboardGui.Name = "NameEsp"
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = Adv
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = "Code"
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(80, 245, 245)
+TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.HumanoidRootPart.Position).Magnitude / 3) .. " M"
+end
+end
+end
+end
+elseif workspace:FindFirstChild("Adv") then
+workspace:FindFirstChild("Adv"):Destroy()
+end
+end
+HakiClorEsp = function()
+if ColorEsp then
+for _, child in pairs(ReplicatedStorage2.NPCs:GetChildren()) do
+if child.Name == "Barista Cousin" then
+if not workspace:FindFirstChild("Gay") then
+Gay = Instance.new("Part")
+Gay.Name = "Gay"
+Gay.Transparency = 1
+Gay.Size = Vector3.new(1, 1, 1)
+Gay.Anchored = true
+Gay.CanCollide = false
+Gay.Parent = workspace
+Gay.CFrame = child.HumanoidRootPart.CFrame
+elseif workspace:FindFirstChild("Gay") then
+if Gay:FindFirstChild("NameEsp") then
+Gay.NameEsp.TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.HumanoidRootPart.Position).Magnitude / 3) .. " M"
+else
+local BillboardGui = Instance.new("BillboardGui", Gay)
+
+BillboardGui.Name = "NameEsp"
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = Gay
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = "Code"
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(80, 245, 245)
+TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.HumanoidRootPart.Position).Magnitude / 3) .. " M"
+end
+end
+end
+end
+elseif workspace:FindFirstChild("Gay") then
+workspace:FindFirstChild("Gay"):Destroy()
+end
+end
+LegenSword = function()
+if LegenS then
+for _, child in pairs(ReplicatedStorage2.NPCs:GetChildren()) do
+if child.Name == "Legendary Sword Dealer" then
+if not workspace:FindFirstChild("Lgd") then
+Lgd = Instance.new("Part")
+Lgd.Name = "Lgd"
+Lgd.Transparency = 1
+Lgd.Size = Vector3.new(1, 1, 1)
+Lgd.Anchored = true
+Lgd.CanCollide = false
+Lgd.Parent = workspace
+Lgd.CFrame = child.HumanoidRootPart.CFrame
+elseif workspace:FindFirstChild("Lgd") then
+if Lgd:FindFirstChild("NameEsp") then
+Lgd.NameEsp.TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.HumanoidRootPart.Position).Magnitude / 3) .. " M"
+else
+local BillboardGui = Instance.new("BillboardGui", Lgd)
+
+BillboardGui.Name = "NameEsp"
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = Lgd
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = "Code"
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(80, 245, 245)
+TextLabel.Text = child.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - child.HumanoidRootPart.Position).Magnitude / 3) .. " M"
+end
+end
+end
+end
+elseif workspace:FindFirstChild("Lgd") then
+workspace:FindFirstChild("Lgd"):Destroy()
+end
+end
+
+do
+ChestEsp = function()
+if ChestESP then
+local tagged = game:GetService("CollectionService"):GetTagged("_ChestTagged")
+
+for _, v1 in ipairs(tagged) do
+pcall(function()
+local Magnitude = (v1:GetPivot().Position - LocalPlayer.Character.Head.Position).Magnitude
+
+v1:GetFullName():gsub("[^%w_]", "_")
+
+local ChestEspAttachment = v1:FindFirstChild("ChestEspAttachment")
+
+if not ChestEspAttachment then
+local Attachment = Instance.new("Attachment")
+
+Attachment.Name = "ChestEspAttachment"
+Attachment.Parent = v1
+Attachment.Position = Vector3.new(0, 3, 0)
+
+local BillboardGui = Instance.new("BillboardGui")
+
+BillboardGui.Name = "NameEsp"
+BillboardGui.Size = UDim2.new(0, 200, 0, 30)
+BillboardGui.Adornee = Attachment
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.AlwaysOnTop = true
+BillboardGui.Parent = Attachment
+
+local TextLabel = Instance.new("TextLabel")
+
+TextLabel.Font = Enum.Font.Code
+TextLabel.TextSize = 14
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = Enum.TextYAlignment.Top
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(80, 245, 245)
+TextLabel.Parent = BillboardGui
+end
+
+local NameEsp = ChestEspAttachment and ChestEspAttachment:FindFirstChild("NameEsp")
+
+if NameEsp then
+local v1234 = math.floor(Magnitude / 3)
+
+NameEsp.TextLabel.Text = string.format("[%s] %d M", v1.Name:gsub("Label", ""), v1234)
+end
+end)
+end
+else
+for _, v1 in ipairs(game:GetService("CollectionService"):GetTagged("_ChestTagged")) do
+local ChestEspAttachment = v1:FindFirstChild("ChestEspAttachment")
+
+if ChestEspAttachment then
+ChestEspAttachment:Destroy()
+end
+end
+end
+end
+end
+
+berriesEsp = function()
+if BerryEsp then
+local tagged = game:GetService("CollectionService"):GetTagged("BerryBush")
+
+for _, v1 in ipairs(tagged) do
+pcall(function()
+local Position = v1.Parent:GetPivot().Position
+
+for _, v2 in pairs(v1:GetAttributes()) do
+if v2 then
+local name = "BerryEspPart_" .. v2 .. "_" .. tostring(Position)
+local Part2 = workspace:FindFirstChild(name)
+
+if not Part2 then
+Part2 = Instance.new("Part")
+Part2.Name = name
+Part2.Transparency = 1
+Part2.Size = Vector3.new(1, 1, 1)
+Part2.Anchored = true
+Part2.CanCollide = false
+Part2.Parent = workspace
+Part2.CFrame = CFrame.new(Position)
+end
+
+if not Part2:FindFirstChild("NameEsp") then
+local BillboardGui = Instance.new("BillboardGui", Part2)
+
+BillboardGui.Name = "NameEsp"
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(0, 200, 0, 30)
+BillboardGui.Adornee = Part2
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = Enum.Font.Code
+TextLabel.TextSize = 14
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = Enum.TextYAlignment.Top
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(80, 245, 245)
+end
+
+local NameEsp = Part2:FindFirstChild("NameEsp")
+local v1249 = (LocalPlayer.Character.Head.Position - Position).Magnitude / 3
+
+if NameEsp then
+NameEsp.TextLabel.Text = "[" .. v2 .. "]" .. " " .. math.round(v1249) .. " M"
+end
+end
+end
+end)
+end
+else
+for _, child in ipairs(workspace:GetChildren()) do
+if child:IsA("Part") then
+if child.Name:match("BerryEspPart_.*") then
+child:Destroy()
+end
+end
+end
+end
+end
+
+do
+GRP_Esp_Esp:AddToggle("Esp_Berry", {
+Text = "Esp Berry",
+Default = false,
+Callback = function(p283)
+BerryEsp = p283
+
+if p283 then
+task.spawn(function()
+while BerryEsp do
+berriesEsp()
+task.wait()
+end
+end)
+else
+for _, child in ipairs(workspace:GetChildren()) do
+if child:IsA("Part") then
+if child.Name:match("BerryEspPart_.*") then
+child:Destroy()
+end
+end
+end
+end
+end
+})
+end
+
+GRP_Esp_Esp:AddToggle("Esp_Player", {
+Text = "Esp Player",
+Default = false,
+Callback = function(p284)
+PlayerEsp = p284
+
+if p284 then
+task.spawn(function()
+while PlayerEsp do
+EspPly()
+task.wait()
+end
+end)
+else
+local next_ = next
+local children, v1256 = game.Players:GetChildren()
+
+for _, v1 in next_, children, v1256 do
+pcall(function()
+if not (isnil(v1.Character) or isnil(v1.Character.Head)) then
+if v1.Character.Head:FindFirstChild("NameEsp" .. Number) then
+v1.Character.Head:FindFirstChild("NameEsp" .. Number):Destroy()
+end
+end
+end)
+end
+end
+end
+})
+GRP_Esp_Esp:AddToggle("Esp_Chest", {
+Text = "Esp Chest",
+Default = false,
+Callback = function(p285)
+ChestESP = p285
+
+if p285 then
+task.spawn(function()
+while ChestESP do
+ChestEsp()
+task.wait()
+end
+end)
+else
+for _, v1 in ipairs(game:GetService("CollectionService"):GetTagged("_ChestTagged")) do
+local ChestEspAttachment = v1:FindFirstChild("ChestEspAttachment")
+
+if ChestEspAttachment then
+ChestEspAttachment:Destroy()
+end
+end
+end
+end
+})
+GRP_Esp_Esp:AddToggle("Esp_Fruit", {
+Text = "Esp Fruit",
+Default = false,
+Callback = function(p286)
+DevilFruitESP = p286
+
+if p286 then
+task.spawn(function()
+while DevilFruitESP do
+DevEsp()
+task.wait()
+end
+end)
+else
+local next_ = next
+local children, v1264 = workspace:GetChildren()
+
+for _, v1 in next_, children, v1264 do
+pcall(function()
+if v1:FindFirstChild("Handle") then
+if v1.Handle:FindFirstChild("NameEsp" .. Number) then
+v1.Handle:FindFirstChild("NameEsp" .. Number):Destroy()
+end
+end
+end)
+end
+end
+end
+})
+GRP_Esp_Esp:AddToggle("Esp_Island", {
+Text = "Esp Island",
+Default = false,
+Callback = function(p287)
+IslandESP = p287
+
+if p287 then
+task.spawn(function()
+while IslandESP do
+LocationEsp()
+task.wait()
+end
+end)
+else
+local next_ = next
+local children, v1269 = workspace._WorldOrigin.Locations:GetChildren()
+
+for _, v1 in next_, children, v1269 do
+pcall(function()
+if v1:FindFirstChild("NameEsp") then
+v1:FindFirstChild("NameEsp"):Destroy()
+end
+end)
+end
+end
+end
+})
+
+do
+GRP_Esp_Esp:AddToggle("Esp_Flower", {
+Text = "Esp Flower",
+Default = false,
+Callback = function(p288)
+FlowerESP = p288
+
+if p288 then
+task.spawn(function()
+while FlowerESP do
+flowerEsp()
+task.wait()
+end
+end)
+else
+for _, child in pairs(workspace:GetChildren()) do
+pcall(function()
+if (child.Name == "Flower2" or child.Name == "Flower1") and child:FindFirstChild("NameEsp" .. Number) then
+child:FindFirstChild("NameEsp" .. Number):Destroy()
+end
+end)
+end
+end
+end
+})
+end
+
+do
+GRP_Esp_Esp:AddToggle("Esp_Legendary_Sword", {
+Text = "Esp Legendary Sword",
+Default = false,
+Callback = function(p289)
+LegenS = p289
+
+if p289 then
+task.spawn(function()
+while LegenS do
+LegenSword()
+task.wait()
+end
+end)
+elseif workspace:FindFirstChild("Lgd") then
+workspace:FindFirstChild("Lgd"):Destroy()
+end
+end
+})
+end
+
+do
+GRP_Esp_Esp:AddToggle("Esp_Haki_Color", {
+Text = "Esp Haki Color",
+Default = false,
+Callback = function(p290)
+ColorEsp = p290
+
+if p290 then
+task.spawn(function()
+while ColorEsp do
+HakiClorEsp()
+task.wait()
+end
+end)
+elseif workspace:FindFirstChild("Gay") then
+workspace:FindFirstChild("Gay"):Destroy()
+end
+end
+})
+end
+
+GRP_Esp_Esp:AddToggle("Esp_Gear", {
+Text = "Esp Gear",
+Default = false,
+Callback = function(p291)
+ESPGear = p291
+
+if p291 then
+task.spawn(function()
+while ESPGear do
+gearEsp()
+task.wait()
+end
+end)
+else
+local pairs_ = pairs
+local MysticIsland = workspace.Map:FindFirstChild("MysticIsland")
+
+for _, descendant in pairs_(MysticIsland:GetDescendants()) do
+pcall(function()
+if descendant:FindFirstChild("NameEsp") then
+descendant:FindFirstChild("NameEsp"):Destroy()
+end
+end)
+end
+end
+end
+})
+
+do
+GRP_Esp_Esp:AddToggle("Esp_SeaEvent_Island", {
+Text = "Esp SeaEvent Island",
+Default = false,
+Callback = function(p292)
+EspEventIsland = p292
+
+if p292 then
+task.spawn(function()
+while EspEventIsland do
+EventIslandEsp()
+task.wait()
+end
+end)
+else
+for _, child in pairs(workspace._WorldOrigin.Locations:GetChildren()) do
+pcall(function()
+if child:FindFirstChild("NameEsp") then
+child:FindFirstChild("NameEsp"):Destroy()
+end
+end)
+end
+end
+end
+})
+end
+
+do
+GRP_Esp_Esp:AddToggle("Esp_Advanced_Dealer", {
+Text = "Esp Advanced Dealer",
+Default = false,
+Callback = function(p293)
+advanEsp = p293
+
+if p293 then
+task.spawn(function()
+while advanEsp do
+AdvanFruitEsp()
+task.wait()
+end
+end)
+elseif workspace:FindFirstChild("Adv") then
+workspace:FindFirstChild("Adv"):Destroy()
+end
+end
+})
+end
+
+GRP_Raids_Fruits_Options = t15.Raids:AddLeftGroupbox("Fruits Options")
+
+do
+local function v1280(p294)
+local v1281 = tostring(p294)
+local v1282
+
+repeat
+v1281, v1282 = v1281:gsub("^(-?%d+)(%d%d%d)", "%1,%2")
+until v1282 == 0
+
+return v1281
+end
+local function v1283()
+local s18 = "Advance Fruit Stock\n"
+local ok, result = pcall(function()
+return game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("GetFruits", true)
+end)
+
+if ok and result then
+local v1287 = false
+
+for _, v1 in pairs(result) do
+if v1.OnSale then
+v1287 = true
+s18 ..= v1.Name .. " - $" .. v1280(v1.Price) .. "\n"
+end
+end
+
+if not v1287 then
+s18 ..= "- No fruit.\n"
+end
+else
+s18 ..= "- Error while retrieving data.\n"
+end
+
+local v1290 = s18 .. "\nNormal Fruit Stock\n"
+local ok2, result2 = pcall(function()
+return game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("GetFruits")
+end)
+
+if ok2 and result2 then
+local v1293 = false
+
+for _, v1 in pairs(result2) do
+if v1.OnSale then
+v1293 = true
+v1290 ..= v1.Name .. " - $" .. v1280(v1.Price) .. "\n"
+end
+end
+
+if not v1293 then
+v1290 ..= "- No fruit.\n"
+end
+else
+v1290 ..= "- Error while retrieving data.\n"
+end
+
+return v1290
+end
+
+local v1296 = GRP_Raids_Fruits_Options:AddLabel("Loading...")
+
+task.spawn(function()
+while task.wait(60) do
+pcall(function()
+v1296:SetText(v1283())
+end)
+end
+end)
+pcall(function()
+v1296:SetText(v1283())
+end)
+end
+
+do
+RandomFF = GRP_Raids_Fruits_Options:AddToggle("Auto_Random_Fruit", {
+Text = "Auto Random Fruit",
+Default = false,
+Callback = function(p295)
+_G.Random_Auto = p295
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Random_Auto then
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("Cousin", "Buy")
+end
+end)
+end
+end)
+
+do
+DropF = GRP_Raids_Fruits_Options:AddToggle("Auto_Drop_Fruit", {
+Text = "Auto Drop Fruit",
+Default = false,
+Callback = function(p296)
+_G.DropFruit = p296
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.DropFruit then
+pcall(function()
+DropFruits()
+end)
+end
+end
+end)
+end
+
+StoredF = GRP_Raids_Fruits_Options:AddToggle("Auto_Store_Fruit", {
+Text = "Auto Store Fruit",
+Default = false,
+Callback = function(p297)
+_G.StoreF = p297
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.StoreF then
+pcall(function()
+UpdStFruit()
+end)
+end
+end
+end)
+end
+
+TwF = GRP_Raids_Fruits_Options:AddToggle("Auto_Tween_to_Fruit", {
+Text = "Auto Tween to Fruit",
+Default = false,
+Callback = function(p298)
+_G.TwFruits = p298
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.TwFruits then
+pcall(function()
+for _, child in pairs(workspace:GetChildren()) do
+if string.find(child.Name, "Fruit") then
+_tp(child.Handle.CFrame)
+end
+end
+end)
+end
+end
+end)
+end
+
+do
+BringF = GRP_Raids_Fruits_Options:AddToggle("Auto_Collect_Fruit", {
+Text = "Auto Collect Fruit",
+Default = false,
+Callback = function(p299)
+_G.InstanceF = p299
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+if _G.InstanceF then
+pcall(function()
+collectFruits(_G.InstanceF)
+end)
+end
+end
+end)
+
+do
+GRP_Raids_Fruits_Options:AddDropdown("Select_Fruit_Shop", {
+Text = "Select Fruit Shop",
+Values = {
+"Rocket-Rocket",
+"Spin-Spin",
+"Blade-Blade",
+"Spring-Spring",
+"Bomb-Bomb",
+"Smoke-Smoke",
+"Spike-Spike",
+"Flame-Flame",
+"Ice-Ice",
+"Sand-Sand",
+"Dark-Dark",
+"Eagle-Eagle",
+"Diamond-Diamond",
+"Light-Light",
+"Rubber-Rubber",
+"Ghost-Ghost",
+"Magma-Magma",
+"Quake-Quake",
+"Buddha-Buddha",
+"Love-Love",
+"Creation-Creation",
+"Spider-Spider",
+"Sound-Sound",
+"Phoenix-Phoenix",
+"Portal-Portal",
+"Lightning-Lightning",
+"Pain-Pain",
+"Blizzard-Blizzard",
+"Gravity-Gravity",
+"T-Rex-T-Rex",
+"Mammoth-Mammoth",
+"Dough-Dough",
+"Shadow-Shadow",
+"Venom-Venom",
+"Gas-Gas",
+"Control-Control",
+"Spirit-Spirit",
+"Leopard-Leopard",
+"Yeti-Yeti",
+"Kitsune-Kitsune",
+"Dragon-Dragon"
+},
+Default = 1,
+Callback = function(p300)
+getgenv().SelectFruit = p300
+end
+})
+end
+
+GRP_Raids_Fruits_Options:AddToggle("Auto_Buy_Fruit_Shop", {
+Text = "Auto Buy Fruit Shop",
+Default = false,
+Callback = function(p301)
+getgenv().AutoBuyFruitSniper = p301
+end
+})
+
+do
+spawn(function()
+pcall(function()
+while wait() do
+if getgenv().AutoBuyFruitSniper then
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("GetFruits")
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("PurchaseRawFruit", getgenv().SelectFruit)
+end
+end
+end)
+end)
+end
+
+GRP_Raids_Dungeon_Event_Raiding = t15.Raids:AddLeftGroupbox("Dungeon Event / Raiding")
+
+do
+Q = GRP_Raids_Dungeon_Event_Raiding:AddDropdown("Select_Chip", {
+Text = "Select Chip",
+Values = {
+"Flame",
+"Ice",
+"Quake",
+"Light",
+"Dark",
+"String",
+"Rumble",
+"Magma",
+"Human: Buddha",
+"Sand",
+"Bird: Phoenix",
+"Dough"
+},
+Default = 1,
+Callback = function(p302)
+_G.SelectChip = p302
+end
+})
+end
+
+Q = GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Select_Dungeon_Chip", {
+Text = "Auto Select Dungeon Chip",
+Default = false,
+Callback = function(p303)
+_G.AutoSelectDungeon = p303
+end
+})
+GRP_Raids_Dungeon_Event_Raiding:AddToggle("Get_Fruit_In_Inventory_Below_1M", {
+Text = "Get Fruit In Inventory Below 1M",
+Default = false,
+Callback = function(p304)
+getgenv().AutoGetFruit = p304
+end
+})
+
+do
+spawn(function()
+while wait() do
+pcall(function()
+if getgenv().AutoGetFruit then
+for _, v1 in ipairs({
+"Rocket-Rocket",
+"Spin-Spin",
+"Chop-Chop",
+"Spring-Spring",
+"Bomb-Bomb",
+"Smoke-Smoke",
+"Spike-Spike",
+"Flame-Flame",
+"Falcon-Falcon",
+"Ice-Ice",
+"Sand-Sand",
+"Dark-Dark",
+"Ghost-Ghost",
+"Diamond-Diamond",
+"Light-Light",
+"Rubber-Rubber",
+"Barrier-Barrier"
+}) do
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer(unpack({
+"LoadFruit",
+v1
+}))
+end
+end
+end)
+end
+end)
+end
+
+GRP_Raids_Dungeon_Event_Raiding:AddButton({
+Text = "Buy Dungeon Chips [Beli]",
+Func = function()
+end
+})
+GRP_Raids_Dungeon_Event_Raiding:AddButton({
+Text = "Buy Dungeon Chips [Devil Fruit]",
+Func = function()
+end
+})
+
+do
+AutoChipBeli = GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Buy_Chip_[Beli]", {
+Text = "Auto Buy Chip [Beli]",
+Default = false,
+Callback = function()
+end
+})
+end
+
+do
+task.spawn(function()
+while task.wait(1) do
+if _G.AutoChipBeli then
+pcall(function()
+if not GetBP("Special Microchip") then
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", _G.SelectChip)
+end
+end)
+end
+end
+end)
+end
+
+AutoChipFruit = GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Buy_Chip_[Devil_Fruit]", {
+Text = "Auto Buy Chip [Devil Fruit]",
+Default = false,
+Callback = function(p305)
+_G.AutoChipFruit = p305
+end
+})
+task.spawn(function()
+while task.wait(1) do
+if _G.AutoChipFruit then
+pcall(function()
+if not GetBP("Special Microchip") then
+local response = ReplicatedStorage2.Remotes.CommF_:InvokeServer("GetFruits")
+local Name
+
+for _, v1 in pairs(response) do
+if v1.Price <= 490000 then
+Name = v1.Name
+
+break
+end
+end
+
+if Name then
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("LoadFruit", tostring(Name))
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", _G.SelectChip)
+end
+end
+end)
+end
+end
+end)
+
+do
+StartR = GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Start_Raid", {
+Text = "Auto Start Raid",
+Default = false,
+Callback = function(p306)
+_G.Auto_StartRaid = p306
+end
+})
+end
+
+do
+task.spawn(function()
+while task.wait(Sec) do
+if _G.Auto_StartRaid and LocalPlayer.PlayerGui.Main.TopHUDList.RaidTimer.Visible == false then
+if GetBP("Special Microchip") then
+if World2 then
+_tp(CFrame.new(-6438.73535, 250.645355, -4501.50684))
+fireclickdetector(workspace.Map.CircleIsland.RaidSummon2.Button.Main.ClickDetector)
+elseif World3 then
+_tp(CFrame.new(-5046, 314, -2960))
+task.wait(1.5)
+pcall(function()
+local Main = workspace.Map["Boat Castle"].RaidSummon2.Button.Main
+
+if Main and Main:FindFirstChild("ClickDetector") then
+fireclickdetector(Main.ClickDetector)
+end
+end)
+end
+end
+end
+end
+end)
+end
+
+Raiding = GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Raid_+_Next_Island", {
+Text = "Auto Raid + Next Island",
+Default = false,
+Callback = function(p307)
+_G.Raiding = p307
+end
+})
+spawn(function()
+local Locations = workspace._WorldOrigin.Locations
+local t46 = {
+"Island 1",
+"Island 2",
+"Island 3",
+"Island 4",
+"Island 5"
+}
+local v1308
+
+while task.wait(0.3) do
+if _G.Raiding and LocalPlayer.PlayerGui.Main.TopHUDList.RaidTimer.Visible then
+local Character = LocalPlayer.Character
+
+if Character then
+local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+
+if HumanoidRootPart and Humanoid and not (Humanoid.Health <= 0) and not (Humanoid.Sit or Humanoid.PlatformStand or not not HumanoidRootPart.Anchored) then
+local n9 = 999999
+
+for _, v1 in ipairs(t46) do
+local v1315 = Locations:FindFirstChild(v1)
+
+if v1315 then
+local Magnitude = (HumanoidRootPart.Position - v1315.Position).Magnitude
+
+if Magnitude < n9 then
+n9 = Magnitude
+v1308 = v1
+end
+end
+end
+
+if v1308 then
+local v1317 = Locations:FindFirstChild(v1308)
+
+if v1317 then
+local v1318 = false
+
+for _, child in ipairs(workspace.Enemies:GetChildren()) do
+local Humanoid2 = child:FindFirstChild("Humanoid")
+local HumanoidRootPart2 = child:FindFirstChild("HumanoidRootPart")
+
+if Humanoid2 and HumanoidRootPart2 and Humanoid2.Health > 0 and (HumanoidRootPart2.Position - v1317.Position).Magnitude < 450 then
+v1318 = true
+
+while true do
+task.wait()
+t9.Kill(child, _G.Raiding)
+
+if _G.Raiding then
+if not child.Parent or Humanoid2.Health <= 0 then
+break
+end
+else
+break
+end
+end
+end
+end
+
+if not v1318 then
+local v1323 = table.find(t46, v1308)
+
+if v1323 and t46[v1323 + 1] then
+local v1324 = Locations:FindFirstChild(t46[v1323 + 1])
+
+if v1324 then
+_tp(v1324.CFrame * CFrame.new(0, 45, 120))
+end
+
+v1308 = t46[v1323 + 1]
+task.wait(1)
+end
+end
+end
+end
+end
+end
+end
+end
+end)
+GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Awakening", {
+Text = "Auto Awakening",
+Default = false,
+Callback = function(p308)
+_G.Auto_Awakener = p308
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Awakener then
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("Awakener", "Check")
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("Awakener", "Awaken")
+end
+end)
+end
+end)
+GRP_Raids_Dungeon_Event_Raiding:AddToggle("Auto_Teleport_To_Lab", {
+Text = "Auto Teleport To Lab",
+Default = false,
+Callback = function(p309)
+_G.TpLab = p309
+
+while _G.TpLab do
+wait()
+
+if _G.TpLab then
+if World2 and _G.TpLab then
+_tp(CFrame.new(-6438.73535, 250.645355, -4501.50684))
+elseif World3 and _G.TpLab then
+_tp(CFrame.lookAt(Vector3.new(-5046, 314, -2960), Vector3.new(-5055, 314, -2957)))
+end
+end
+end
+end
+})
+GRP_Raids_Items_Law_Order_Sword = t15.Raids:AddLeftGroupbox("Items Law/Order Sword")
+GRP_Raids_Items_Law_Order_Sword:AddButton({
+Text = "Buy Microchip Law",
+Func = function()
+end
+})
+
+do
+GRP_Raids_Items_Law_Order_Sword:AddButton({
+Text = "Start Law Raids",
+Func = function()
+end
+})
+end
+
+GRP_Raids_Items_Law_Order_Sword:AddToggle("Auto_Buy_Microchip_Law", {
+Text = "Auto Buy Microchip Law",
+Default = false,
+Callback = function(p310)
+_G.AutoLawKak = p310
+end
+})
+
+do
+spawn(function()
+while task.wait(1) do
+if getgenv().AutoBuyMicrochipLaw then
+pcall(function()
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BlackbeardReward", "Microchip", "2")
+end)
+end
+end
+end)
+end
+
+GRP_Raids_Items_Law_Order_Sword:AddToggle("Auto_Start_Law_Raids", {
+Text = "Auto Start Law Raids",
+Default = false,
+Callback = function(p311)
+getgenv().AutoStartLawRaids = p311
+end
+})
+
+do
+spawn(function()
+while task.wait(1) do
+if getgenv().AutoStartLawRaids then
+pcall(function()
+fireclickdetector(workspace.Map.CircleIsland.RaidSummon.Button.Main.ClickDetector)
+end)
+end
+end
+end)
+end
+
+GRP_Raids_Items_Law_Order_Sword:AddToggle("Auto_Kill_Law", {
+Text = "Auto Kill Law",
+Default = false,
+Callback = function(p312)
+_G.AutoLawKak = p312
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.AutoLawKak then
+pcall(function()
+local Order = GetConnectionEnemies("Order")
+
+if Order then
+while true do
+task.wait()
+t9.Kill(Order, _G.AutoLawKak)
+
+if _G.AutoLawKak == false then
+break
+elseif not Order.Parent or Order.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(-6217.2021484375, 28.047645568848, -5053.1357421875))
+end
+end)
+end
+end
+end)
+end
+
+GRP_Raids_Raids_Dungeons = t15.Raids:AddLeftGroupbox("Raids Dungeons")
+
+local LocalPlayer2 = game.Players.LocalPlayer
+
+do
+local function v1327()
+local Character = LocalPlayer2.Character
+
+return Character and Character:FindFirstChild("HumanoidRootPart")
+end
+
+GRP_Raids_Raids_Dungeons:AddToggle("Auto_Farm_Dungeon", {
+Text = "Auto Farm Dungeon",
+Default = false,
+Callback = function(p313)
+_G.AutoFarmDungeon = p313
+end
+})
+spawn(function()
+while task.wait(0.15) do
+if _G.AutoFarmDungeon then
+pcall(function()
+local Character = game.Players.LocalPlayer.Character
+local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+
+if not HumanoidRootPart or not Humanoid or Humanoid.Health <= 0 then
+return
+end
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if not _G.AutoFarmDungeon then
+break
+end
+
+local Humanoid2 = child:FindFirstChild("Humanoid")
+local HumanoidRootPart2 = child:FindFirstChild("HumanoidRootPart")
+
+if Humanoid2 and HumanoidRootPart2 and Humanoid2.Health > 0 and (HumanoidRootPart2.Position - HumanoidRootPart.Position).Magnitude <= 5000 then
+while true do
+task.wait()
+t9.Kill(child, true)
+
+if _G.AutoFarmDungeon then
+if not child.Parent or Humanoid2.Health <= 0 then
+break
+end
+else
+break
+end
+end
+end
+end
+end)
+end
+end
+end)
+GRP_Raids_Raids_Dungeons:AddToggle("TP_Exit_(1)", {
+Text = "TP Exit (1)",
+Default = false,
+Callback = function(p314)
+_G.TPFloor1 = p314
+end
+})
+
+local u1336 = false
+
+local function v1337()
+local v1338 = v1327()
+
+if not v1338 then
+return
+end
+
+for _, child in pairs(workspace.Map.Dungeon:GetChildren()) do
+local ExitTeleporter = child:FindFirstChild("ExitTeleporter")
+
+if ExitTeleporter and ExitTeleporter:FindFirstChild("Root") and (v1338.Position - ExitTeleporter.Root.Position).Magnitude < 200 then
+return ExitTeleporter.Root
+end
+end
+end
+
+task.spawn(function()
+while task.wait(0.3) do
+if _G.TPFloor1 then
+if not u1336 then
+local v1342 = v1337()
+
+if v1342 then
+local cFrame = v1342.CFrame * CFrame.new(0, 3, 0)
+
+v1327().CFrame = cFrame
+u1336 = true
+end
+end
+else
+u1336 = false
+end
+end
+end)
+GRP_Raids_Raids_Dungeons:AddToggle("TP_Exit_(2)", {
+Text = "TP Exit (2)",
+Default = false,
+Callback = function(p315)
+_G.TPFloor2 = p315
+end
+})
+
+local u1344 = false
+
+task.spawn(function()
+while task.wait(0.3) do
+if _G.TPFloor2 then
+if not u1344 then
+local v1345 = v1327()
+
+if v1345 then
+for _, child in pairs(workspace.Map.Dungeon:GetChildren()) do
+local EntranceTeleporter = child:FindFirstChild("EntranceTeleporter")
+local ExitTeleporter = child:FindFirstChild("ExitTeleporter")
+
+if EntranceTeleporter and ExitTeleporter and EntranceTeleporter:FindFirstChild("Root") and ExitTeleporter:FindFirstChild("Root") and (v1345.Position - EntranceTeleporter.Root.Position).Magnitude < 100 then
+v1345.CFrame = ExitTeleporter.Root.CFrame * CFrame.new(0, 3, 0)
+u1344 = true
+
+break
+end
+end
+end
+end
+else
+u1344 = false
+end
+end
+end)
+GRP_Raids_Raids_Dungeons:AddToggle("TP_Exit_(3)", {
+Text = "TP Exit (3)",
+Default = false,
+Callback = function(p316)
+_G.TPFloor3 = p316
+end
+})
+
+local u1350 = false
+
+local function v1351()
+local v1352
+
+for _, child in pairs(workspace.Map.Dungeon:GetChildren()) do
+local v1355 = tonumber(child.Name)
+
+if v1355 and (not v1352 or tonumber(v1352.Name) < v1355) then
+v1352 = child
+end
+end
+
+return v1352
+end
+
+task.spawn(function()
+while task.wait(0.3) do
+if _G.TPFloor3 then
+if not u1350 then
+local v1356 = v1351()
+
+if v1356 and v1356:FindFirstChild("ExitTeleporter") then
+if v1356.ExitTeleporter:FindFirstChild("Root") then
+v1327().CFrame = v1356.ExitTeleporter.Root.CFrame * CFrame.new(0, 3, 0)
+u1350 = true
+end
+end
+end
+else
+u1350 = false
+end
+end
+end)
+GRP_Raids_Raids_Dungeons:AddToggle("TP_Exit_(4)", {
+Text = "TP Exit (4)",
+Default = false,
+Callback = function(p317)
+_G.TPFloor4 = p317
+end
+})
+
+local u1357 = false
+
+local function v1358()
+local v1359 = v1327()
+
+if not v1359 then
+return
+end
+
+local Root_
+local huge = math.huge
+
+for _, child in pairs(workspace.Map.Dungeon:GetChildren()) do
+local ExitTeleporter = child:FindFirstChild("ExitTeleporter")
+
+if ExitTeleporter and ExitTeleporter:FindFirstChild("Root") then
+local Magnitude = (v1359.Position - ExitTeleporter.Root.Position).Magnitude
+
+if Magnitude < huge then
+huge = Magnitude
+Root_ = ExitTeleporter.Root
+end
+end
+end
+
+return Root_
+end
+
+task.spawn(function()
+while task.wait(0.3) do
+if _G.TPFloor4 then
+if not u1357 then
+local v1366 = v1358()
+
+if v1366 then
+v1327().CFrame = v1366.CFrame * CFrame.new(0, 3, 0)
+u1357 = true
+end
+end
+else
+u1357 = false
+end
+end
+end)
+end
+
+GRP_Combat_Combat_AimBot = t15.Combat:AddLeftGroupbox("Combat / AimBot")
+
+do
+local v1367 = GRP_Combat_Combat_AimBot:AddLabel("")
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+local v1368 = #game:GetService("Players"):GetPlayers()
+
+if v1368 == 12 then
+v1367:SetText("All Players : " .. v1368 .. " / 12 [Max]")
+else
+v1367:SetText("All Players : " .. v1368 .. " / 12")
+end
+end)
+end
+end)
+end
+
+do
+local v1369 = GRP_Combat_Combat_AimBot:AddLabel("")
+
+Checking_AimStatus = function()
+if _G.AimCam then
+return "Aimbot Camera"
+end
+
+if _G.AimbotGun then
+return "Aimbot Guns"
+end
+
+return ""
+end
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if _G.AimMethod then
+if _G.AimCam or _G.AimbotGun then
+v1369:SetText("Aimbot - " .. Checking_AimStatus() .. " : True")
+else
+v1369:SetText("Aimbot - Skills : True")
+end
+else
+v1369:SetText("Aimbot - Skills : False")
+end
+end)
+end
+end)
+end
+
+do
+local t47 = {}
+local Players2 = game:GetService("Players")
+
+for _, child in pairs(Players2:GetChildren()) do
+table.insert(t47, child.Name)
+end
+
+GRP_Combat_Combat_AimBot:AddDropdown("Select_Players", {
+Text = "Select Players",
+Values = t47,
+Default = 1,
+Callback = function(p318)
+_G.PlayersList = p318
+end
+})
+end
+
+GRP_Combat_Combat_AimBot:AddToggle("Teleport_To_Select_Players", {
+Text = "Teleport To Select Players",
+Default = false,
+Callback = function(p319)
+_G.TpPly = p319
+spawn(function()
+pcall(function()
+while _G.TpPly do
+wait()
+_tp(game:GetService("Players")[_G.PlayersList].Character.HumanoidRootPart.CFrame)
+end
+end)
+end)
+end
+})
+GRP_Combat_Combat_AimBot:AddToggle("Spectate_Select_Players", {
+Text = "Spectate Select Players",
+Default = false,
+Callback = function(p320)
+SpectatePlys = p320
+spawn(function()
+repeat
+task.wait(0.1)
+
+if _G.PlayersList then
+if game:GetService("Players"):FindFirstChild(_G.PlayersList) then
+workspace.Camera.CameraSubject = game:GetService("Players"):FindFirstChild(_G.PlayersList).Character.Humanoid
+end
+end
+until not SpectatePlys
+
+workspace.Camera.CameraSubject = LocalPlayer2.Character.Humanoid
+end)
+end
+})
+
+do
+GRP_Combat_Combat_AimBot:AddDropdown("Select_Aim_Method", {
+Text = "Select Aim Method",
+Values = {
+"Aim Player",
+"Nearest Aim"
+},
+Default = 1,
+Callback = function(p321)
+ABmethod = p321
+end
+})
+end
+
+GRP_Combat_Combat_AimBot:AddToggle("Aimbot_Method_Skills", {
+Text = "Aimbot Method Skills",
+Default = false,
+Callback = function(p322)
+_G.AimMethod = p322
+end
+})
+spawn(function()
+while wait() do
+pcall(function()
+if _G.AimMethod and ABmethod == "Aim Player" then

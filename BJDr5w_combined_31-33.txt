@@ -1,0 +1,2685 @@
+exitTo19 = 5
+
+break
+end
+
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo9 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo9 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo9 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo9 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 4
+
+break
+end
+
+exitTo19 = 3
+
+break
+end
+
+exitTo10 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo10 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo10 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo10 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 2
+
+break
+end
+
+break
+end
+
+if exitTo19 == 1 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 2 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 3 then
+if exitTo9 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 4 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 5 then
+if exitTo8 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 6 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 7 then
+if exitTo7 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 8 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo10 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo5 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+
+break
+end
+end
+elseif exitTo2 == 1 then
+while true do
+vim1:SendKeyEvent(true, "Y", true, game)
+replicated.Remotes.CommF_:InvokeServer("UpgradeRace", "Buy", 2)
+vim1:SendKeyEvent(false, "Y", true, game)
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo2 = nil
+exitTo5 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo5 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo5 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo5 == 1 then
+if v1050 <= v1049 then
+exitTo19 = nil
+
+while true do
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo19 = 1
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+exitTo6 = nil
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+exitTo6 = 1
+
+break
+end
+end
+
+if exitTo6 == 1 then
+exitTo7 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo7 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo7 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo7 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 8
+
+break
+end
+
+exitTo19 = 7
+
+break
+end
+
+exitTo8 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo8 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo8 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo8 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 6
+
+break
+end
+
+exitTo19 = 5
+
+break
+end
+
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo9 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo9 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo9 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo9 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 4
+
+break
+end
+
+exitTo19 = 3
+
+break
+end
+
+exitTo10 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo10 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo10 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo10 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 2
+
+break
+end
+
+break
+end
+
+if exitTo19 == 1 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 2 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 3 then
+if exitTo9 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 4 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 5 then
+if exitTo8 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 6 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 7 then
+if exitTo7 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 8 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo10 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo5 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+
+break
+end
+end
+elseif exitTo2 == 1 then
+while true do
+vim1:SendKeyEvent(true, "Y", true, game)
+replicated.Remotes.CommF_:InvokeServer("UpgradeRace", "Buy", 2)
+vim1:SendKeyEvent(false, "Y", true, game)
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo2 = nil
+exitTo5 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo5 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo5 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo5 == 1 then
+if v1050 <= v1049 then
+exitTo19 = nil
+
+while true do
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo19 = 1
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+exitTo6 = nil
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+exitTo6 = 1
+
+break
+end
+end
+
+if exitTo6 == 1 then
+exitTo7 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo7 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo7 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo7 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 8
+
+break
+end
+
+exitTo19 = 7
+
+break
+end
+
+exitTo8 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo8 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo8 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo8 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 6
+
+break
+end
+
+exitTo19 = 5
+
+break
+end
+
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo9 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo9 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo9 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo9 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 4
+
+break
+end
+
+exitTo19 = 3
+
+break
+end
+
+exitTo10 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo10 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo10 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo10 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 2
+
+break
+end
+
+break
+end
+
+if exitTo19 == 1 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 2 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 3 then
+if exitTo9 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 4 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 5 then
+if exitTo8 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 6 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 7 then
+if exitTo7 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 8 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo10 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo5 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+
+break
+end
+end
+elseif exitTo5 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+while true do
+vim1:SendKeyEvent(true, "Y", true, game)
+replicated.Remotes.CommF_:InvokeServer("UpgradeRace", "Buy", 2)
+vim1:SendKeyEvent(false, "Y", true, game)
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo2 = nil
+exitTo5 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo5 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo5 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo5 == 1 then
+if v1050 <= v1049 then
+exitTo19 = nil
+
+while true do
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo19 = 1
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+exitTo6 = nil
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+exitTo6 = 1
+
+break
+end
+end
+
+if exitTo6 == 1 then
+exitTo7 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo7 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo7 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo7 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 8
+
+break
+end
+
+exitTo19 = 7
+
+break
+end
+
+exitTo8 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo8 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo8 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo8 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 6
+
+break
+end
+
+exitTo19 = 5
+
+break
+end
+
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo9 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo9 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo9 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo9 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 4
+
+break
+end
+
+exitTo19 = 3
+
+break
+end
+
+exitTo10 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo10 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo10 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo10 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 2
+
+break
+end
+
+break
+end
+
+if exitTo19 == 1 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 2 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 3 then
+if exitTo9 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 4 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 5 then
+if exitTo8 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 6 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 7 then
+if exitTo7 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 8 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo10 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo5 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+
+break
+end
+end
+elseif exitTo2 == 1 then
+while true do
+vim1:SendKeyEvent(true, "Y", true, game)
+replicated.Remotes.CommF_:InvokeServer("UpgradeRace", "Buy", 2)
+vim1:SendKeyEvent(false, "Y", true, game)
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo2 = nil
+exitTo5 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo5 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo5 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo5 == 1 then
+if v1050 <= v1049 then
+exitTo19 = nil
+
+while true do
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo19 = 1
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+exitTo6 = nil
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+exitTo6 = 1
+
+break
+end
+end
+
+if exitTo6 == 1 then
+exitTo7 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo7 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo7 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo7 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 8
+
+break
+end
+
+exitTo19 = 7
+
+break
+end
+
+exitTo8 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo8 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo8 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo8 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 6
+
+break
+end
+
+exitTo19 = 5
+
+break
+end
+
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo9 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo9 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo9 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo9 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 4
+
+break
+end
+
+exitTo19 = 3
+
+break
+end
+
+exitTo10 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo10 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo10 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo10 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 2
+
+break
+end
+
+break
+end
+
+if exitTo19 == 1 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 2 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 3 then
+if exitTo9 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 4 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 5 then
+if exitTo8 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 6 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 7 then
+if exitTo7 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo19 == 8 then
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo10 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+elseif exitTo5 == 2 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+continue
+end
+elseif exitTo2 == 1 then
+continue
+end
+
+break
+end
+end
+elseif exitTo == 2 then
+local exitTo4
+
+while true do
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+
+local exitTo3
+local exitTo11
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo11 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo11 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value ~= false then
+continue
+end
+
+v1058 = GetConnectionEnemies(t40)
+
+if not v1058 then
+exitTo11 = 3
+
+break
+end
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+end
+
+if exitTo11 == 1 then
+if v1050 <= v1049 then
+while true do
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo3 = 1
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if not v1058 then
+exitTo3 = 2
+
+break
+end
+
+local exitTo12
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+exitTo12 = 1
+
+break
+end
+end
+
+if exitTo12 == 1 then
+local exitTo13
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo13 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo13 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value ~= false then
+continue
+end
+
+v1058 = GetConnectionEnemies(t40)
+
+if not v1058 then
+exitTo13 = 3
+
+break
+end
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+end
+
+if exitTo13 == 1 then
+if v1050 <= v1049 then
+continue
+end
+else
+if exitTo13 == 2 then
+exitTo3 = 1
+elseif exitTo13 == 3 then
+exitTo3 = 2
+end
+
+break
+end
+else
+local exitTo14
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo14 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo14 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value ~= false then
+continue
+end
+
+v1058 = GetConnectionEnemies(t40)
+
+if not v1058 then
+exitTo14 = 3
+
+break
+end
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+end
+
+if exitTo14 == 1 then
+if v1050 <= v1049 then
+continue
+end
+else
+if exitTo14 == 2 then
+exitTo3 = 1
+elseif exitTo14 == 3 then
+exitTo3 = 2
+end
+
+break
+end
+end
+else
+local exitTo15
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo15 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo15 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value ~= false then
+continue
+end
+
+v1058 = GetConnectionEnemies(t40)
+
+if not v1058 then
+exitTo15 = 3
+
+break
+end
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+end
+
+if exitTo15 == 1 then
+if v1050 <= v1049 then
+continue
+end
+else
+if exitTo15 == 2 then
+exitTo3 = 1
+elseif exitTo15 == 3 then
+exitTo3 = 2
+end
+
+break
+end
+end
+
+break
+end
+end
+elseif exitTo11 == 2 then
+exitTo3 = 1
+elseif exitTo11 == 3 then
+exitTo3 = 2
+end
+
+if exitTo3 == 1 then
+exitTo4 = 1
+
+break
+elseif exitTo3 == 2 then
+continue
+end
+
+break
+end
+
+if exitTo4 == 1 then
+local exitTo17
+
+while true do
+vim1:SendKeyEvent(true, "Y", true, game)
+replicated.Remotes.CommF_:InvokeServer("UpgradeRace", "Buy", 2)
+vim1:SendKeyEvent(false, "Y", true, game)
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo2 = nil
+
+local exitTo16
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo16 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo16 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo16 ~= 1 then
+if exitTo16 == 2 then
+exitTo2 = 1
+end
+
+if exitTo2 ~= 1 then
+break
+end
+elseif v1050 <= v1049 then
+exitTo17 = 1
+
+break
+elseif exitTo2 == 1 then
+continue
+end
+
+break
+end
+
+if exitTo17 == 1 then
+local exitTo20
+
+while true do
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo20 = 1
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+exitTo6 = nil
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+exitTo6 = 1
+
+break
+end
+end
+
+if exitTo6 == 1 then
+exitTo7 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo7 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo7 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo7 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo20 = 8
+
+break
+end
+
+exitTo20 = 7
+
+break
+end
+
+exitTo8 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo8 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo8 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo8 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo20 = 6
+
+break
+end
+
+exitTo20 = 5
+
+break
+end
+
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo9 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo9 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo9 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo9 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo20 = 4
+
+break
+end
+
+exitTo20 = 3
+
+break
+end
+
+exitTo10 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo10 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo10 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo10 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo20 = 2
+
+break
+end
+
+break
+end
+
+if exitTo20 == 1 then
+exitTo2 = 1
+
+if exitTo2 == 1 then
+while true do
+vim1:SendKeyEvent(true, "Y", true, game)
+replicated.Remotes.CommF_:InvokeServer("UpgradeRace", "Buy", 2)
+vim1:SendKeyEvent(false, "Y", true, game)
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo2 = nil
+exitTo5 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo5 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo5 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo5 == 1 then
+if v1050 <= v1049 then
+exitTo19 = nil
+
+while true do
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo19 = 1
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+exitTo6 = nil
+
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+exitTo6 = 1
+
+break
+end
+end
+
+if exitTo6 == 1 then
+exitTo7 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo7 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo7 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo7 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 8
+
+break
+end
+
+exitTo19 = 7
+
+break
+end
+
+exitTo8 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then
+exitTo8 = 1
+
+break
+end
+
+if not (v1050 >= v1049) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo8 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1058 = GetConnectionEnemies(t40)
+
+if v1058 then
+while true do
+wait()
+t9.Kill(v1058, _G.TrainDrago)
+
+if _G.TrainDrago == false then
+break
+elseif v1058.Humanoid.Health <= 0 or not v1058.Parent then
+break
+end
+end
+else
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+end
+end
+end
+
+if exitTo8 == 1 then
+if v1050 <= v1049 then
+continue
+end
+
+exitTo19 = 6
+
+break
+end
+
+exitTo19 = 5
+
+break
+end
+
+_tp(CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+exitTo9 = nil
+
+while true do
+v1050 += n8
+
+if not (n8 <= 0) then

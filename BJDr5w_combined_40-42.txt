@@ -1,0 +1,1518 @@
+GRP_Prehistoric_Prehistoric_Island:AddToggle("Craft_Volcanic_Magnet", {
+Text = "Craft Volcanic Magnet",
+Default = false,
+Callback = function(p251)
+_G.Prehis_Find = p251
+end
+})
+end
+
+do
+task.spawn(function()
+local rfCraft = game:GetService("ReplicatedStorage").Modules.Net["RF/Craft"]
+
+while task.wait(0.3) do
+if getgenv().AutoCraftVolcanic then
+pcall(function()
+rfCraft:InvokeServer("PossibleHardcode", "Volcanic Magnet")
+end)
+getgenv().AutoCraftVolcanic = false
+end
+end
+end)
+end
+
+GRP_Prehistoric_Prehistoric_Island:AddToggle("Auto_Find_Prehistoric_Island", {
+Text = "Auto Find Prehistoric Island",
+Default = false,
+Callback = function(p252)
+_G.Prehis_Find = p252
+end
+})
+
+do
+local u1081
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Prehis_Find then
+local Character = plr.Character
+
+if not Character then
+return
+end
+
+local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+local Humanoid = Character:FindFirstChild("Humanoid")
+
+if not HumanoidRootPart or not Humanoid or Humanoid.Health <= 0 then
+return
+end
+
+local PrehistoricIsland = workspace._WorldOrigin.Locations:FindFirstChild("Prehistoric Island", true)
+
+if PrehistoricIsland then
+local HeadTeleport = PrehistoricIsland:FindFirstChild("HeadTeleport", true) or PrehistoricIsland:FindFirstChild("Teleport_Head", true) or PrehistoricIsland:FindFirstChild("Head", true)
+
+if HeadTeleport then
+local CFrame_ = HeadTeleport.CFrame
+local v1088 = CFrame_.Position - CFrame_.LookVector * 40 + Vector3.new(0, 20, 0)
+
+if (v1088 - HumanoidRootPart.Position).Magnitude > 30 then
+_tp(CFrame.new(v1088))
+end
+else
+local Position = PrehistoricIsland.CFrame.Position
+
+_tp(CFrame.new(Position - (Position - HumanoidRootPart.Position).Unit * 250 + Vector3.new(0, 60, 0)))
+end
+else
+local v1090 = CheckBoat()
+
+if not v1090 then
+local cFrame = CFrame.new(-16927.451, 9.086, 433.864)
+
+TeleportToTarget(cFrame)
+
+if (cFrame.Position - HumanoidRootPart.Position).Magnitude <= 10 then
+replicated.Remotes.CommF_:InvokeServer("BuyBoat", _G.SelectedBoat or "Guardian")
+end
+
+return
+end
+
+if Humanoid.Sit == false then
+_tp(v1090.VehicleSeat.CFrame * CFrame.new(0, 1, 0))
+
+return
+end
+
+local cFrame = CFrame.new(-10000000, 31, 37016.25)
+
+u1081 = cFrame
+
+if CheckEnemiesBoat() or CheckTerrorShark() or CheckPirateGrandBrigade() then
+_tp(CFrame.new(-10000000, 150, 37016.25))
+else
+_tp(cFrame)
+end
+end
+end
+end)
+end
+end)
+end
+
+do
+GRP_Prehistoric_Prehistoric_Island:AddToggle("Auto_Start_Prehistoric_Event", {
+Text = "Auto Start Prehistoric Event",
+Default = false,
+Callback = function(p253)
+_G.AutoStartPrehistoric = p253
+end
+})
+end
+
+do
+spawn(function()
+while wait() do
+if _G.AutoStartPrehistoric then
+pcall(function()
+if workspace._WorldOrigin.Locations:FindFirstChild("Prehistoric Island", true) then
+if workspace.Map:FindFirstChild("PrehistoricIsland", true) then
+local ActivationPrompt = workspace.Map.PrehistoricIsland.Core:FindFirstChild("ActivationPrompt", true)
+
+if ActivationPrompt and ActivationPrompt:FindFirstChild("ProximityPrompt") then
+if plr:DistanceFromCharacter(ActivationPrompt.CFrame.Position) <= 150 then
+fireproximityprompt(ActivationPrompt.ProximityPrompt, math.huge)
+vim1:SendKeyEvent(true, "E", true, game)
+wait(1.5)
+vim1:SendKeyEvent(false, "E", true, game)
+end
+
+_tp(ActivationPrompt.CFrame)
+end
+end
+end
+end)
+end
+end
+end)
+end
+
+do
+GRP_Prehistoric_Prehistoric_Island:AddToggle("Auto_Patch_Prehistoric_Event", {
+Text = "Auto Patch Prehistoric Event",
+Default = false,
+Callback = function(p254)
+_G.Prehis_Skills = p254
+end
+})
+end
+
+spawn(function()
+while wait(0.3) do
+if _G.Prehis_Skills then
+pcall(function()
+local PrehistoricIsland = workspace.Map:FindFirstChild("PrehistoricIsland")
+
+if not PrehistoricIsland then
+return
+end
+
+for _, descendant in pairs(PrehistoricIsland:GetDescendants()) do
+if descendant:IsA("BasePart") or descendant:IsA("MeshPart") then
+if descendant.Name:lower():find("lava") then
+descendant:Destroy()
+end
+end
+end
+
+local Core = PrehistoricIsland:FindFirstChild("Core")
+
+if Core then
+local InteriorLava = Core:FindFirstChild("InteriorLava")
+
+if InteriorLava then
+InteriorLava:Destroy()
+end
+end
+
+local TrialTeleport = PrehistoricIsland:FindFirstChild("TrialTeleport")
+
+for _, descendant in pairs(PrehistoricIsland:GetDescendants()) do
+if descendant.Name == "TouchInterest" and (not TrialTeleport or not descendant:IsDescendantOf(TrialTeleport)) then
+descendant.Parent:Destroy()
+end
+end
+end)
+end
+end
+end)
+spawn(function()
+while wait(Sec) do
+if _G.Prehis_Skills then
+pcall(function()
+local v1102 = GetConnectionEnemies("Lava Golem")
+
+if v1102 and v1102:FindFirstChild("Humanoid") then
+while true do
+wait(0.1)
+t9.Kill(v1102, true)
+v1102.Humanoid:ChangeState(15)
+
+if _G.Prehis_Skills then
+if not v1102.Parent or v1102.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+end
+end)
+end
+end
+end)
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.Prehis_Skills then
+pcall(function()
+local PrehistoricIsland = workspace.Map:FindFirstChild("PrehistoricIsland")
+
+if not PrehistoricIsland then
+return
+end
+
+local Core = PrehistoricIsland:FindFirstChild("Core")
+
+if not Core then
+return
+end
+
+local VolcanoRocks = Core:FindFirstChild("VolcanoRocks")
+
+if not VolcanoRocks then
+return
+end
+
+for _, child in pairs(VolcanoRocks:GetChildren()) do
+local VFXLayer = child:FindFirstChild("VFXLayer")
+local At0 = VFXLayer and VFXLayer:FindFirstChild("At0")
+local Glow = At0 and At0:FindFirstChild("Glow")
+
+if Glow and Glow.Enabled then
+repeat
+wait(0.1)
+_tp(VFXLayer.CFrame)
+
+if plr:DistanceFromCharacter(VFXLayer.CFrame.Position) <= 150 then
+MousePos = VFXLayer.CFrame.Position
+Useskills("Melee", "Z")
+wait(0.4)
+Useskills("Melee", "X")
+wait(0.4)
+Useskills("Melee", "C")
+wait(0.4)
+Useskills("Blox Fruit", "Z")
+wait(0.4)
+Useskills("Blox Fruit", "X")
+wait(0.4)
+Useskills("Blox Fruit", "C")
+end
+until not _G.Prehis_Skills or not Glow.Enabled
+end
+end
+end)
+end
+end
+end)
+end
+
+Kaura = GRP_Prehistoric_Prehistoric_Island:AddToggle("Kill_Aura", {
+Text = "Kill Aura",
+Default = false,
+Callback = function(p255)
+_G.KillAuraFull = p255
+end
+})
+spawn(function()
+while task.wait(2) do
+if _G.KillAuraFull then
+local exitTo
+
+repeat
+pcall(function()
+local LocalPlayer = game.Players.LocalPlayer
+local Character = LocalPlayer.Character
+local HumanoidRootPart = Character and Character:FindFirstChild("HumanoidRootPart")
+
+if not HumanoidRootPart then
+return
+end
+
+sethiddenproperty(LocalPlayer, "SimulationRadius", math.huge)
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child:FindFirstChild("Humanoid") and child:FindFirstChild("HumanoidRootPart") and (child.HumanoidRootPart.Position - HumanoidRootPart.Position).Magnitude <= 500 and child.Humanoid.Health > 0 then
+child.Humanoid.Health = 0
+child.HumanoidRootPart.CanCollide = false
+child:BreakJoints()
+end
+end
+end)
+exitTo = nil
+
+while task.wait(2) do
+if _G.KillAuraFull then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+Vocan = GRP_Prehistoric_Prehistoric_Island:AddToggle("Auto_Collect_Dino_Bones", {
+Text = "Auto Collect Dino Bones",
+Default = false,
+Callback = function(p256)
+_G.Prehis_DB = p256
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Prehis_DB then
+if workspace:FindFirstChild("DinoBone") then
+for _, child in pairs(workspace:GetChildren()) do
+if child.Name == "DinoBone" then
+_tp(child.CFrame)
+end
+end
+end
+end
+end)
+end
+end)
+
+do
+Vocan = GRP_Prehistoric_Prehistoric_Island:AddToggle("Auto_Collect_Dragon_Eggs", {
+Text = "Auto Collect Dragon Eggs",
+Default = false,
+Callback = function(p257)
+_G.Prehis_DE = p257
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Prehis_DE then
+if workspace.Map.PrehistoricIsland.Core.SpawnedDragonEggs:FindFirstChild("DragonEgg") then
+_tp(workspace.Map.PrehistoricIsland.Core.SpawnedDragonEggs:FindFirstChild("DragonEgg").Molten.CFrame)
+fireproximityprompt(workspace.Map.PrehistoricIsland.Core.SpawnedDragonEggs.DragonEgg.Molten.ProximityPrompt, 30)
+end
+end
+end)
+end
+end)
+
+do
+Toggle = GRP_Prehistoric_Prehistoric_Island:AddToggle("Auto_Reset_When_Complete_Volcano", {
+Text = "Auto Reset When Complete Volcano",
+Default = false,
+Callback = function(p258)
+_G.ResetPH = p258
+end
+})
+end
+
+spawn(function()
+if wait(Sec) then
+repeat
+pcall(function()
+if _G.ResetPH then
+local TrialTeleport = workspace.Map.PrehistoricIsland:FindFirstChild("TrialTeleport")
+
+if TrialTeleport and TrialTeleport:FindFirstChild("TouchInterest") then
+plr.Character.Humanoid.Health = 0
+elseif workspace:FindFirstChild("DinoBone") then
+for _, child in pairs(workspace:GetChildren()) do
+if child.Name == "DinoBone" then
+_tp(child.CFrame)
+end
+end
+end
+end
+end)
+until not wait(Sec)
+end
+end)
+GRP_SeaEvent_Sea_Event_Setting_Sail = t15.SeaEvent:AddLeftGroupbox("Sea Event / Setting Sail")
+getgenv().SetSpeedBoat = 300
+spawn(function()
+game:GetService("RunService").RenderStepped:Connect(function()
+if getgenv().SpeedBoat then
+local LocalPlayer = game:GetService("Players").LocalPlayer
+
+if LocalPlayer.Character then
+if LocalPlayer.Character:FindFirstChild("Humanoid") and LocalPlayer.Character.Humanoid.Sit then
+for _, child in pairs(game:GetService("Workspace").Boats:GetChildren()) do
+local VehicleSeat = child:FindFirstChildWhichIsA("VehicleSeat")
+
+if VehicleSeat then
+VehicleSeat.MaxSpeed = getgenv().SetSpeedBoat
+end
+end
+end
+end
+end
+end)
+end)
+GRP_SeaEvent_Sea_Event_Setting_Sail:AddButton({
+Text = "Remove Lighting Effect",
+Func = function()
+pcall(function()
+game.Lighting.BaseAtmosphere:Destroy()
+end)
+end
+})
+
+do
+GRP_SeaEvent_Sea_Event_Setting_Sail:AddToggle("Ship_Speed_Modifier", {
+Text = "Ship Speed Modifier",
+Default = false,
+Callback = function(p259)
+getgenv().SpeedBoat = p259
+end
+})
+end
+
+GRP_SeaEvent_Sea_Event_Setting_Sail:AddSlider({
+Text = "Ship Speed",
+Min = 0,
+Max = 1000,
+Default = 300,
+Rounding = 0,
+Callback = function(p260)
+getgenv().SetSpeedBoat = p260
+end
+})
+
+do
+GRP_SeaEvent_Sea_Event_Setting_Sail:AddToggle("Auto_Press_W", {
+Text = "Auto Press W",
+Default = false,
+Callback = function(p261)
+getgenv().AutoPressW = p261
+end
+})
+end
+
+do
+spawn(function()
+while wait() do
+pcall(function()
+if getgenv().AutoPressW then
+if game.Players.LocalPlayer.Character:WaitForChild("Humanoid").Sit == true then
+game:GetService("VirtualInputManager"):SendKeyEvent(true, "W", true, game)
+task.wait(0.1)
+game:GetService("VirtualInputManager"):SendKeyEvent(false, "W", true, game)
+end
+end
+end)
+end
+end)
+end
+
+do
+GRP_SeaEvent_Sea_Event_Setting_Sail:AddToggle("No_Clip_Ship", {
+Text = "No Clip Ship",
+Default = false,
+Callback = function(p262)
+getgenv().NoClipShip = p262
+end
+})
+end
+
+do
+spawn(function()
+while wait() do
+pcall(function()
+for _, child in pairs(game:GetService("Workspace").Boats:GetChildren()) do
+for _, descendant in pairs(child:GetDescendants()) do
+if descendant:IsA("BasePart") then
+if getgenv().NoClipShip or getgenv().FindPrehistoric then
+descendant.CanCollide = false
+else
+descendant.CanCollide = true
+end
+end
+end
+end
+end)
+end
+end)
+end
+
+GRP_SeaEvent_Crafting_Items = t15.SeaEvent:AddLeftGroupbox("Crafting Items")
+
+do
+GRP_SeaEvent_Crafting_Items:AddButton({
+Text = "Craft SharkTooth",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("CraftItem", "Craft", "SharkTooth")
+end
+})
+end
+
+GRP_SeaEvent_Crafting_Items:AddButton({
+Text = "Craft TerrorJaw",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("CraftItem", "Craft", "TerrorJaw")
+end
+})
+
+do
+GRP_SeaEvent_Crafting_Items:AddButton({
+Text = "Craft SharkAnchor",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("CraftItem", "Craft", "SharkAnchor")
+end
+})
+end
+
+GRP_SeaEvent_Crafting_Items:AddButton({
+Text = "Craft LeviathanCrown",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("CraftItem", "Craft", "LeviathanCrown")
+end
+})
+GRP_SeaEvent_Crafting_Items:AddButton({
+Text = "Craft LeviathanShield",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("CraftItem", "Craft", "LeviathanShield")
+end
+})
+
+do
+GRP_SeaEvent_Crafting_Items:AddButton({
+Text = "Craft LeviathanBoat",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("CraftItem", "Craft", "LeviathanBoat")
+end
+})
+end
+
+GRP_SeaEvent_Crafting_Items:AddButton({
+Text = "Craft LegendaryScroll",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("CraftItem", "Craft", "LegendaryScroll")
+end
+})
+
+do
+GRP_SeaEvent_Crafting_Items:AddButton({
+Text = "Craft MythicalScroll",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("CraftItem", "Craft", "MythicalScroll")
+end
+})
+end
+
+GRP_SeaEvent_Choose_Sea_Event = t15.SeaEvent:AddLeftGroupbox("Choose Sea Event")
+
+do
+Q = GRP_SeaEvent_Choose_Sea_Event:AddDropdown("Select_Boats", {
+Text = "Select Boats",
+Values = {
+"Guardian",
+"PirateGrandBrigade",
+"MarineGrandBrigade",
+"PirateBrigade",
+"MarineBrigade",
+"PirateSloop",
+"MarineSloop",
+"Beast Hunter"
+},
+Default = 1,
+Callback = function(p263)
+_G.SelectedBoat = p263
+end
+})
+end
+
+GRP_SeaEvent_Choose_Sea_Event:AddButton({
+Text = "Buy Boats",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("BuyBoat", _G.SelectedBoat)
+end
+})
+Q = GRP_SeaEvent_Choose_Sea_Event:AddDropdown("Select_Sea_Level", {
+Text = "Select Sea Level",
+Values = {
+"Lv 1",
+"Lv 2",
+"Lv 3",
+"Lv 4",
+"Lv 5",
+"Lv 6",
+"Lv Infinite"
+},
+Default = 1,
+Callback = function(p264)
+_G.DangerSc = p264
+end
+})
+Q = GRP_SeaEvent_Choose_Sea_Event:AddToggle("Auto_Sail_Boat", {
+Text = "Auto Sail Boat",
+Default = false,
+Callback = function(p265)
+_G.SailBoats = p265
+end
+})
+
+do
+spawn(function()
+while wait() do
+if _G.SailBoats then
+pcall(function()
+local v1130 = CheckBoat()
+
+if v1130 then
+if (not CheckShark() or not _G.Shark) and (not CheckTerrorShark() or not _G.TerrorShark) and (not CheckFishCrew() or not _G.MobCrew) then
+if (not CheckPiranha() or not _G.Piranha) and (not CheckEnemiesBoat() or not _G.FishBoat) and (not CheckSeaBeast() or not _G.SeaBeast1) and (not _G.PGB or not CheckPirateGrandBrigade()) and (not _G.HCM or not CheckHauntedCrew()) and (not _G.Leviathan1 or not CheckLeviathan()) then
+if plr.Character.Humanoid.Sit == false then
+_tp(v1130.VehicleSeat.CFrame * CFrame.new(0, 1, 0))
+else
+if _G.DangerSc == "Lv 1" then
+CFrameSelectedZone = CFrame.new(-21998.375, 30.0006084, -682.309143)
+elseif _G.DangerSc == "Lv 2" then
+CFrameSelectedZone = CFrame.new(-26779.5215, 30.0005474, -822.858032)
+elseif _G.DangerSc == "Lv 3" then
+CFrameSelectedZone = CFrame.new(-31171.957, 30.0001011, -2256.93774)
+elseif _G.DangerSc == "Lv 4" then
+CFrameSelectedZone = CFrame.new(-34054.6875, 30.2187767, -2560.12012)
+elseif _G.DangerSc == "Lv 5" then
+CFrameSelectedZone = CFrame.new(-38887.5547, 30.0004578, -2162.99023)
+elseif _G.DangerSc == "Lv 6" then
+CFrameSelectedZone = CFrame.new(-44541.7617, 30.0003204, -1244.8584)
+elseif _G.DangerSc == "Lv Infinite" then
+CFrameSelectedZone = CFrame.new(-10000000, 31, 37016.25)
+end
+
+while true do
+wait()
+
+if (_G.FishBoat or not CheckEnemiesBoat()) and (_G.PGB or not CheckPirateGrandBrigade()) and (_G.TerrorShark or not CheckTerrorShark()) then
+_tp(CFrameSelectedZone)
+else
+_tp(CFrameSelectedZone * CFrame.new(0, 150, 0))
+end
+
+if _G.SailBoats ~= false and (not CheckShark() or not _G.Shark) and (not CheckTerrorShark() or not _G.TerrorShark) and (not CheckFishCrew() or not _G.MobCrew) and (not CheckPiranha() or not _G.Piranha) and (not CheckSeaBeast() or not _G.SeaBeast1) and (not CheckEnemiesBoat() or not _G.FishBoat) and (not _G.Leviathan1 or not CheckLeviathan()) and (not _G.HCM or not CheckHauntedCrew()) and (not _G.PGB or not CheckPirateGrandBrigade()) then
+if plr.Character:WaitForChild("Humanoid").Sit ~= false then
+continue
+end
+end
+
+break
+end
+
+plr.Character.Humanoid.Sit = false
+end
+end
+end
+elseif (not CheckShark() or not _G.Shark) and (not CheckTerrorShark() or not _G.TerrorShark) and (not CheckFishCrew() or not _G.MobCrew) and (not CheckPiranha() or not _G.Piranha) and (not CheckEnemiesBoat() or not _G.FishBoat) and (not CheckSeaBeast() or not _G.SeaBeast1) and (not _G.PGB or not CheckPirateGrandBrigade()) and (not _G.HCM or not CheckHauntedCrew()) and (not _G.Leviathan1 or not CheckLeviathan()) then
+local cFrame = CFrame.new(-16927.451, 9.086, 433.864)
+
+TeleportToTarget(cFrame)
+
+if (cFrame.Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+replicated.Remotes.CommF_:InvokeServer("BuyBoat", _G.SelectedBoat)
+end
+end
+end)
+end
+end
+end)
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+for _, child in pairs(workspace.Boats:GetChildren()) do
+for _, descendant in pairs(child:GetDescendants()) do
+if descendant:IsA("BasePart") then
+if _G.SailBoats or _G.Prehis_Find or _G.FindMirage or _G.SailBoat_Hydra or _G.AutofindKitIs then
+descendant.CanCollide = false
+else
+descendant.CanCollide = true
+end
+end
+end
+end
+end)
+end
+end)
+GRP_SeaEvent_Entity_Sea_Event = t15.SeaEvent:AddLeftGroupbox("Entity Sea Event")
+GRP_SeaEvent_Entity_Sea_Event:AddToggle("Auto_Shark", {
+Text = "Auto Shark",
+Default = false,
+Callback = function(p266)
+_G.Shark = p266
+end
+})
+GRP_SeaEvent_Entity_Sea_Event:AddToggle("Auto_Piranha", {
+Text = "Auto Piranha",
+Default = false,
+Callback = function(p267)
+_G.Piranha = p267
+end
+})
+GRP_SeaEvent_Entity_Sea_Event:AddToggle("Auto_Terror_Shark", {
+Text = "Auto Terror Shark",
+Default = false,
+Callback = function(p268)
+_G.TerrorShark = p268
+end
+})
+GRP_SeaEvent_Entity_Sea_Event:AddToggle("Auto_Fish_Crew_Member", {
+Text = "Auto Fish Crew Member",
+Default = false,
+Callback = function(p269)
+_G.MobCrew = p269
+end
+})
+
+do
+GRP_SeaEvent_Entity_Sea_Event:AddToggle("Auto_Haunted_Crew_Member", {
+Text = "Auto Haunted Crew Member",
+Default = false,
+Callback = function(p270)
+_G.HCM = p270
+end
+})
+end
+
+do
+GRP_SeaEvent_Entity_Sea_Event:AddToggle("Auto_Attack_PirateGrandBrigade", {
+Text = "Auto Attack PirateGrandBrigade",
+Default = false,
+Callback = function(p271)
+_G.PGB = p271
+end
+})
+end
+
+GRP_SeaEvent_Entity_Sea_Event:AddToggle("Auto_Attack_Fish_Boat", {
+Text = "Auto Attack Fish Boat",
+Default = false,
+Callback = function(p272)
+_G.FishBoat = p272
+end
+})
+
+do
+GRP_SeaEvent_Entity_Sea_Event:AddToggle("Auto_Attack_Sea_Beast", {
+Text = "Auto Attack Sea Beast",
+Default = false,
+Callback = function(p273)
+_G.SeaBeast1 = p273
+end
+})
+end
+
+spawn(function()
+while wait() do
+pcall(function()
+if _G.Shark then
+local t41 = { "Shark" }
+
+if CheckShark() then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if table.find(t41, child.Name) and t9.Alive(child) then
+while true do
+task.wait()
+t9.Kill(child, _G.Shark)
+
+if _G.Shark == false then
+break
+elseif not child.Parent or child.Humanoid.Health <= 0 then
+break
+end
+end
+end
+end
+end
+end
+
+if _G.TerrorShark then
+local t42 = { "Terrorshark" }
+
+if CheckTerrorShark() then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if table.find(t42, child.Name) and t9.Alive(child) then
+while true do
+task.wait()
+t9.KillSea(child, _G.TerrorShark)
+
+if _G.TerrorShark == false then
+break
+elseif not child.Parent or child.Humanoid.Health <= 0 then
+break
+end
+end
+end
+end
+end
+end
+
+if _G.Piranha then
+local t43 = { "Piranha" }
+
+if CheckPiranha() then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if table.find(t43, child.Name) and t9.Alive(child) then
+while true do
+task.wait()
+t9.Kill(child, _G.Piranha)
+
+if _G.Piranha == false then
+break
+elseif not child.Parent or child.Humanoid.Health <= 0 then
+break
+end
+end
+end
+end
+end
+end
+
+if _G.MobCrew then
+local t44 = { "Fish Crew Member" }
+
+if CheckFishCrew() then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if table.find(t44, child.Name) and t9.Alive(child) then
+while true do
+task.wait()
+t9.Kill(child, _G.MobCrew)
+
+if _G.MobCrew == false then
+break
+elseif not child.Parent or child.Humanoid.Health <= 0 then
+break
+end
+end
+end
+end
+end
+end
+
+if _G.HCM then
+local t45 = { "Haunted Crew Member" }
+
+if CheckHauntedCrew() then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if table.find(t45, child.Name) and t9.Alive(child) then
+while true do
+task.wait()
+t9.Kill(child, _G.HCM)
+
+if _G.HCM == false then
+break
+elseif not child.Parent or child.Humanoid.Health <= 0 then
+break
+end
+end
+end
+end
+end
+end
+
+if _G.SeaBeast1 then
+if workspace.SeaBeasts:FindFirstChild("SeaBeast1") then
+for _, child in pairs(workspace.SeaBeasts:GetChildren()) do
+if child:FindFirstChild("HumanoidRootPart") and child:FindFirstChild("Health") and child.Health.Value > 0 then
+repeat
+task.wait()
+spawn(function()
+_tp(CFrame.new(child.HumanoidRootPart.Position.X, game:GetService("Workspace").Map["WaterBase-Plane"].Position.Y + 200, child.HumanoidRootPart.Position.Z))
+end)
+
+if plr:DistanceFromCharacter(child.HumanoidRootPart.CFrame.Position) <= 500 then
+AitSeaSkill_Custom = child.HumanoidRootPart.CFrame
+MousePos = AitSeaSkill_Custom.Position
+
+if CheckF() then
+weaponSc("Blox Fruit")
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+else
+Useskills("Melee", "Z")
+Useskills("Melee", "X")
+Useskills("Melee", "C")
+wait(0.1)
+Useskills("Sword", "Z")
+Useskills("Sword", "X")
+wait(0.1)
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+wait(0.1)
+Useskills("Gun", "Z")
+Useskills("Gun", "X")
+end
+end
+until _G.SeaBeast1 == false or not child:FindFirstChild("HumanoidRootPart") or not child.Parent or child.Health.Value <= 0
+end
+end
+end
+end
+
+if _G.Leviathan1 then
+if workspace.SeaBeasts:FindFirstChild("Leviathan") then
+for _, child in pairs(workspace.SeaBeasts:GetChildren()) do
+if child:FindFirstChild("HumanoidRootPart") and child:FindFirstChild("Leviathan Segment") and child:FindFirstChild("Health") and child.Health.Value > 0 then
+repeat
+task.wait()
+spawn(function()
+_tp(CFrame.new(child.HumanoidRootPart.Position.X, game:GetService("Workspace").Map["WaterBase-Plane"].Position.Y + 200, child.HumanoidRootPart.Position.Z))
+end)
+
+if plr:DistanceFromCharacter(child.HumanoidRootPart.CFrame.Position) <= 500 then
+MousePos = child:FindFirstChild("Leviathan Segment").Position
+
+if CheckF() then
+weaponSc("Blox Fruit")
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+else
+Useskills("Melee", "Z")
+Useskills("Melee", "X")
+Useskills("Melee", "C")
+wait(0.1)
+Useskills("Sword", "Z")
+Useskills("Sword", "X")
+wait(0.1)
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+wait(0.1)
+Useskills("Gun", "Z")
+Useskills("Gun", "X")
+end
+end
+until _G.Leviathan1 == false or not child:FindFirstChild("HumanoidRootPart") or not child.Parent or child.Health.Value <= 0
+end
+end
+end
+end
+
+if _G.FishBoat and CheckEnemiesBoat() then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child:FindFirstChild("Health") and child.Health.Value > 0 and child:FindFirstChild("VehicleSeat") then
+repeat
+task.wait()
+spawn(function()
+if child.Name == "FishBoat" then
+_tp(child.Engine.CFrame * CFrame.new(0, -50, -25))
+end
+end)
+
+if plr:DistanceFromCharacter(child.Engine.CFrame.Position) <= 150 then
+AitSeaSkill_Custom = child.Engine.CFrame
+MousePos = AitSeaSkill_Custom.Position
+
+if CheckF() then
+weaponSc("Blox Fruit")
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+else
+Useskills("Melee", "Z")
+Useskills("Melee", "X")
+Useskills("Melee", "C")
+wait(0.1)
+Useskills("Sword", "Z")
+Useskills("Sword", "X")
+wait(0.1)
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+wait(0.1)
+Useskills("Gun", "Z")
+Useskills("Gun", "X")
+end
+end
+until _G.FishBoat == false or not child:FindFirstChild("VehicleSeat") or child.Health.Value <= 0
+end
+end
+end
+
+if _G.PGB and CheckPirateGrandBrigade() then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child:FindFirstChild("Health") and child.Health.Value > 0 and child:FindFirstChild("VehicleSeat") then
+repeat
+task.wait()
+spawn(function()
+if child.Name == "PirateBrigade" then
+_tp(child.Engine.CFrame * CFrame.new(0, -30, -10))
+elseif child.Name == "PirateGrandBrigade" then
+_tp(child.Engine.CFrame * CFrame.new(0, -50, -50))
+end
+end)
+
+if plr:DistanceFromCharacter(child.Engine.CFrame.Position) <= 150 then
+AitSeaSkill_Custom = child.Engine.CFrame
+MousePos = AitSeaSkill_Custom.Position
+
+if CheckF() then
+weaponSc("Blox Fruit")
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+else
+Useskills("Melee", "Z")
+Useskills("Melee", "X")
+Useskills("Melee", "C")
+wait(0.1)
+Useskills("Sword", "Z")
+Useskills("Sword", "X")
+wait(0.1)
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+wait(0.1)
+Useskills("Gun", "Z")
+Useskills("Gun", "X")
+end
+end
+until _G.PGB == false or not child:FindFirstChild("VehicleSeat") or child.Health.Value <= 0
+end
+end
+end
+end)
+end
+end)
+GRP_SeaEvent_Kitsune_Island_Event = t15.SeaEvent:AddLeftGroupbox("Kitsune Island / Event")
+
+do
+local v1159 = GRP_SeaEvent_Kitsune_Island_Event:AddLabel("")
+
+spawn(function()
+while wait(0.2) do
+if not workspace.Map:FindFirstChild("KitsuneIsland") then
+if not workspace._WorldOrigin.Locations:FindFirstChild("Kitsune Island") then
+v1159:SetText("Kitsune Island : False")
+
+continue
+end
+end
+
+v1159:SetText("Kitsune Island : True")
+end
+end)
+end
+
+GRP_SeaEvent_Kitsune_Island_Event:AddToggle("Auto_Find_Kitsune_Island", {
+Text = "Auto Find Kitsune Island",
+Default = false,
+Callback = function(p274)
+_G.AutofindKitIs = p274
+end
+})
+spawn(function()
+while wait() do
+if _G.AutofindKitIs then
+pcall(function()
+if workspace._WorldOrigin.Locations:FindFirstChild("Kitsune Island", true) then
+_tp(workspace._WorldOrigin.Locations:FindFirstChild("Kitsune Island").CFrame * CFrame.new(0, 500, 0))
+else
+local v1160 = CheckBoat()
+
+if v1160 then
+if plr.Character.Humanoid.Sit == false then
+_tp(v1160.VehicleSeat.CFrame * CFrame.new(0, 1, 0))
+else
+local cFrame = CFrame.new(-10000000, 31, 37016.25)
+
+while true do
+wait()
+
+if CheckEnemiesBoat() or CheckTerrorShark() or CheckPirateGrandBrigade() then
+_tp(CFrame.new(-10000000, 150, 37016.25))
+else
+_tp(CFrame.new(-10000000, 31, 37016.25))
+end
+
+if _G.AutofindKitIs and not ((cFrame.Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10) then
+if not (workspace._WorldOrigin.Locations:FindFirstChild("Kitsune Island") or plr.Character.Humanoid.Sit == false) then
+continue
+end
+end
+
+break
+end
+
+plr.Character.Humanoid.Sit = false
+end
+else
+local cFrame = CFrame.new(-16927.451, 9.086, 433.864)
+
+TeleportToTarget(cFrame)
+
+if (cFrame.Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+replicated.Remotes.CommF_:InvokeServer("BuyBoat", _G.SelectedBoat)
+end
+end
+end
+end)
+end
+end
+end)
+
+do
+GRP_SeaEvent_Kitsune_Island_Event:AddToggle("Auto_Teleport_to_Shrine_Actived", {
+Text = "Auto Teleport to Shrine Actived",
+Default = false,
+Callback = function(p275)
+_G.tweenShrine = p275
+end
+})
+end
+
+do
+spawn(function()
+while wait(0.1) do
+if _G.tweenShrine then
+pcall(function()
+local KitsuneIsland = workspace.Map:FindFirstChild("KitsuneIsland") or game.Workspace._WorldOrigin.Locations:FindFirstChild("Kitsune Island")
+local ShrineActive = KitsuneIsland:FindFirstChild("ShrineActive")
+
+if ShrineActive then
+local next_ = next
+local descendants, v1167 = ShrineActive:GetDescendants()
+
+for _, v1 in next_, descendants, v1167 do
+if v1:IsA("BasePart") then
+if v1.Name:find("NeonShrinePart") then
+replicated.Modules.Net:FindFirstChild("RE/TouchKitsuneStatue"):FireServer()
+
+while true do
+wait()
+_tp(v1.CFrame * CFrame.new(0, 2, 0))
+
+if _G.tweenShrine == false then
+break
+elseif not KitsuneIsland then
+break
+end
+end
+end
+end
+end
+else
+_tp(workspace._WorldOrigin.Locations:FindFirstChild("Kitsune Island").CFrame * CFrame.new(0, 500, 0))
+end
+end)
+end
+end
+end)
+end
+
+do
+GRP_SeaEvent_Kitsune_Island_Event:AddToggle("Auto_Collect_Azure_Ember", {
+Text = "Auto Collect Azure Ember",
+Default = false,
+Callback = function(p276)
+_G.Collect_Ember = p276
+end
+})
+end
+
+spawn(function()
+while wait(0.1) do
+if _G.Collect_Ember then
+pcall(function()
+if workspace:WaitForChild("AttachedAzureEmber") then
+notween(workspace:WaitForChild("EmberTemplate"):FindFirstChild("Part").CFrame)
+else
+if workspace:WaitForChild("EmberTemplate") then
+notween(workspace:WaitForChild("EmberTemplate"):FindFirstChild("Part").CFrame)
+
+return
+end
+
+_tp(workspace._WorldOrigin.Locations:FindFirstChild("Kitsune Island").CFrame * CFrame.new(0, 500, 0))
+replicated.Modules.Net["RF/KitsuneStatuePray"]:InvokeServer()
+end
+end)
+end
+end
+end)
+
+do
+GRP_SeaEvent_Kitsune_Island_Event:AddToggle("Auto_Trade_Azure_Ember", {
+Text = "Auto Trade Azure Ember",
+Default = false,
+Callback = function(p277)
+_G.Trade_Ember = p277
+end
+})
+end
+
+do
+spawn(function()
+while wait(0.1) do
+if _G.Trade_Ember then
+pcall(function()
+if workspace._WorldOrigin.Locations:FindFirstChild("Kitsune Island", true) then
+replicated.Modules.Net:FindFirstChild("RF/KitsuneStatuePray"):InvokeServer()
+end
+end)
+end
+end
+end)
+end
+
+GRP_SeaEvent_Kitsune_Island_Event:AddButton({
+Text = "Trade Items Azure",
+Func = function()
+if replicated.Modules and replicated.Modules.Net then
+local RFKitsuneStatuePray = replicated.Modules.Net:FindFirstChild("RF/KitsuneStatuePray")
+
+if RFKitsuneStatuePray then
+RFKitsuneStatuePray:InvokeServer()
+end
+end
+end
+})
+
+do
+GRP_SeaEvent_Kitsune_Island_Event:AddButton({
+Text = "Talk with kitsune statue",
+Func = function()
+if replicated.Modules and replicated.Modules.Net then
+local RETouchKitsuneStatue = replicated.Modules.Net:FindFirstChild("RE/TouchKitsuneStatue")
+
+if RETouchKitsuneStatue then
+RETouchKitsuneStatue:FireServer()
+end
+end
+end
+})
+end
+
+GRP_SeaEvent_Frozen_Dimension_Event = t15.SeaEvent:AddLeftGroupbox("Frozen Dimension Event")
+
+do
+local v1172 = GRP_SeaEvent_Frozen_Dimension_Event:AddLabel("")
+
+spawn(function()
+pcall(function()
+while wait(0.2) do
+if workspace._WorldOrigin.Locations:FindFirstChild("Frozen Dimension") then
+v1172:SetText("Frozen Dimension : True")
+else
+v1172:SetText("Frozen Dimension : False")
+end
+end
+end)
+end)
+end
+
+do
+local v1173 = GRP_SeaEvent_Frozen_Dimension_Event:AddLabel("")
+
+spawn(function()
+while wait(0.2) do
+pcall(function()
+local v1174 = string.match(replicated.Remotes.CommF_:InvokeServer("InfoLeviathan", "1"), "%d+")
+
+if v1174 then
+v1173:SetText("Spy Leviathan : " .. tostring(v1174))
+
+if tonumber(v1174) == 5 then
+v1173:SetText("Spy Leviathan : Already Done!!")
+end
+end
+end)
+end
+end)
+end
+
+GRP_SeaEvent_Frozen_Dimension_Event:AddButton({
+Text = "Buy Spy",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("InfoLeviathan", "2")
+end
+})
+GRP_SeaEvent_Frozen_Dimension_Event:AddToggle("Auto_Teleport_Frozen_Dimension", {
+Text = "Auto Teleport Frozen Dimension",
+Default = false,
+Callback = function(p278)
+_G.FrozenTP = p278
+end
+})
+spawn(function()
+while wait(0.1) do
+if _G.FrozenTP then
+pcall(function()
+if workspace.Map:FindFirstChild("LeviathanGate") then
+_tp(workspace.Map.LeviathanGate.CFrame)
+replicated:WaitForChild("Remotes"):WaitForChild("CommF_"):InvokeServer("OpenLeviathanGate")
+end
+end)
+end
+end
+end)
+
+do
+GRP_SeaEvent_Frozen_Dimension_Event:AddToggle("Auto_Drive_To_Hydra_Island", {
+Text = "Auto Drive To Hydra Island",
+Default = false,
+Callback = function(p279)
+_G.SailBoat_Hydra = p279
+end
+})
+end
+
+spawn(function()
+while wait() do
+if _G.SailBoat_Hydra then
+pcall(function()
+local v1175 = CheckBoat()
+
+if v1175 then
+if plr.Character.Humanoid.Sit == false then
+_tp(v1175.VehicleSeat.CFrame * CFrame.new(0, 1, 0))
+else
+while true do
+wait()
+
+if CheckEnemiesBoat() or CheckPirateGrandBrigade() or CheckTerrorShark() then
+_tp(CFrame.new(5433, 150, 290))
+else
+_tp(CFrame.new(5433, 35, 290))
+end
+
+if _G.SailBoat_Hydra ~= false then
+if plr.Character:WaitForChild("Humanoid").Sit ~= false then
+continue
+end
+end
+
+break
+end
+
+plr.Character.Humanoid.Sit = false
+end
+else
+local cFrame = CFrame.new(-16927.451, 9.086, 433.864)
+
+TeleportToTarget(cFrame)
+
+if (cFrame.Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+replicated.Remotes.CommF_:InvokeServer("BuyBoat", _G.SelectedBoat)
+end
+end
+end)
+end
+end
+end)
+
+do
+GRP_SeaEvent_Frozen_Dimension_Event:AddToggle("Auto_Attack_Leviathan", {
+Text = "Auto Attack Leviathan",
+Default = false,
+Callback = function(p280)
+_G.Leviathan1 = p280
+end
+})
+end
+
+GRP_Esp_Esp = t15.Esp:AddLeftGroupbox("Esp")
+
+do
+isnil = function(p281)
+return p281 == nil
+end
+end
+
+local function v1177(p282)
+return math.floor(tonumber(p282) + 0.5)
+end
+
+Number = math.random(1, 1000000)
+
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local ReplicatedStorage2 = game:GetService("ReplicatedStorage")
+local Team = LocalPlayer.Team
+
+EspPly = function()
+local children, v1182 = game.Players:GetChildren()
+
+for _, v1 in next, children, v1182 do
+pcall(function()
+if not isnil(v1.Character) then
+if PlayerEsp then
+local ok = isnil(v1.Character.Head)
+
+if not ok then
+ok = v1.Character.Head:FindFirstChild("NameEsp" .. Number)
+end
+
+if ok then
+if v1.Character.Head:FindFirstChild("NameEsp" .. Number) then
+v1.Character.Head["NameEsp" .. Number].TextLabel.Text = v1.Name .. " | " .. v1177((LocalPlayer.Character.Head.Position - v1.Character.Head.Position).Magnitude / 3) .. " M\nHealth : " .. v1177(v1.Character.Humanoid.Health * 100 / v1.Character.Humanoid.MaxHealth) .. "%"
+end
+else
+local BillboardGui = Instance.new("BillboardGui", v1.Character.Head)
+
+BillboardGui.Name = "NameEsp" .. Number
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = v1.Character.Head
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = Enum.Font.Code
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Text = v1.Name .. " \n" .. v1177((LocalPlayer.Character.Head.Position - v1.Character.Head.Position).Magnitude / 3) .. " M"
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+
+if v1.Team == Team then
+TextLabel.TextColor3 = Color3.new(0, 0, 254)
+else
+TextLabel.TextColor3 = Color3.new(255, 0, 0)
+end
+end
+elseif v1.Character.Head:FindFirstChild("NameEsp" .. Number) then
+v1.Character.Head:FindFirstChild("NameEsp" .. Number):Destroy()
+end
+end
+end)
+end
+end
+LocationEsp = function()
+local children, v1189 = workspace._WorldOrigin.Locations:GetChildren()
+
+for _, v1 in next, children, v1189 do
+pcall(function()
+if IslandESP then
+if v1.Name ~= "Sea" then
+if v1:FindFirstChild("NameEsp") then
+v1.NameEsp.TextLabel.Text = v1.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - v1.Position).Magnitude / 3) .. " M"
+else
+local BillboardGui = Instance.new("BillboardGui", v1)
+
+BillboardGui.Name = "NameEsp"
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = v1
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = Enum.Font.Code
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(98, 252, 252)
+TextLabel.Text = v1.Name .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - v1.Position).Magnitude / 3) .. " M"
+end
+end
+elseif v1:FindFirstChild("NameEsp") then
+v1:FindFirstChild("NameEsp"):Destroy()
+end
+end)
+end
+end
+DevEsp = function()
+local children, v1195 = workspace:GetChildren()
+
+for _, v1 in next, children, v1195 do
+pcall(function()
+if DevilFruitESP then
+if string.find(v1.Name, "Fruit") then
+if v1.Handle:FindFirstChild("NameEsp" .. Number) then
+v1.Handle["NameEsp" .. Number].TextLabel.Text = "[" .. v1.Name .. "]" .. "   \n" .. v1177((LocalPlayer.Character.Head.Position - v1.Handle.Position).Magnitude / 3) .. " M"
+else
+local BillboardGui = Instance.new("BillboardGui", v1.Handle)
+
+BillboardGui.Name = "NameEsp" .. Number
+BillboardGui.ExtentsOffset = Vector3.new(0, 1, 0)
+BillboardGui.Size = UDim2.new(1, 200, 1, 30)
+BillboardGui.Adornee = v1.Handle
+BillboardGui.AlwaysOnTop = true
+
+local TextLabel = Instance.new("TextLabel", BillboardGui)
+
+TextLabel.Font = Enum.Font.Code
+TextLabel.FontSize = "Size14"
+TextLabel.TextWrapped = true
+TextLabel.Size = UDim2.new(1, 0, 1, 0)
+TextLabel.TextYAlignment = "Top"
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0.5
+TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)

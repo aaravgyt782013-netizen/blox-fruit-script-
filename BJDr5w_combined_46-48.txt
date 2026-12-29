@@ -1,0 +1,1686 @@
+local v1374 = Players:FindFirstChild(getgenv().PlayersList)
+
+if v1374 and v1374.Character then
+if v1374.Character:FindFirstChild("HumanoidRootPart") and v1374.Team ~= LocalPlayer2.Team then
+MousePos = v1374.Character.HumanoidRootPart.Position
+end
+end
+end
+end)
+end
+end)
+
+do
+spawn(function()
+while wait() do
+pcall(function()
+if _G.AimMethod and ABmethod == "Nearest Aim" then
+local huge = math.huge
+
+for _, player in pairs(Players:GetPlayers()) do
+if player ~= LocalPlayer2 and player.Team ~= LocalPlayer2.Team and player.Character then
+if player.Character:FindFirstChild("HumanoidRootPart") then
+local Magnitude = (player.Character.HumanoidRootPart.Position - LocalPlayer2.Character.HumanoidRootPart.Position).Magnitude
+
+if Magnitude < huge then
+huge = Magnitude
+MousePos = player.Character.HumanoidRootPart.Position
+end
+end
+end
+end
+end
+end)
+end
+end)
+end
+
+do
+GRP_Combat_Combat_AimBot:AddToggle("Aimbot_Camera_Closet_Players", {
+Text = "Aimbot Camera Closet Players",
+Default = false,
+Callback = function(p323)
+_G.AimCam = p323
+end
+})
+end
+
+task.spawn(function()
+while task.wait(Sec) do
+pcall(function()
+if _G.AimCam then
+local CurrentCamera = workspace.CurrentCamera
+
+closestplayer = function()
+local huge = math.huge
+local v1381
+local players, v1383 = ply:GetPlayers()
+
+for _, v1 in next, players, v1383 do
+if v1 ~= LocalPlayer2 and v1.Character then
+if v1.Character:FindFirstChild("Head") and _G.AimCam and v1.Character.Humanoid.Health > 0 then
+local Magnitude = (v1.Character.Head.Position - LocalPlayer2.Character.Head.Position).Magnitude
+
+if Magnitude < huge then
+huge = Magnitude
+v1381 = v1
+end
+end
+end
+end
+
+return v1381
+end
+
+while true do
+task.wait()
+CurrentCamera.CFrame = CFrame.new(CurrentCamera.CFrame.Position, closestplayer().Character.HumanoidRootPart.Position)
+
+if _G.AimCam == false then
+break
+elseif dist < Mag then
+break
+end
+end
+end
+end)
+end
+end)
+GRP_Combat_Quests_Players = t15.Combat:AddLeftGroupbox("Quests Players")
+
+do
+GRP_Combat_Quests_Players:AddButton({
+Text = "Get player quests",
+Func = function()
+end
+})
+end
+
+do
+GRP_Combat_Quests_Players:AddToggle("Auto_Get_PlayerQuest", {
+Text = "Auto Get PlayerQuest",
+Default = false,
+Callback = function(p324)
+_G.AutoReceivePlayerQuest = p324
+end
+})
+end
+
+spawn(function()
+while task.wait(1) do
+if _G.AutoReceivePlayerQuest then
+local exitTo
+
+repeat
+pcall(function()
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("PlayerHunter")
+end)
+exitTo = nil
+
+while task.wait(1) do
+if _G.AutoReceivePlayerQuest then
+exitTo = 1
+
+break
+end
+end
+until exitTo ~= 1
+
+return
+end
+end
+end)
+
+do
+GRP_Combat_Quests_Players:AddToggle("Auto_Kill_Player_Quest", {
+Text = "Auto Kill Player Quest",
+Default = false,
+Callback = function(p325)
+_G.AutoPlayerHunter = p325
+end
+})
+end
+
+spawn(function()
+while task.wait() do
+if _G.AutoPlayerHunter then
+if game.Players.LocalPlayer.PlayerGui.Main.Quest.Visible == false then
+task.wait(0.5)
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("PlayerHunter")
+else
+for _, child in pairs(game:GetService("Workspace").Characters:GetChildren()) do
+if string.find(game.Players.LocalPlayer.PlayerGui.Main.Quest.Container.QuestTitle.Title.Text, child.Name) then
+repeat
+task.wait()
+
+if AutoHaki then
+AutoHaki()
+end
+
+if EquipWeapon then
+EquipWeapon(_G.SelectWeapon)
+end
+
+Useskill = true
+_tp(child.HumanoidRootPart.CFrame * CFrame.new(1, 7, 3))
+child.HumanoidRootPart.Size = Vector3.new(60, 60, 60)
+game:GetService("VirtualUser"):CaptureController()
+game:GetService("VirtualUser"):Button1Down(Vector2.new(1280, 672))
+until _G.AutoPlayerHunter == false or child.Humanoid.Health <= 0
+
+Useskill = false
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("AbandonQuest")
+end
+end
+end
+end
+end
+end)
+
+do
+GRP_Combat_Quests_Players:AddToggle("Auto_Enable_PvP", {
+Text = "Auto Enable PvP",
+Default = false,
+Callback = function(p326)
+_G.AutoPvP = p326
+end
+})
+end
+
+spawn(function()
+while task.wait(0.5) do
+if _G.AutoPvP then
+local PlayerGui = game.Players.LocalPlayer.PlayerGui
+
+if PlayerGui and PlayerGui.Main then
+if PlayerGui.Main:FindFirstChild("PvpDisabled") and PlayerGui.Main.PvpDisabled.Visible then
+pcall(function()
+game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("EnablePvp")
+end)
+end
+end
+end
+end
+end)
+
+do
+GRP_Combat_Quests_Players:AddToggle("Auto_Safe_Mode", {
+Text = "Auto Safe Mode",
+Default = false,
+Callback = function(p327)
+_G.SafeMode = p327
+end
+})
+end
+
+spawn(function()
+while task.wait(0.1) do
+if _G.SafeMode then
+local Character = game.Players.LocalPlayer.Character
+
+if Character then
+local exitTo2
+
+repeat
+local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+
+exitTo2 = nil
+
+while true do
+if HumanoidRootPart then
+_tp(HumanoidRootPart.CFrame * CFrame.new(0, 1000, 0))
+end
+
+local exitTo
+
+while task.wait(0.1) do
+if _G.SafeMode then
+exitTo = 1
+
+break
+end
+end
+
+if exitTo ~= 1 then
+break
+end
+
+Character = game.Players.LocalPlayer.Character
+HumanoidRootPart = Character
+
+if HumanoidRootPart then
+exitTo2 = 1
+
+break
+end
+end
+until exitTo2 ~= 1
+
+return
+end
+end
+end
+end)
+GRP_Combat_LocalPlayer_Settings = t15.Combat:AddLeftGroupbox("LocalPlayer Settings")
+
+do
+local Players2 = game:GetService("Players")
+
+game:GetService("UserInputService")
+
+local RunService = game:GetService("RunService")
+local LocalPlayer3 = Players2.LocalPlayer
+local u1398 = false
+local n10 = 50
+local connection
+local t48 = {
+f = 0,
+b = 0,
+l = 0,
+r = 0
+}
+local BodyGyro
+local BodyVelocity
+
+local function v1404()
+local function v1405()
+local Character = LocalPlayer3.Character
+
+if not Character then
+return
+end
+
+local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+
+if not Humanoid then
+return
+end
+
+local MoveDirection = Humanoid.MoveDirection
+
+t48.f = 0
+t48.b = 0
+t48.l = 0
+t48.r = 0
+
+if MoveDirection.Z < -0.1 then
+t48.f = 1
+elseif MoveDirection.Z > 0.1 then
+t48.b = 1
+end
+
+if MoveDirection.X < -0.1 then
+t48.l = 1
+elseif MoveDirection.X > 0.1 then
+t48.r = 1
+end
+end
+
+local connection2
+
+connection2 = RunService.Heartbeat:Connect(function()
+if u1398 then
+v1405()
+elseif connection2 then
+connection2:Disconnect()
+end
+end)
+end
+local function v1410(p328)
+u1398 = p328
+
+if u1398 then
+if not LocalPlayer3.Character then
+return
+end
+
+local Humanoid = LocalPlayer3.Character:FindFirstChildOfClass("Humanoid")
+local Torso
+
+if LocalPlayer3.Character:FindFirstChild("Torso") then
+Torso = LocalPlayer3.Character.Torso
+else
+Torso = LocalPlayer3.Character.UpperTorso
+end
+
+if not Humanoid or not Torso then
+return
+end
+
+for _, descendant in ipairs(LocalPlayer3.Character:GetDescendants()) do
+if descendant:IsA("BasePart") then
+descendant.CanCollide = false
+descendant.Massless = true
+end
+end
+
+LocalPlayer3.Character.DescendantAdded:Connect(function(descendant)
+if u1398 and descendant:IsA("BasePart") then
+descendant.CanCollide = false
+descendant.Massless = true
+end
+end)
+BodyGyro = Instance.new("BodyGyro", Torso)
+BodyGyro.P = 90000
+BodyGyro.maxTorque = Vector3.new(9e9, 9e9, 9e9)
+BodyGyro.cframe = Torso.CFrame
+BodyVelocity = Instance.new("BodyVelocity", Torso)
+BodyVelocity.velocity = Vector3.new(0, 0, 0)
+BodyVelocity.maxForce = Vector3.new(9e9, 9e9, 9e9)
+Humanoid.PlatformStand = true
+v1404()
+connection = RunService.Heartbeat:Connect(function()
+if not u1398 or not LocalPlayer3.Character then
+return
+end
+
+for _, descendant in ipairs(LocalPlayer3.Character:GetDescendants()) do
+if descendant:IsA("BasePart") and descendant.CanCollide then
+descendant.CanCollide = false
+end
+end
+
+if t48.l + t48.r == 0 and t48.f + t48.b == 0 then
+BodyVelocity.velocity = Vector3.new(0, 0, 0)
+else
+BodyVelocity.velocity = (workspace.CurrentCamera.CoordinateFrame.lookVector * (t48.f + t48.b) + (workspace.CurrentCamera.CoordinateFrame * CFrame.new(t48.l + t48.r, (t48.f + t48.b) * 0.2, 0).p - workspace.CurrentCamera.CoordinateFrame.p)) * n10
+end
+
+BodyGyro.cframe = workspace.CurrentCamera.CoordinateFrame
+end)
+else
+if connection then
+connection:Disconnect()
+connection = nil
+end
+
+if LocalPlayer3.Character then
+local Humanoid = LocalPlayer3.Character:FindFirstChildOfClass("Humanoid")
+
+if Humanoid then
+Humanoid.PlatformStand = false
+end
+
+for _, descendant in ipairs(LocalPlayer3.Character:GetDescendants()) do
+if descendant:IsA("BasePart") then
+descendant.CanCollide = true
+descendant.Massless = false
+end
+end
+
+if BodyGyro then
+BodyGyro:Destroy()
+end
+
+if BodyVelocity then
+BodyVelocity:Destroy()
+end
+end
+
+t48 = {
+f = 0,
+b = 0,
+l = 0,
+r = 0
+}
+end
+end
+local function v1420(p329)
+n10 = p329
+end
+
+GRP_Combat_LocalPlayer_Settings:AddToggle("Enable_Fly", {
+Text = "Enable Fly",
+Default = false,
+Callback = function(p330)
+v1410(p330)
+end
+})
+GRP_Combat_LocalPlayer_Settings:AddSlider({
+Text = "Speed Fly Mode",
+Min = 10,
+Max = 200,
+Default = 50,
+Rounding = 0,
+Callback = function(p331)
+v1420(p331)
+end
+})
+end
+
+GRP_Combat_LocalPlayer_Settings:AddToggle("Dash_No_Cooldown", {
+Text = "Dash No Cooldown",
+Default = false,
+Callback = function(p332)
+getgenv().DodgeNoCD = p332
+end
+})
+
+do
+local function v1421()
+local Dodge = game.Players.LocalPlayer.Character:WaitForChild("Dodge")
+local v1423, v1424 = getgc()
+
+for _, v1 in next, v1423, v1424 do
+if typeof(v1) == "function" and getfenv(v1).script == Dodge then
+local next_ = next
+local v1428, v1429 = getupvalues(v1)
+
+for k, v2 in next_, v1428, v1429 do
+if tostring(v2) == "0.4" then
+setupvalue(v1, k, 0)
+end
+end
+end
+end
+end
+end
+
+do
+GRP_Combat_LocalPlayer_Settings:AddToggle("Instance_Mink_V3_[_INF_]", {
+Text = "Instance Mink V3 [ INF ]",
+Default = false,
+Callback = function(p333)
+InfAblities = p333
+end
+})
+end
+
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if InfAblities then
+if not LocalPlayer2.Character.HumanoidRootPart:FindFirstChild("Agility") then
+local clone = ReplicatedStorage2.FX.Agility:Clone()
+
+clone.Name = "Agility"
+clone.Parent = LocalPlayer2.Character.HumanoidRootPart
+end
+else
+LocalPlayer2.Character.HumanoidRootPart.Agility:Destroy()
+end
+end)
+end
+end)
+
+do
+GRP_Combat_LocalPlayer_Settings:AddToggle("Instance_Energy_[_INF_]", {
+Text = "Instance Energy [ INF ]",
+Default = false,
+Callback = function(p334)
+infEnergy = p334
+
+if p334 then
+getInfinity_Ability("Energy", infEnergy)
+end
+end
+})
+end
+
+GRP_Combat_LocalPlayer_Settings:AddToggle("Instance_Soru_[_INF_]", {
+Text = "Instance Soru [ INF ]",
+Default = false,
+Callback = function(p335)
+_G.InfSoru = p335
+
+if p335 then
+getInfinity_Ability("Soru", _G.InfSoru)
+end
+end
+})
+
+do
+GRP_Combat_LocalPlayer_Settings:AddToggle("Instance_Observation_Range_[_INF_]", {
+Text = "Instance Observation Range [ INF ]",
+Default = false,
+Callback = function(p336)
+_G.InfiniteObRange = p336
+
+if p336 then
+getInfinity_Ability("Observation", _G.InfiniteObRange)
+end
+end
+})
+end
+
+GRP_Combat_LocalPlayer_Settings:AddToggle("Ignore_Same_Teams", {
+Text = "Ignore Same Teams",
+Default = false,
+Callback = function(p337)
+_G.NoAimTeam = p337
+end
+})
+
+do
+GRP_Combat_LocalPlayer_Settings:AddToggle("Accept_Allies", {
+Text = "Accept Allies",
+Default = false,
+Callback = function(p338)
+_G.AcceptAlly = p338
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+if _G.AcceptAlly then
+pcall(function()
+for _, child in pairs(ply:GetChildren()) do
+if child.Name ~= LocalPlayer2.Name and child:FindFirstChild("Humanoid") and child:FindFirstChild("HumanoidRootPart") then
+ReplicatedStorage2:WaitForChild("Remotes"):WaitForChild("CommF_"):InvokeServer("AcceptAlly", child.Name)
+end
+end
+end)
+end
+end
+end)
+GRP_Travel_Travel_Worlds = t15.Travel:AddLeftGroupbox("Travel - Worlds")
+
+do
+GRP_Travel_Travel_Worlds:AddButton({
+Text = "Travel East Blue (World 1)",
+Func = function()
+end
+})
+end
+
+do
+GRP_Travel_Travel_Worlds:AddButton({
+Text = "Travel Dressrosa (World 2)",
+Func = function()
+end
+})
+end
+
+do
+GRP_Travel_Travel_Worlds:AddButton({
+Text = "Travel Zou (World 3)",
+Func = function()
+end
+})
+end
+
+GRP_Travel_Travel_Island = t15.Travel:AddLeftGroupbox("Travel - Island")
+Location = {}
+
+for _, child in pairs(workspace._WorldOrigin.Locations:GetChildren()) do
+table.insert(Location, child.Name)
+end
+
+do
+Travelllll = GRP_Travel_Travel_Island:AddDropdown("Select_Travelling", {
+Text = "Select Travelling",
+Values = Location,
+Default = 1,
+Callback = function(p339)
+_G.Island = p339
+end
+})
+end
+
+do
+GoIsland = GRP_Travel_Travel_Island:AddToggle("Auto_Travel", {
+Text = "Auto Travel",
+Default = false,
+Callback = function(p340)
+_G.Teleport = p340
+
+if p340 then
+for _, child in pairs(workspace._WorldOrigin.Locations:GetChildren()) do
+if child.Name == _G.Island then
+while true do
+wait()
+_tp(child.CFrame * CFrame.new(0, 30, 0))
+
+if _G.Teleport then
+if Root.CFrame == child.CFrame then
+break
+end
+else
+break
+end
+end
+end
+end
+end
+end
+})
+end
+
+GRP_Travel_Travel_Portal = t15.Travel:AddLeftGroupbox("Travel - Portal")
+
+if World1 then
+Location_Portal = {
+"Sky",
+"UnderWater"
+}
+elseif World2 then
+Location_Portal = {
+"SwanRoom",
+"Cursed Ship"
+}
+elseif World3 then
+Location_Portal = {
+"Castle On The Sea",
+"Mansion Cafe",
+"Hydra Teleport",
+"Canvendish Room",
+"Temple of Time"
+}
+end
+
+PortalTP = GRP_Travel_Travel_Portal:AddDropdown("Select_Portal", {
+Text = "Select Portal",
+Values = Location_Portal,
+Default = 1,
+Callback = function(p341)
+_G.Island_PT = p341
+end
+})
+
+do
+GRP_Travel_Travel_Portal:AddButton({
+Text = "requestEntrance",
+Func = function()
+end
+})
+end
+
+GRP_Travel_Travel_NPCs = t15.Travel:AddLeftGroupbox("Travel - NPCs")
+
+for _, child in pairs(ReplicatedStorage2.NPCs:GetChildren()) do
+table.insert(NPCList, child.Name)
+end
+
+do
+NPCsPos = GRP_Travel_Travel_NPCs:AddDropdown("Select_NPCs", {
+Text = "Select NPCs",
+Values = NPCList,
+Default = 1,
+Callback = function(p342)
+_G.TPNpc = p342
+end
+})
+end
+
+do
+GoNPCs = GRP_Travel_Travel_NPCs:AddToggle("Auto_Tween_to_NPC", {
+Text = "Auto Tween to NPC",
+Default = false,
+Callback = function(p343)
+_G.TPNpc = p343
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+if _G.TPNpc then
+pcall(function()
+for _, child in pairs(ReplicatedStorage2.NPCs:GetChildren()) do
+if child.Name == NPClist then
+_tp(child.HumanoidRootPart.CFrame)
+end
+end
+end)
+end
+end
+end)
+GRP_Shop_Shop_Options = t15.Shop:AddLeftGroupbox("Shop Options")
+GRP_Shop_Shop_Options:AddButton({
+Text = "Buy Buso",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyHaki", "Buso")
+end
+})
+
+do
+GRP_Shop_Shop_Options:AddButton({
+Text = "Buy Geppo",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyHaki", "Geppo")
+end
+})
+end
+
+GRP_Shop_Shop_Options:AddButton({
+Text = "Buy Soru",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyHaki", "Soru")
+end
+})
+GRP_Shop_Shop_Options:AddButton({
+Text = "Buy Ken",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("KenTalk", "Buy")
+end
+})
+GRP_Shop_Fighting_Style = t15.Shop:AddLeftGroupbox("Fighting - Style")
+
+do
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy Black Leg",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyBlackLeg")
+end
+})
+end
+
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy Electro",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyElectro")
+end
+})
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy Fishman Karate",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyFishmanKarate")
+end
+})
+
+do
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy DragonClaw",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BlackbeardReward", "DragonClaw", "2")
+end
+})
+end
+
+do
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy Superhuman",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuySuperhuman")
+end
+})
+end
+
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy Death Step",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyDeathStep")
+end
+})
+
+do
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy Sharkman Karate",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuySharkmanKarate")
+end
+})
+end
+
+do
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy ElectricClaw",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyElectricClaw")
+end
+})
+end
+
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy DragonTalon",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyDragonTalon")
+end
+})
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy Godhuman",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyGodhuman")
+end
+})
+GRP_Shop_Fighting_Style:AddButton({
+Text = "Buy SanguineArt",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuySanguineArt")
+end
+})
+GRP_Shop_Accessory = t15.Shop:AddLeftGroupbox("Accessory")
+
+do
+GRP_Shop_Accessory:AddButton({
+Text = "Buy Tomoe Ring",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Tomoe Ring")
+end
+})
+end
+
+GRP_Shop_Accessory:AddButton({
+Text = "Buy Black Cape",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Black Cape")
+end
+})
+
+do
+GRP_Shop_Accessory:AddButton({
+Text = "Buy Swordsman Hat",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Swordsman Hat")
+end
+})
+end
+
+GRP_Shop_Accessory:AddButton({
+Text = "Buy Bizarre Rifle",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("Ectoplasm", "Buy", 1)
+end
+})
+
+do
+GRP_Shop_Accessory:AddButton({
+Text = "Buy Ghoul Mask",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("Ectoplasm", "Buy", 2)
+end
+})
+end
+
+GRP_Shop_Weapon_World1 = t15.Shop:AddLeftGroupbox("Weapon World1")
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Cutlass",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Cutlass")
+end
+})
+end
+
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Katana",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Katana")
+end
+})
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Iron Mace",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Iron Mace")
+end
+})
+end
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Duel Katana",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Duel Katana")
+end
+})
+end
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Triple Katana",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Triple Katana")
+end
+})
+end
+
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Pipe",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Pipe")
+end
+})
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Dual-Headed Blade",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Dual-Headed Blade")
+end
+})
+end
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Bisento",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Bisento")
+end
+})
+end
+
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Soul Cane",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Soul Cane")
+end
+})
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Slingshot",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Slingshot")
+end
+})
+end
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Musket",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Musket")
+end
+})
+end
+
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Dual Flintlock",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Dual Flintlock")
+end
+})
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Flintlock",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Flintlock")
+end
+})
+end
+
+do
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Refined Flintlock",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Refined Flintlock")
+end
+})
+end
+
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Cannon",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BuyItem", "Cannon")
+end
+})
+GRP_Shop_Weapon_World1:AddButton({
+Text = "Buy Kabucha",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BlackbeardReward", "Slingshot", "2")
+end
+})
+GRP_Shop_Fragments_shop = t15.Shop:AddLeftGroupbox("Fragments shop")
+GRP_Shop_Fragments_shop:AddButton({
+Text = "Buy Refund Stats",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BlackbeardReward", "Refund", "2")
+end
+})
+
+do
+GRP_Shop_Fragments_shop:AddButton({
+Text = "Buy Reroll Race",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("BlackbeardReward", "Reroll", "2")
+end
+})
+end
+
+GRP_Shop_Fragments_shop:AddButton({
+Text = "Buy Ghoul Race",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("Ectoplasm", " Change", 4)
+end
+})
+GRP_Shop_Fragments_shop:AddButton({
+Text = "Buy Cyborg Race (2.5k)",
+Func = function()
+ReplicatedStorage2.Remotes.CommF_:InvokeServer("CyborgTrainer", " Buy")
+end
+})
+GRP_Shop_Fragments_shop:AddButton({
+Text = "Buy Draco Race",
+Func = function()
+task.spawn(function()
+_tp(CFrame.new(5814.42724609375, 1208.3267822265625, 884.57855224609375))
+
+local vector3 = Vector3.new(5814.42724609375, 1208.3267822265625, 884.57855224609375)
+
+while true do
+task.wait()
+
+if not LocalPlayer2.Character then
+continue
+end
+
+if LocalPlayer2.Character.HumanoidRootPart and (LocalPlayer2.Character.HumanoidRootPart.Position - vector3).Magnitude < 1 then
+break
+end
+end
+
+ReplicatedStorage2.Modules.Net:FindFirstChild("RF/InteractDragonQuest"):InvokeServer(unpack({ {
+NPC = "Dragon Wizard",
+Command = "DragonRace"
+} }))
+end)
+end
+})
+GRP_Misc_Server_Function = t15.Misc:AddLeftGroupbox("Server - Function")
+GRP_Misc_Server_Function:AddButton({
+Text = "Redeem All Codes",
+Func = function()
+local t49 = {
+"LIGHTNINGABUSE",
+"1LOSTADMIN",
+"ADMINFIGHT",
+"GIFTING_HOURS",
+"NOMOREHACK",
+"BANEXPLOIT",
+"WildDares",
+"BossBuild",
+"GetPranked",
+"EARN_FRUITS",
+"SUB2GAMERROBOT_RESET1",
+"KITT_RESET",
+"Bignews",
+"CHANDLER",
+"Fudd10",
+"fudd10_v2",
+"Sub2UncleKizaru",
+"FIGHT4FRUIT",
+"kittgaming",
+"TRIPLEABUSE",
+"Sub2CaptainMaui",
+"Sub2Fer999",
+"Enyu_is_Pro",
+"Magicbus",
+"JCWK",
+"Starcodeheo",
+"Bluxxy",
+"SUB2GAMERROBOT_EXP1",
+"Sub2NoobMaster123",
+"Sub2Daigrock",
+"Axiore",
+"TantaiGaming",
+"StrawHatMaine",
+"Sub2OfficialNoobie",
+"TheGreatAce",
+"JULYUPDATE_RESET",
+"ADMINHACKED",
+"SEATROLLING",
+"24NOADMIN",
+"ADMIN_TROLL",
+"NEWTROLL",
+"SECRET_ADMIN",
+"staffbattle",
+"NOEXPLOIT",
+"NOOB2ADMIN",
+"CODESLIDE",
+"fruitconcepts",
+"krazydares"
+}
+local Redeem = game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):FindFirstChild("Redeem")
+
+if not Redeem then
+return
+end
+
+for _, v1 in ipairs(t49) do
+task.wait(0)
+pcall(function()
+if Redeem.InvokeServer then
+Redeem:InvokeServer(v1)
+else
+Redeem:FireServer(v1)
+end
+end)
+end
+end
+})
+GRP_Misc_Server_Function:AddButton({
+Text = "Rejoin Server",
+Func = function()
+game:GetService("TeleportService"):Teleport(game.PlaceId, game.Players.LocalPlayer)
+end
+})
+GRP_Misc_Server_Function:AddButton({
+Text = "Hop Server",
+Func = function()
+task.spawn(function()
+local HttpService = game:GetService("HttpService")
+local TeleportService_ = game:GetService("TeleportService")
+local Players2 = game:GetService("Players")
+local ok, result = pcall(function()
+local response = game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100")
+
+return HttpService:JSONDecode(response).data
+end)
+
+if ok and result then
+local id
+
+for _, v1 in pairs(result) do
+if v1.playing < v1.maxPlayers then
+id = v1.id
+end
+end
+
+if id then
+pcall(function()
+TeleportService_:TeleportToPlaceInstance(game.PlaceId, id, Players2.LocalPlayer)
+end)
+end
+end
+end)
+end
+})
+GRP_Misc_Server_Function:AddButton({
+Text = "Hop to Lowest Players",
+Func = function()
+local HttpService = game:GetService("HttpService")
+local TeleportService_ = game:GetService("TeleportService")
+local v1459 = "https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"
+
+local function v1460(p344)
+local response = game:HttpGet(v1459 .. (p344 and "&cursor=" .. p344 or ""))
+
+return HttpService:JSONDecode(response)
+end
+
+local nextPageCursor
+local v1463
+
+repeat
+local v1464 = v1460(nextPageCursor)
+
+v1463 = v1464.data[1]
+nextPageCursor = v1464.nextPageCursor
+until v1463
+
+TeleportService_:TeleportToPlaceInstance(game.PlaceId, v1463.id, LocalPlayer2)
+end
+})
+
+local ReplicatedStorage3 = game:GetService("ReplicatedStorage")
+
+GRP_Misc_Server_Function:AddButton({
+Text = "Hop to Lowest Pings Server",
+Func = function()
+local HttpService = game:GetService("HttpService")
+local TeleportService_ = game:GetService("TeleportService")
+local Stats_ = game:GetService("Stats")
+
+local function v1469(p345, p346)
+local v1470 = string.format("https://games.roblox.com/v1/games/%d/servers/Public?limit=%d", p345, p346)
+local ok, result = pcall(function()
+return HttpService:JSONDecode(game:HttpGet(v1470))
+end)
+
+if ok and result and result.data then
+return result.data
+end
+
+return nil
+end
+
+local v1473 = v1469(game.PlaceId, 100)
+
+if not v1473 then
+return
+end
+
+local v1474 = v1473[1]
+
+for _, v1 in pairs(v1473) do
+if v1.ping < v1474.ping and v1.playing < v1.maxPlayers then
+v1474 = v1
+end
+end
+
+if tonumber(Stats_.Network.ServerStatsItem["Data Ping"]:GetValueString():match("(%d+)")) >= 100 then
+TeleportService_:TeleportToPlaceInstance(game.PlaceId, v1474.id)
+end
+end
+})
+
+do
+GRP_Misc_Server_Function:AddInput("Input_Job_Id", {
+Text = "Input Job Id",
+Default = "",
+Placeholder = "Job ID",
+Callback = function(p347)
+_G.Rechat = p347
+end
+})
+end
+
+GRP_Misc_Server_Function:AddButton({
+Text = "Teleport [Job ID]",
+Func = function()
+if _G.Rechat and _G.Rechat ~= "" then
+game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, _G.Rechat, LocalPlayer2)
+end
+end
+})
+
+do
+GRP_Misc_Server_Function:AddButton({
+Text = "Copy JobID",
+Func = function()
+setclipboard(tostring(game.JobId))
+end
+})
+end
+
+GRP_Misc_Player_Gui_Others = t15.Misc:AddLeftGroupbox("Player Gui / Others")
+GRP_Misc_Player_Gui_Others:AddButton({
+Text = "Open Awakenings Expert",
+Func = function()
+LocalPlayer2.PlayerGui.Main.AwakeningToggler.Visible = true
+end
+})
+GRP_Misc_Player_Gui_Others:AddButton({
+Text = "Open Title Selection",
+Func = function()
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("getTitles", true)
+LocalPlayer2.PlayerGui.Main.Titles.Visible = true
+end
+})
+DisbleChat = GRP_Misc_Player_Gui_Others:AddToggle("Disable_Chat_GUI", {
+Text = "Disable Chat GUI",
+Default = false,
+Callback = function(p348)
+_G.Rechat = p348
+
+if _G.Rechat == true then
+game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
+elseif _G.Rechat == false then
+game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Chat, true)
+end
+end
+})
+
+do
+DisbleLeaderB = GRP_Misc_Player_Gui_Others:AddToggle("Disable_Leader_Board_GUI", {
+Text = "Disable Leader Board GUI",
+Default = false,
+Callback = function(p349)
+ReLeader = p349
+
+if ReLeader == true then
+game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+elseif ReLeader == false then
+game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, true)
+end
+end
+})
+end
+
+GRP_Misc_Player_Gui_Others:AddButton({
+Text = "Set Pirate Team",
+Func = function()
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("SetTeam", "Pirates")
+end
+})
+
+do
+GRP_Misc_Player_Gui_Others:AddButton({
+Text = "Set Marine Team",
+Func = function()
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("SetTeam", "Marines")
+end
+})
+end
+
+UnPortal = GRP_Misc_Player_Gui_Others:AddToggle("Unlock_All_Portals", {
+Text = "Unlock All Portals",
+Default = false,
+Callback = function(p350)
+_G.PortalUnLock = p350
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.PortalUnLock then
+if t9.Pos(CstlePos_Miti, 8) then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-12471.169921875, 374.94024658203, -7551.677734375))
+elseif t9.Pos(Man3Pos_Miti, 8) then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-5072.08984375, 314.5412902832, -3151.1098632812))
+elseif t9.Pos(HydraPos_Miti, 8) then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(5748.7587890625, 610.44982910156, -267.81704711914))
+elseif t9.Pos(HydratoCastle, 8) then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(-5072.08984375, 314.5412902832, -3151.1098632812))
+end
+end
+end)
+end
+end)
+GRP_Misc_Graphics_Haki_Stats = t15.Misc:AddLeftGroupbox("Graphics / Haki Stats")
+HakiSt = {
+"State 0",
+"State 1",
+"State 2",
+"State 3",
+"State 4",
+"State 5"
+}
+HakiStat = GRP_Misc_Graphics_Haki_Stats:AddDropdown("Select_Haki_States", {
+Text = "Select Haki States",
+Values = HakiSt,
+Default = 1,
+Callback = function(p351)
+_G.SelectStateHaki = p351
+end
+})
+
+do
+GRP_Misc_Graphics_Haki_Stats:AddButton({
+Text = "ChangeBusoStage",
+Func = function()
+if _G.SelectStateHaki == "State 0" then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("ChangeBusoStage", 0)
+elseif _G.SelectStateHaki == "State 1" then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("ChangeBusoStage", 1)
+elseif _G.SelectStateHaki == "State 2" then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("ChangeBusoStage", 2)
+elseif _G.SelectStateHaki == "State 3" then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("ChangeBusoStage", 3)
+elseif _G.SelectStateHaki == "State 4" then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("ChangeBusoStage", 4)
+elseif _G.SelectStateHaki == "State 5" then
+ReplicatedStorage3.Remotes.CommF_:InvokeServer("ChangeBusoStage", 5)
+end
+end
+})
+end
+
+do
+rtxM = GRP_Misc_Graphics_Haki_Stats:AddToggle("Turn_on_RTX_Mode", {
+Text = "Turn on RTX Mode",
+Default = false,
+Callback = function(p352)
+_G.RTXMode = p352
+
+for _, child in pairs(game.Lighting:GetChildren()) do
+if child.Name == "RTXColorCorrection" or child.Name == "RTXTint" then
+child:Destroy()
+end
+end
+
+if _G.RTXMode then
+local ColorCorrectionEffect = Instance.new("ColorCorrectionEffect", game.Lighting)
+
+ColorCorrectionEffect.Name = "RTXColorCorrection"
+
+local ColorCorrectionEffect2 = Instance.new("ColorCorrectionEffect", game.Lighting)
+
+ColorCorrectionEffect2.Name = "RTXTint"
+OldAmbient = game.Lighting.Ambient
+OldBrightness = game.Lighting.Brightness
+OldColorShift_Top = game.Lighting.ColorShift_Top
+OldBrightnessc = ColorCorrectionEffect.Brightness
+OldContrastc = ColorCorrectionEffect.Contrast
+OldTintColorc = ColorCorrectionEffect.TintColor
+OldTintColore = ColorCorrectionEffect2.TintColor
+ColorCorrectionEffect.Brightness = 0.176
+ColorCorrectionEffect.Contrast = 0.39
+ColorCorrectionEffect.TintColor = Color3.fromRGB(217, 145, 57)
+ColorCorrectionEffect2.TintColor = Color3.fromRGB(217, 145, 57)
+game.Lighting.FogEnd = 999
+spawn(function()
+while _G.RTXMode do
+wait()
+game.Lighting.Ambient = Color3.fromRGB(33, 33, 33)
+game.Lighting.Brightness = 0.3
+
+if not _G.RTXMode then
+break
+end
+
+if LocalPlayer2.Character then
+if LocalPlayer2.Character:FindFirstChild("HumanoidRootPart") then
+if not LocalPlayer2.Character.HumanoidRootPart:FindFirstChild("RTXPointLight") then
+local PointLight = Instance.new("PointLight")
+
+PointLight.Name = "RTXPointLight"
+PointLight.Parent = LocalPlayer2.Character.HumanoidRootPart
+PointLight.Range = 15
+PointLight.Color = Color3.fromRGB(217, 145, 57)
+end
+end
+end
+end
+end)
+else
+pcall(function()
+if OldAmbient then
+game.Lighting.Ambient = OldAmbient
+end
+
+if OldBrightness then
+game.Lighting.Brightness = OldBrightness
+end
+
+if OldColorShift_Top then
+game.Lighting.ColorShift_Top = OldColorShift_Top
+end
+
+game.Lighting.FogEnd = 2500
+end)
+
+for _, child in pairs(game.Lighting:GetChildren()) do
+if child.Name == "RTXColorCorrection" or child.Name == "RTXTint" then
+child:Destroy()
+end
+end
+
+if LocalPlayer2.Character then
+if LocalPlayer2.Character:FindFirstChild("HumanoidRootPart") then
+local RTXPointLight = LocalPlayer2.Character.HumanoidRootPart:FindFirstChild("RTXPointLight")
+
+if RTXPointLight then
+RTXPointLight:Destroy()
+end
+end
+end
+end
+end
+})
+end
+
+GRP_Misc_Graphics_Haki_Stats:AddButton({
+Text = "Turn on Fast Mode",
+Func = function()
+local descendants, v1486 = workspace:GetDescendants()
+
+for _, v1 in next, descendants, v1486 do
+if table.find(t2, v1.ClassName) then
+v1.Material = "Plastic"
+end
+end
+end
+})
+GRP_Misc_Graphics_Haki_Stats:AddButton({
+Text = "Turn on Low CPU",
+Func = function()
+LowCpu()
+end
+})
+
+do
+GRP_Misc_Graphics_Haki_Stats:AddButton({
+Text = "Turn on increase Boats",
+Func = function()
+for _, child in pairs(workspace.Boats:GetChildren()) do
+if tostring(child.Owner.Value) == tostring(LocalPlayer2.Name) then
+for _, descendant in pairs(child:GetDescendants()) do
+if descendant:IsA("VehicleSeat") then
+descendant.MaxSpeed = 350
+descendant.Torque = 0.2
+descendant.TurnSpeed = 5
+descendant.HeadsUpDisplay = true
+end
+end
+end
+end
+end
+})
+end
+
+GRP_Misc_Graphics_Haki_Stats:AddButton({
+Text = "Remove Sky Fog",
+Func = function()
+for _, child in pairs(game.Lighting:GetChildren()) do
+if child.Name == "Sky" or child.Name == "LightingLayers" or child.Name == "SeaTerrorCC" or child.Name == "FantasySky" then
+child:Destroy()
+end
+end
+end
+})
+GRP_Misc_Configure_God = t15.Misc:AddLeftGroupbox("Configure - God")
+GRP_Misc_Configure_God:AddButton({
+Text = "Rain Fruits (Client)",
+Func = function()
+if ReplicatedStorage3:FindFirstChild("Assets") then
+if ReplicatedStorage3.Assets:FindFirstChild("Models") then
+local children = ReplicatedStorage3.Assets.Models:GetChildren()
+
+for _, child in pairs(children) do
+if child:IsA("Model") and child.Name ~= "IceSpikes4" then
+local clone = child:Clone()
+
+clone.Parent = workspace
+
+if clone:FindFirstChild("Float") then
+clone.Float:Destroy()
+end
+
+clone:SetPrimaryPartCFrame(CFrame.new(LocalPlayer2.Character.HumanoidRootPart.Position + Vector3.new(math.random(-50, 50), 100, math.random(-50, 50))))
+end
+end
+end
+end
+end
+})
+briggt1 = GRP_Misc_Configure_God:AddToggle("Turn_on_Full_Bright", {
+Text = "Turn on Full Bright",
+Default = false,
+Callback = function(p353)
+_G.SelectDN = p353
+end
+})
+DayN = GRP_Misc_Configure_God:AddDropdown("Select_Time", {
+Text = "Select Time",
+Values = {
+"Day",
+"Night"
+},
+Default = 1,
+Callback = function(p354)
+_G.SelectDN = p354
+end
+})
+dayornight = GRP_Misc_Configure_God:AddToggle("Turn_on_Time", {
+Text = "Turn on Time",
+Default = false,
+Callback = function(p355)
+_G.daylightN = p355
+end
+})
+
+do
+task.spawn(function()
+while task.wait() do
+if _G.daylightN then
+if _G.SelectDN == "Day" then
+Lighting.ClockTime = 12
+elseif _G.SelectDN == "Night" then
+Lighting.ClockTime = 0
+end
+end
+end
+end)
+end
+
+walkWater = GRP_Misc_Configure_God:AddToggle("Turn_on_Walk_on_Water", {
+Text = "Turn on Walk on Water",
+Default = true,
+Callback = function(p356)
+_G.WalkWater_Part = p356
+
+if _G.WalkWater_Part then
+game:GetService("Workspace").Map["WaterBase-Plane"].Size = Vector3.new(1000, 112, 1000)
+else
+game:GetService("Workspace").Map["WaterBase-Plane"].Size = Vector3.new(1000, 80, 1000)
+end
+end
+})
+
+do
+iceWalk = GRP_Misc_Configure_God:AddToggle("Turn_on_Ice_Walk", {
+Text = "Turn on Ice Walk",
+Default = false,
+Callback = function(p357)
+_G.WalkWater = p357
+end
+})
+end
+
+do
+spawn(function()
+while task.wait() do
+if _G.WalkWater then
+pcall(function()
+if LocalPlayer2.Character then
+if LocalPlayer2.Character:FindFirstChild("LeftFoot") then
+local clone = ReplicatedStorage3.Assets.Models.IceSpikes4:Clone()
+
+clone.Parent = workspace
+clone.Size = Vector3.new(3 + math.random(10, 12), 1.7, 3 + math.random(10, 12))
+clone.Color = Color3.fromRGB(128, 187, 219)
+clone.CFrame = CFrame.new(LocalPlayer2.Character.Head.Position.X, -3.8, LocalPlayer2.Character.Head.Position.Z) * CFrame.Angles((math.random() - 0.5) * 0.06, math.random() * 7, (math.random() - 0.5) * 0.07)
+
+local t50 = {
+Size = Vector3.new(0, 0.3, 0)
+}
+local tween = TW:Create(clone, TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.In), t50)
+
+tween.Completed:Connect(function()
+clone:Destroy()
+end)
+tween:Play()
+end
+end
+end)
+end
+end
+end)
+end
+
+do
+local LocalPlayer3 = game.Players.LocalPlayer
+
+local function v1503(p358)
+if not p358 then
+return false
+end
+
+local Humanoid = p358:FindFirstChild("Humanoid")
+
+return Humanoid and Humanoid.Health > 0
+end
+local function v1505(p359, p360)
+local children = game:GetService("Workspace").Enemies:GetChildren()
+local players = game:GetService("Players"):GetPlayers()
+local t51 = {}
+local Position = p359:GetPivot().Position
+
+for _, child in ipairs(children) do
+local HumanoidRootPart = child:FindFirstChild("HumanoidRootPart")

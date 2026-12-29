@@ -1,0 +1,1820 @@
+_tp(CFrame.new(-10000000, 150, 37016.25))
+else
+_tp(CFrame.new(-10000000, 31, 37016.25))
+end
+
+if _G.FindMirage and not ((cFrame.Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10) then
+if not (workspace._WorldOrigin.Locations:FindFirstChild("Mirage Island") or plr.Character.Humanoid.Sit == false) then
+continue
+end
+end
+
+break
+end
+
+plr.Character.Humanoid.Sit = false
+end
+else
+local cFrame = CFrame.new(-16927.451, 9.086, 433.864)
+
+TeleportToTarget(cFrame)
+
+if (cFrame.Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+replicated.Remotes.CommF_:InvokeServer("BuyBoat", _G.SelectedBoat)
+end
+end
+end
+end)
+end
+end
+end)
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Esp_Mirage_Island", {
+Text = "Esp Mirage Island",
+Default = false,
+Callback = function(p219)
+MirageIslandESP = p219
+
+if MirageIslandESP then
+task.spawn(function()
+while MirageIslandESP do
+UpdateIslandMirageESP()
+task.wait(1)
+end
+end)
+else
+UpdateIslandMirageESP()
+end
+end
+})
+
+do
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Auto_Tween_To_Mirage_Island", {
+Text = "Auto Tween To Mirage Island",
+Default = false,
+Callback = function(p220)
+_G.AutoMysticIsland = p220
+end
+})
+end
+
+spawn(function()
+while task.wait(0.1) do
+pcall(function()
+if _G.AutoMysticIsland then
+for _, child in pairs(game:GetService("Workspace")._WorldOrigin.Locations:GetChildren()) do
+if child.Name == "Mirage Island" then
+topos(child.CFrame * CFrame.new(0, 333, 0))
+end
+end
+end
+end)
+end
+end)
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Auto_Tween_To_Highest_Point", {
+Text = "Auto Tween To Highest Point",
+Default = false,
+Callback = function(p221)
+_G.HighestMirage = p221
+end
+})
+spawn(function()
+while wait(Sec) do
+if _G.HighestMirage then
+pcall(function()
+if workspace._WorldOrigin.Locations:FindFirstChild("Mirage Island", true) then
+_tp(workspace.Map:FindFirstChild("MysticIsland").Center.CFrame * CFrame.new(0, 400, 0))
+end
+end)
+end
+end
+end)
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Auto_Collect_Gear", {
+Text = "Auto Collect Gear",
+Default = false,
+Callback = function(p222)
+_G.TPGEAR = p222
+end
+})
+spawn(function()
+pcall(function()
+while wait(0.1) do
+if _G.TPGEAR then
+local pairs_ = pairs
+local MysticIsland = workspace.Map:FindFirstChild("MysticIsland")
+
+for _, child in pairs_(MysticIsland:GetChildren()) do
+if child.Name == "Part" and child.ClassName == "MeshPart" then
+_tp(child.CFrame)
+end
+end
+end
+end
+end)
+end)
+
+do
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Change_Transparency_can_see", {
+Text = "Change Transparency can see",
+Default = false,
+Callback = function(p223)
+_G.can = p223
+end
+})
+end
+
+spawn(function()
+pcall(function()
+while wait(Sec) do
+if _G.can then
+local pairs_ = pairs
+local MysticIsland = workspace.Map:FindFirstChild("MysticIsland")
+
+for _, child in pairs_(MysticIsland:GetChildren()) do
+if child.Name == "Part" then
+if child.ClassName == "MeshPart" then
+child.Transparency = 0
+else
+child.Transparency = 1
+end
+end
+end
+end
+end
+end)
+end)
+
+do
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Auto_Tween_Advanced_Fruit_Dealer", {
+Text = "Auto Tween Advanced Fruit Dealer",
+Default = false,
+Callback = function(p224)
+_G.Addealer = p224
+end
+})
+end
+
+do
+spawn(function()
+while wait() do
+if _G.Addealer then
+pcall(function()
+for _, child in pairs(replicated.NPCs:GetChildren()) do
+if child.Name == "Advanced Fruit Dealer" then
+_tp(child.HumanoidRootPart.CFrame)
+end
+end
+end)
+end
+end
+end)
+end
+
+do
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Auto_Collect_Mirage_Chest", {
+Text = "Auto Collect Mirage Chest",
+Default = false,
+Callback = function(p225)
+_G.FarmChestM = p225
+end
+})
+end
+
+do
+spawn(function()
+while wait(0.2) do
+if _G.FarmChestM then
+pcall(function()
+local ok2 = workspace.Map:FindFirstChild("MysticIsland").Chests:FindFirstChild("DiamondChest")
+
+if not ok2 then
+ok2 = not not workspace.Map:FindFirstChild("MysticIsland").Chests:FindFirstChild("FragChest")
+end
+
+if ok2 then
+local CollectionService = game:GetService("CollectionService")
+local LocalPlayer = game:GetService("Players").LocalPlayer
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+
+if not Character then
+return
+end
+
+local Position = Character:GetPivot().Position
+local tagged = CollectionService:GetTagged("_ChestTagged")
+local huge = math.huge
+local v958
+local n5 = 1
+local v960 = #tagged
+local v961, exitTo, v963, v964, Magnitude
+
+if true then
+if n5 <= v960 then
+repeat
+v963 = n5
+exitTo = nil
+
+while true do
+v964 = tagged[v963]
+Magnitude = (v964:GetPivot().Position - Position).Magnitude
+
+if (not SelectedIsland or v964:IsDescendantOf(SelectedIsland)) and not v964:GetAttribute("IsDisabled") and Magnitude < huge then
+huge = Magnitude
+v958 = v964
+end
+
+v961 += nil
+
+if not (nil <= 0) then
+exitTo = 1
+
+break
+elseif v961 >= nil then
+v963 = n5
+
+continue
+end
+
+break
+end
+until exitTo ~= 1 or not (v961 <= nil)
+
+if v958 then
+_tp(v958:GetPivot())
+end
+end
+else
+if not (n5 >= v960) then
+return
+end
+
+local exitTo2
+
+while true do
+v963 = n5
+v964 = tagged[v963]
+Magnitude = (v964:GetPivot().Position - Position).Magnitude
+
+if (not SelectedIsland or v964:IsDescendantOf(SelectedIsland)) and not v964:GetAttribute("IsDisabled") and Magnitude < huge then
+huge = Magnitude
+v958 = v964
+end
+
+v961 += nil
+
+if not (nil <= 0) then
+exitTo2 = 1
+
+break
+elseif v961 >= nil then
+continue
+end
+
+break
+end
+
+if exitTo2 == 1 and v961 <= nil then
+repeat
+v963 = n5
+exitTo = nil
+
+while true do
+v964 = tagged[v963]
+Magnitude = (v964:GetPivot().Position - Position).Magnitude
+
+if (not SelectedIsland or v964:IsDescendantOf(SelectedIsland)) and not v964:GetAttribute("IsDisabled") and Magnitude < huge then
+huge = Magnitude
+v958 = v964
+end
+
+v961 += nil
+
+if not (nil <= 0) then
+exitTo = 1
+
+break
+elseif v961 >= nil then
+v963 = n5
+
+continue
+end
+
+break
+end
+until exitTo ~= 1 or not (v961 <= nil)
+
+if v958 then
+_tp(v958:GetPivot())
+end
+elseif v958 then
+_tp(v958:GetPivot())
+end
+end
+end
+end)
+end
+end
+end)
+end
+
+GRP_Race_Mystic_Island_Full_Moon:AddButton({
+Text = "Talk With Stone",
+Func = function()
+local CommF_ = replicated:WaitForChild("Remotes"):WaitForChild("CommF_")
+
+CommF_:InvokeServer("RaceV4Progress", "Begin")
+CommF_:InvokeServer("RaceV4Progress", "Check")
+CommF_:InvokeServer("RaceV4Progress", "Teleport")
+end
+})
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Auto_Look_At_Moon", {
+Text = "Auto Look At Moon",
+Default = false,
+Callback = function(p226)
+_G.Auto_Mink = p226
+end
+})
+MoveCamtoMoon = function()
+workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, Lighting:GetMoonDirection() + workspace.CurrentCamera.CFrame.Position)
+plr.Character.HumanoidRootPart.CFrame = CFrame.new(plr.Character.HumanoidRootPart.Position, Lighting:GetMoonDirection() + plr.Character.HumanoidRootPart.CFrame.Position)
+end
+
+do
+task.spawn(function()
+while task.wait() do
+if LookM then
+MoveCamtoMoon()
+wait(0.1)
+replicated.Remotes.CommE:FireServer("ActivateAbility")
+end
+end
+end)
+end
+
+do
+GRP_Race_Mystic_Island_Full_Moon:AddToggle("Look_Moon_+_Auto_V3", {
+Text = "Look Moon + Auto V3",
+Default = false,
+Callback = function(p227)
+LookMV3 = p227
+end
+})
+end
+
+MoveCamtoMoon = function()
+local moonDirection = Lighting:GetMoonDirection()
+
+workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, workspace.CurrentCamera.CFrame.Position + moonDirection)
+plr.Character.HumanoidRootPart.CFrame = CFrame.new(plr.Character.HumanoidRootPart.Position, plr.Character.HumanoidRootPart.Position + moonDirection)
+end
+task.spawn(function()
+while task.wait(0.1) do
+if LookMV3 then
+MoveCamtoMoon()
+replicated.Remotes.CommE:FireServer("ActivateAbility")
+UIS:SendKeyEvent(true, "T", true, game)
+wait(0.5)
+UIS:SendKeyEvent(false, "T", true, game)
+end
+end
+end)
+GRP_Race_Upgrade_Races_V2_And_V3 = t15.Race:AddLeftGroupbox("Upgrade Races V2 And V3")
+
+do
+RaceMink = GRP_Race_Upgrade_Races_V2_And_V3:AddToggle("Auto_Upgrade_Mink", {
+Text = "Auto Upgrade Mink",
+Default = false,
+Callback = function(p228)
+_G.Auto_Mink = p228
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Mink then
+if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") ~= 2 then
+if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 0 then
+replicated.Remotes.CommF_:InvokeServer("Alchemist", "2")
+elseif replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 1 then
+local ok2 = plr.Backpack:FindFirstChild("Flower 1")
+
+if not ok2 then
+ok2 = plr.Character:FindFirstChild("Flower 1")
+end
+
+if ok2 then
+local ok = plr.Backpack:FindFirstChild("Flower 2")
+
+if not ok then
+ok = plr.Character:FindFirstChild("Flower 2")
+end
+
+if not ok then
+_tp(workspace.Flower2.CFrame)
+elseif not plr.Backpack:FindFirstChild("Flower 3") then
+if not plr.Character:FindFirstChild("Flower 3") then
+local v971 = GetConnectionEnemies("Swan Pirate")
+
+if v971 then
+while true do
+wait()
+t9.Kill(v971, _G.Auto_Mink)
+
+if GetBP("Flower 3") then
+break
+elseif not v971.Parent or v971.Humanoid.Health <= 0 or _G.Auto_Mink == false then
+break
+end
+end
+else
+_tp(CFrame.new(980.0985107421875, 121.331298828125, 1287.2093505859375))
+end
+end
+end
+else
+_tp(workspace.Flower1.CFrame)
+end
+elseif replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 2 then
+replicated.Remotes.CommF_:InvokeServer("Alchemist", "3")
+end
+elseif replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "1") == 0 then
+replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "2")
+elseif replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "1") == 1 then
+_G.AutoFarmChest = true
+else
+_G.AutoFarmChest = false
+end
+end
+end)
+end
+end)
+end
+
+RaceHuman = GRP_Race_Upgrade_Races_V2_And_V3:AddToggle("Auto_Upgrade_Human", {
+Text = "Auto Upgrade Human",
+Default = false,
+Callback = function(p229)
+_G.Auto_Human = p229
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Human then
+if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") ~= -2 then
+if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 0 then
+replicated.Remotes.CommF_:InvokeServer("Alchemist", "2")
+elseif replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 1 then
+local ok2 = plr.Backpack:FindFirstChild("Flower 1")
+
+if not ok2 then
+ok2 = plr.Character:FindFirstChild("Flower 1")
+end
+
+if ok2 then
+local ok = plr.Backpack:FindFirstChild("Flower 2")
+
+if not ok then
+ok = plr.Character:FindFirstChild("Flower 2")
+end
+
+if not ok then
+_tp(workspace.Flower2.CFrame)
+elseif not plr.Backpack:FindFirstChild("Flower 3") then
+if not plr.Character:FindFirstChild("Flower 3") then
+local v974 = GetConnectionEnemies("Swan Pirate")
+
+if v974 then
+while true do
+wait()
+t9.Kill(v974, _G.Auto_Human)
+
+if plr.Backpack:FindFirstChild("Flower 3") then
+break
+elseif not v974.Parent or v974.Humanoid.Health <= 0 or _G.Auto_Human == false then
+break
+end
+end
+else
+_tp(CFrame.new(980.0985107421875, 121.331298828125, 1287.2093505859375))
+end
+end
+end
+else
+_tp(workspace.Flower1.CFrame)
+end
+elseif replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 2 then
+replicated.Remotes.CommF_:InvokeServer("Alchemist", "3")
+end
+elseif replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "1") == 0 then
+replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "2")
+elseif replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "1") == 1 then
+local v975 = GetConnectionEnemies(t4[1])
+local v976
+
+if v975 then
+while true do
+wait()
+t9.Kill(v975, _G.Auto_Human)
+
+if v975.Humanoid.Health <= 0 then
+break
+elseif not v975.Parent or not _G.Auto_Human then
+break
+end
+end
+
+v976 = GetConnectionEnemies(t4[2])
+
+if v976 then
+while true do
+wait()
+t9.Kill(v976, _G.Auto_Human)
+
+if v976.Humanoid.Health <= 0 then
+break
+elseif not v976.Parent or not _G.Auto_Human then
+break
+end
+end
+else
+_tp(CFrame.new(2006.9261474609, 448.95666503906, 853.98284912109))
+end
+else
+_tp(CFrame.new(-2172.7399902344, 103.32216644287, -4015.025390625))
+v976 = GetConnectionEnemies(t4[2])
+
+if v976 then
+while true do
+wait()
+t9.Kill(v976, _G.Auto_Human)
+
+if v976.Humanoid.Health <= 0 then
+break
+elseif not v976.Parent or not _G.Auto_Human then
+break
+end
+end
+else
+_tp(CFrame.new(2006.9261474609, 448.95666503906, 853.98284912109))
+end
+end
+
+local v977 = GetConnectionEnemies(t4[3])
+
+if v977 then
+while true do
+wait()
+t9.Kill(v977, _G.Auto_Human)
+
+if v977.Humanoid.Health <= 0 then
+break
+elseif not v977.Parent or not _G.Auto_Human then
+break
+end
+end
+else
+_tp(CFrame.new(-1576.7166748047, 198.59265136719, 13.724286079407))
+end
+end
+end
+end)
+end
+end)
+RaceSky = GRP_Race_Upgrade_Races_V2_And_V3:AddToggle("Auto_Upgrade_Angel", {
+Text = "Auto Upgrade Angel",
+Default = false,
+Callback = function(p230)
+_G.Auto_Skypiea = p230
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Skypiea then
+if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") ~= -2 then
+if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 0 then
+replicated.Remotes.CommF_:InvokeServer("Alchemist", "2")
+elseif replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 1 then
+local ok2 = plr.Backpack:FindFirstChild("Flower 1")
+
+if not ok2 then
+ok2 = plr.Character:FindFirstChild("Flower 1")
+end
+
+if ok2 then
+local ok = plr.Backpack:FindFirstChild("Flower 2")
+
+if not ok then
+ok = plr.Character:FindFirstChild("Flower 2")
+end
+
+if not ok then
+_tp(workspace.Flower2.CFrame)
+elseif not plr.Backpack:FindFirstChild("Flower 3") then
+if not plr.Character:FindFirstChild("Flower 3") then
+local v980 = GetConnectionEnemies("Swan Pirate")
+
+if v980 then
+while true do
+wait()
+t9.Kill(v980, _G.Auto_Skypiea)
+
+if plr.Backpack:FindFirstChild("Flower 3") then
+break
+elseif not v980.Parent or v980.Humanoid.Health <= 0 or _G.Auto_Skypiea == false then
+break
+end
+end
+else
+_tp(CFrame.new(980.0985107421875, 121.331298828125, 1287.2093505859375))
+end
+end
+end
+else
+_tp(workspace.Flower1.CFrame)
+end
+elseif replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 2 then
+replicated.Remotes.CommF_:InvokeServer("Alchemist", "3")
+end
+elseif replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "1") == 0 then
+replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "2")
+elseif replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "1") == 1 then
+for _, child in pairs(game.Players:GetChildren()) do
+if child.Name ~= plr.Name and tostring(child.Data.Race.Value) == "Skypiea" then
+while true do
+task.wait()
+_tp(child.HumanoidRootPart.CFrame * CFrame.new(0, 8, 0) * CFrame.Angles(math.rad(-45), 0, 0))
+
+if child.Humanoid.Health <= 0 then
+break
+elseif _G.Auto_Skypiea == false then
+break
+end
+end
+end
+end
+end
+end
+end)
+end
+end)
+
+do
+RaceFish = GRP_Race_Upgrade_Races_V2_And_V3:AddToggle("Auto_Upgrade_FishMan", {
+Text = "Auto Upgrade FishMan",
+Default = false,
+Callback = function(p231)
+_G.Auto_Fish = p231
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Auto_Fish then
+if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") ~= -2 then
+if replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 0 then
+replicated.Remotes.CommF_:InvokeServer("Alchemist", "2")
+elseif replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 1 then
+local ok2 = plr.Backpack:FindFirstChild("Flower 1")
+
+if not ok2 then
+ok2 = plr.Character:FindFirstChild("Flower 1")
+end
+
+if ok2 then
+local ok = plr.Backpack:FindFirstChild("Flower 2")
+
+if not ok then
+ok = plr.Character:FindFirstChild("Flower 2")
+end
+
+if not ok then
+_tp(workspace.Flower2.CFrame)
+elseif not plr.Backpack:FindFirstChild("Flower 3") then
+if not plr.Character:FindFirstChild("Flower 3") then
+local v985 = GetConnectionEnemies("Swan Pirate")
+
+if v985 then
+while true do
+wait()
+t9.Kill(v985, _G.Auto_Fish)
+
+if plr.Backpack:FindFirstChild("Flower 3") then
+break
+elseif not v985.Parent or v985.Humanoid.Health <= 0 or _G.Auto_Fish == false then
+break
+end
+end
+else
+_tp(CFrame.new(980.0985107421875, 121.331298828125, 1287.2093505859375))
+end
+end
+end
+else
+_tp(workspace.Flower1.CFrame)
+end
+elseif replicated.Remotes.CommF_:InvokeServer("Alchemist", "1") == 2 then
+replicated.Remotes.CommF_:InvokeServer("Alchemist", "3")
+end
+elseif replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "1") == 0 then
+replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "2")
+elseif replicated.Remotes.CommF_:InvokeServer("Wenlocktoad", "1") == 1 then
+warn("Sea Beast Soon")
+end
+end
+end)
+end
+end)
+GRP_Race_Trials_Quest_V4 = t15.Race:AddLeftGroupbox("Trials Quest V4")
+
+do
+local v986 = GRP_Race_Trials_Quest_V4:AddLabel("")
+
+spawn(function()
+pcall(function()
+while wait(0.2) do
+v986:SetText("Tiers - V4 : " .. " " .. plr.Data.Race.C.Value)
+end
+end)
+end)
+end
+
+do
+PullLv = GRP_Race_Trials_Quest_V4:AddToggle("Auto_Pull_Lever", {
+Text = "Auto Pull Lever",
+Default = false,
+Callback = function(p232)
+_G.Lver = p232
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+if _G.Lver then
+pcall(function()
+for _, descendant in pairs(workspace.Map["Temple of Time"]:GetDescendants()) do
+if descendant.Name == "ProximityPrompt" then
+fireproximityprompt(descendant, math.huge)
+end
+end
+end)
+end
+end
+end)
+
+do
+Train = GRP_Race_Trials_Quest_V4:AddToggle("Auto_Train_V4", {
+Text = "Auto Train V4",
+Default = false,
+Callback = function(p233)
+_G.AcientOne = p233
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.AcientOne then
+local t38 = {
+"Reborn Skeleton",
+"Living Zombie",
+"Demonic Soul",
+"Posessed Mummy"
+}
+local v990 = #t38
+local n6 = 1
+local v992 = v990 + 0
+local v993 = 1 - n6
+local exitTo
+
+for i = 1, v990 do
+if plr.Character:FindFirstChild("RaceEnergy").Value ~= 1 then
+if plr.Character:FindFirstChild("RaceTransformed").Value == false then
+local v996 = GetConnectionEnemies(t38)
+
+if not v996 then
+_tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+
+continue
+end
+
+while true do
+wait()
+t9.Kill(v996, _G.AcientOne)
+
+if _G.AcientOne == false then
+break
+elseif v996.Humanoid.Health <= 0 or not v996.Parent then
+break
+end
+end
+end
+
+continue
+end
+
+repeat
+vim1:SendKeyEvent(true, "Y", true, game)
+replicated.Remotes.CommF_:InvokeServer("UpgradeRace", "Buy")
+vim1:SendKeyEvent(false, "Y", true, game)
+_tp(CFrame.new(-8987.041015625, 215.862060546875, 5886.71044921875))
+exitTo = nil
+
+local exitTo2
+local Character, Character2, v1000
+
+while true do
+v993 += n6
+
+if not (n6 <= 0) then
+exitTo2 = 1
+
+break
+end
+
+if not (v993 >= v992) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo2 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value ~= false then
+continue
+end
+
+v1000 = GetConnectionEnemies(t38)
+
+if not v1000 then
+exitTo2 = 3
+
+break
+end
+
+while true do
+wait()
+t9.Kill(v1000, _G.AcientOne)
+
+if _G.AcientOne == false then
+break
+elseif v1000.Humanoid.Health <= 0 or not v1000.Parent then
+break
+end
+end
+end
+
+if exitTo2 == 1 then
+if v993 <= v992 then
+while true do
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo = 1
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value == false then
+v1000 = GetConnectionEnemies(t38)
+
+if not v1000 then
+exitTo = 2
+
+break
+end
+
+local exitTo3
+
+while true do
+wait()
+t9.Kill(v1000, _G.AcientOne)
+
+if _G.AcientOne == false then
+break
+elseif v1000.Humanoid.Health <= 0 or not v1000.Parent then
+exitTo3 = 1
+
+break
+end
+end
+
+if exitTo3 == 1 then
+local exitTo4
+
+while true do
+v993 += n6
+
+if not (n6 <= 0) then
+exitTo4 = 1
+
+break
+end
+
+if not (v993 >= v992) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo4 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value ~= false then
+continue
+end
+
+v1000 = GetConnectionEnemies(t38)
+
+if not v1000 then
+exitTo4 = 3
+
+break
+end
+
+while true do
+wait()
+t9.Kill(v1000, _G.AcientOne)
+
+if _G.AcientOne == false then
+break
+elseif v1000.Humanoid.Health <= 0 or not v1000.Parent then
+break
+end
+end
+end
+
+if exitTo4 == 1 then
+if v993 <= v992 then
+continue
+end
+else
+if exitTo4 == 2 then
+exitTo = 1
+elseif exitTo4 == 3 then
+exitTo = 2
+end
+
+break
+end
+else
+local exitTo5
+
+while true do
+v993 += n6
+
+if not (n6 <= 0) then
+exitTo5 = 1
+
+break
+end
+
+if not (v993 >= v992) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo5 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value ~= false then
+continue
+end
+
+v1000 = GetConnectionEnemies(t38)
+
+if not v1000 then
+exitTo5 = 3
+
+break
+end
+
+while true do
+wait()
+t9.Kill(v1000, _G.AcientOne)
+
+if _G.AcientOne == false then
+break
+elseif v1000.Humanoid.Health <= 0 or not v1000.Parent then
+break
+end
+end
+end
+
+if exitTo5 == 1 then
+if v993 <= v992 then
+continue
+end
+else
+if exitTo5 == 2 then
+exitTo = 1
+elseif exitTo5 == 3 then
+exitTo = 2
+end
+
+break
+end
+end
+else
+local exitTo6
+
+while true do
+v993 += n6
+
+if not (n6 <= 0) then
+exitTo6 = 1
+
+break
+end
+
+if not (v993 >= v992) then
+break
+end
+
+Character = plr.Character
+
+if Character:FindFirstChild("RaceEnergy").Value == 1 then
+exitTo6 = 2
+
+break
+end
+
+Character2 = plr.Character
+
+if Character2:FindFirstChild("RaceTransformed").Value ~= false then
+continue
+end
+
+v1000 = GetConnectionEnemies(t38)
+
+if not v1000 then
+exitTo6 = 3
+
+break
+end
+
+while true do
+wait()
+t9.Kill(v1000, _G.AcientOne)
+
+if _G.AcientOne == false then
+break
+elseif v1000.Humanoid.Health <= 0 or not v1000.Parent then
+break
+end
+end
+end
+
+if exitTo6 == 1 then
+if v993 <= v992 then
+continue
+end
+else
+if exitTo6 == 2 then
+exitTo = 1
+elseif exitTo6 == 3 then
+exitTo = 2
+end
+
+break
+end
+end
+
+break
+end
+end
+elseif exitTo2 == 2 then
+exitTo = 1
+elseif exitTo2 == 3 then
+exitTo = 2
+end
+until exitTo ~= 1
+
+if exitTo == 2 then
+_tp(CFrame.new(-9495.6806640625, 453.58624267578125, 5977.3486328125))
+
+continue
+end
+
+break
+end
+end
+end)
+end
+end)
+end
+
+do
+GRP_Race_Trials_Quest_V4:AddButton({
+Text = "Teleport to Temple of Time",
+Func = function()
+if plr.Character then
+if plr.Character:FindFirstChild("HumanoidRootPart") then
+local cFrame = CFrame.new(-7754.033203125, 2998.953857421875, -404.75357055664062)
+
+_tp(cFrame)
+end
+end
+end
+})
+end
+
+GRP_Race_Trials_Quest_V4:AddButton({
+Text = "Teleport to Ancient One",
+Func = function()
+if plr.Character then
+if plr.Character:FindFirstChild("HumanoidRootPart") then
+local cFrame = CFrame.new(-5071.541015625, 314.5412902832, -3151.1098632812)
+
+_tp(cFrame)
+end
+end
+end
+})
+
+do
+GRP_Race_Trials_Quest_V4:AddButton({
+Text = "Teleport to Ancient Clock",
+Func = function()
+if plr.Character then
+if plr.Character:FindFirstChild("HumanoidRootPart") then
+local cFrame = CFrame.new(-12471.169921875, 374.94024658203, -7551.677734375)
+
+_tp(cFrame)
+end
+end
+end
+})
+end
+
+do
+Doors = GRP_Race_Trials_Quest_V4:AddToggle("Auto_Teleport_to_Race_Doors", {
+Text = "Auto Teleport to Race Doors",
+Default = false,
+Callback = function(p234)
+_G.TPDoor = p234
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.TPDoor then
+if tostring(plr.Data.Race.Value) == "Mink" then
+_tp(CFrame.new(29020.66015625, 14889.4267578125, -379.26828002929688))
+elseif tostring(plr.Data.Race.Value) == "Fishman" then
+_tp(CFrame.new(28224.056640625, 14889.4267578125, -210.58720397949219))
+elseif tostring(plr.Data.Race.Value) == "Cyborg" then
+_tp(CFrame.new(28492.4140625, 14894.4267578125, -422.11001586914062))
+elseif tostring(plr.Data.Race.Value) == "Skypiea" then
+_tp(CFrame.new(28967.408203125, 14918.0751953125, 234.31198120117188))
+elseif tostring(plr.Data.Race.Value) == "Ghoul" then
+_tp(CFrame.new(28672.720703125, 14889.1279296875, 454.59616088867188))
+elseif tostring(plr.Data.Race.Value) == "Human" then
+_tp(CFrame.new(29237.294921875, 14889.4267578125, -206.94955444335938))
+end
+end
+end)
+end
+end)
+end
+
+Trials = GRP_Race_Trials_Quest_V4:AddToggle("Auto_Complete_Trial_Race", {
+Text = "Auto Complete Trial Race",
+Default = false,
+Callback = function(p235)
+_G.Complete_Trials = p235
+end
+})
+GetSeaBeastTrial = function()
+if not workspace.Map:FindFirstChild("FishmanTrial") then
+return nil
+end
+
+if workspace._WorldOrigin.Locations:FindFirstChild("Trial of Water") then
+FishmanTrial = workspace._WorldOrigin.Locations:FindFirstChild("Trial of Water")
+end
+
+if FishmanTrial then
+local next_ = next
+local children, v1010 = workspace.SeaBeasts:GetChildren()
+
+for _, v1 in next_, children, v1010 do
+if v1:FindFirstChild("HumanoidRootPart") and (v1.HumanoidRootPart.Position - FishmanTrial.Position).Magnitude <= 1500 and v1.Health.Value > 0 then
+return v1
+end
+end
+end
+end
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Complete_Trials and tostring(plr.Data.Race.Value) == "Mink" then
+notween(workspace.Map.MinkTrial.Ceiling.CFrame * CFrame.new(0, -20, 0))
+end
+end)
+end
+end)
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Complete_Trials and tostring(plr.Data.Race.Value) == "Fishman" and GetSeaBeastTrial() then
+while true do
+task.wait()
+spawn(function()
+_tp(CFrame.new(GetSeaBeastTrial().HumanoidRootPart.Position.X, game:GetService("Workspace").Map["WaterBase-Plane"].Position.Y + 300, GetSeaBeastTrial().HumanoidRootPart.Position.Z))
+end)
+MousePos = GetSeaBeastTrial().HumanoidRootPart.Position
+Useskills("Melee", "Z")
+Useskills("Melee", "X")
+Useskills("Melee", "C")
+wait(0.1)
+Useskills("Sword", "Z")
+Useskills("Sword", "X")
+wait(0.1)
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+wait(0.1)
+Useskills("Gun", "Z")
+Useskills("Gun", "X")
+
+if _G.Complete_Trials == false then
+break
+elseif not GetSeaBeastTrial() then
+break
+end
+end
+end
+end)
+end
+end)
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Complete_Trials and tostring(plr.Data.Race.Value) == "Cyborg" then
+_tp(workspace.Map.CyborgTrial.Floor.CFrame * CFrame.new(0, 500, 0))
+end
+end)
+end
+end)
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.Complete_Trials and tostring(plr.Data.Race.Value) == "Skypiea" then
+notween(workspace.Map.SkyTrial.Model.FinishPart.CFrame)
+end
+end)
+end
+end)
+end
+
+spawn(function()
+while wait(0.1) do
+pcall(function()
+if _G.Complete_Trials and (tostring(plr.Data.Race.Value) == "Human" or tostring(plr.Data.Race.Value) == "Ghoul") then
+local v1013 = GetConnectionEnemies({
+"Ancient Vampire",
+"Ancient Zombie"
+})
+
+if v1013 then
+while true do
+wait()
+t9.Kill(v1013, _G.Complete_Trials)
+
+if _G.Complete_Trials == false then
+break
+elseif not v1013.Parent or v1013.Humanoid.Health <= 0 then
+break
+end
+end
+end
+end
+end)
+end
+end)
+
+do
+AutoKill = GRP_Race_Trials_Quest_V4:AddToggle("Auto_Kill_Player_After_Trial", {
+Text = "Auto Kill Player After Trial",
+Default = false,
+Callback = function(p236)
+_G.Defeating = p236
+end
+})
+end
+
+do
+spawn(function()
+while task.wait(Sec) do
+pcall(function()
+if _G.Defeating then
+for _, child in pairs(workspace.Characters:GetChildren()) do
+if child.Name ~= plr.Name and child.Humanoid.Health > 0 and child:FindFirstChild("HumanoidRootPart") and child.Parent and (Root.Position - child.HumanoidRootPart.Position).Magnitude <= 250 then
+while true do
+task.wait()
+EquipWeapon(_G.SelectWeapon)
+_tp(child.HumanoidRootPart.CFrame * CFrame.new(0, 0, 15))
+sethiddenproperty(plr, "SimulationRadius", math.huge)
+
+if _G.Defeating == false then
+break
+elseif child.Humanoid.Health <= 0 or not child.Parent or not child:FindFirstChild("HumanoidRootPart") or not child:FindFirstChild("Humanoid") then
+break
+end
+end
+end
+end
+end
+end)
+end
+end)
+end
+
+GRP_Prehistoric_Dojo_Quest = t15.Prehistoric:AddLeftGroupbox("Dojo Quest")
+
+do
+GRP_Prehistoric_Dojo_Quest:AddButton({
+Text = "Dojo Quest",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(5661.5322265625, 1013.0907592773438, -334.96499633789062))
+_tp(CFrame.new(5814.42724609375, 1208.3267822265625, 884.57855224609375))
+end
+})
+end
+
+do
+DojoQ = GRP_Prehistoric_Dojo_Quest:AddToggle("Auto_Dojo_Trainer", {
+Text = "Auto Dojo Trainer",
+Default = false,
+Callback = function()
+end
+})
+end
+
+do
+printBeltName = function(p237)
+if type(p237) == "table" and p237.Quest.BeltName then
+return p237.Quest.BeltName
+end
+end
+end
+
+spawn(function()
+while wait(Sec) do
+if _G.Dojoo then
+pcall(function()
+local response = replicated.Modules.Net:FindFirstChild("RF/InteractDragonQuest"):InvokeServer(unpack({ {
+NPC = "Dojo Trainer",
+Command = "RequestQuest"
+} }))
+local v1017 = printBeltName(response)
+
+if debug == false and not (response or v1017) then
+_tp(CFrame.new(5865.0234375, 1208.3154296875, 871.15185546875))
+debug = true
+elseif debug == true and (CFrame.new(5865.0234375, 1208.3154296875, 871.15185546875).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 50 then
+if v1017 == "White" then
+local v1018 = GetConnectionEnemies("Skull Slayer")
+
+if v1018 then
+while true do
+task.wait()
+t9.Kill(v1018, _G.Dojoo)
+
+if response then
+if not _G.Dojoo or not t9.Alive(v1018) then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-16759.58984375, 71.283767700195312, 1595.3399658203125))
+end
+elseif v1017 == "Yellow" then
+while true do
+task.wait()
+_G.SeaBeast1 = true
+_G.TerrorShark = true
+_G.Shark = true
+_G.Piranha = true
+_G.MobCrew = true
+_G.FishBoat = true
+_G.SailBoats = true
+
+if _G.Dojoo then
+if not response then
+break
+end
+else
+break
+end
+end
+
+_G.SeaBeast1 = false
+_G.TerrorShark = false
+_G.Shark = false
+_G.Piranha = false
+_G.MobCrew = false
+_G.FishBoat = false
+_G.SailBoats = false
+elseif v1017 == "Green" then
+while true do
+task.wait()
+_G.SailBoats = true
+
+if _G.Dojoo then
+if not response then
+break
+end
+else
+break
+end
+end
+
+_G.SailBoats = false
+elseif v1017 == "Purple" then
+while true do
+task.wait()
+_G.FarmEliteHunt = true
+
+if _G.Dojoo then
+if not response then
+break
+end
+else
+break
+end
+end
+
+_G.FarmEliteHunt = false
+elseif v1017 == "Red" then
+while true do
+task.wait()
+_G.SailBoats = true
+_G.FishBoat = true
+
+if _G.Dojoo then
+if not response then
+break
+end
+else
+break
+end
+end
+
+_G.SailBoats = false
+_G.FishBoat = false
+elseif v1017 == "Black" then
+repeat
+task.wait()
+
+local ActivationPrompt
+
+if workspace.Map:FindFirstChild("PrehistoricIsland") then
+_G.Prehis_Find = true
+ActivationPrompt = workspace.Map.PrehistoricIsland.Core.ActivationPrompt
+
+if ActivationPrompt:FindFirstChild("ProximityPrompt", true) then
+_G.Prehis_Skills = false
+_G.Prehis_Find = true
+else
+_G.Prehis_Skills = true
+_G.Prehis_Find = false
+end
+elseif workspace._WorldOrigin.Locations:FindFirstChild("Prehistoric Island") then
+_G.Prehis_Find = true
+ActivationPrompt = workspace.Map.PrehistoricIsland.Core.ActivationPrompt
+
+if ActivationPrompt:FindFirstChild("ProximityPrompt", true) then
+_G.Prehis_Skills = false
+_G.Prehis_Find = true
+else
+_G.Prehis_Skills = true
+_G.Prehis_Find = false
+end
+
+if not _G.Dojoo or not response then
+break
+end
+else
+_G.Prehis_Find = true
+_G.Prehis_Skills = false
+end
+until not _G.Dojoo or not response
+
+_G.Prehis_Find = false
+_G.Prehis_Skills = false
+elseif v1017 == "Orange" or v1017 == "Blue" then
+return nil
+end
+end
+
+if not response then
+debug = false
+replicated.Modules.Net:FindFirstChild("RF/InteractDragonQuest"):InvokeServer(unpack({ {
+NPC = "Dojo Trainer",
+Command = "ClaimQuest"
+} }))
+end
+end)
+end
+end
+end)
+
+do
+BlazeEM = GRP_Prehistoric_Dojo_Quest:AddToggle("Auto_Dragon_Hunter", {
+Text = "Auto Dragon Hunter",
+Default = false,
+Callback = function(p238)
+_G.FarmBlazeEM = p238
+end
+})
+end
+
+do
+checkQuesta = function()
+local t39 = { {
+Context = "Check"
+} }
+local response
+
+pcall(function()
+game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Net"):WaitForChild("RF/DragonHunter"):InvokeServer(unpack({ {
+Context = "RequestQuest"
+} }))
+end)
+
+local _ = pcall(function()
+response = game:GetService("ReplicatedStorage"):WaitForChild("Modules"):WaitForChild("Net"):WaitForChild("RF/DragonHunter"):InvokeServer(unpack(t39))
+end)
+local v1024 = false
+local v1025
+local v1026
+local n7
+
+if response and response.Text then
+v1024 = true
+
+local Text = response.Text
+
+if string.find(tostring(Text), "Defeat") then
+n7 = 1
+
+local v1029 = string.sub(tostring(Text), 8, 9)
+
+v1025 = tonumber(v1029)
+
+for _, v1 in pairs({
+"Hydra Enforcer",
+"Venomous Assailant"
+}) do
+if string.find(Text, v1) then
+v1026 = v1
+
+break
+end
+end
+elseif string.find(tostring(Text), "Destroy") then
+v1025 = 10
+n7 = 2
+v1026 = nil
+end
+end
+
+return v1024, v1026, v1025, n7
+end
+end
+
+BackTODoJo = function()
+for _, child in pairs(game:GetService("Players").LocalPlayer.PlayerGui.Notifications:GetChildren()) do
+if child.Name == "NotificationTemplate" and string.find(child.Text, "Head back to the Dojo to complete more tasks") then
+return true
+end
+end
+
+return false
+end
+DragonMobClear = function(p239, p240, p241)
+if workspace.Enemies:FindFirstChild(p240) then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child.Name == p240 and t9.Alive(child) and p239 then
+t9.Kill(child, p239)
+end
+end
+else
+_tp(p241)
+end
+end
+
+do
+spawn(function()
+while wait() do
+if _G.FarmBlazeEM then
+pcall(function()
+local v1036, v1037, _, v1039 = checkQuesta()
+
+if v1036 ~= true or BackTODoJo() then
+_tp(CFrame.new(5813, 1208, 884))
+DragonMobClear(false, nil, nil)
+elseif v1039 == 1 then
+if v1037 == "Hydra Enforcer" or v1037 == "Venomous Assailant" then
+while true do
+wait()
+DragonMobClear(true, v1037, CFrame.new(4620.61572265625, 1002.2954711914062, 399.08688354492188))
+
+if _G.FarmBlazeEM then
+if BackTODoJo() then
+break
+end
+else
+break
+end
+end
+end
+elseif v1039 == 2 then
+if workspace.Map.Waterfall.IslandModel:FindFirstChild("Meshes/bambootree", true) then
+repeat
+wait()
+spawn(function()
+_tp(workspace.Map.Waterfall.IslandModel:FindFirstChild("Meshes/bambootree", true).CFrame * CFrame.new(4, 0, 0))
+end)
+
+if (workspace.Map.Waterfall.IslandModel:FindFirstChild("Meshes/bambootree", true).Position - Root.Position).Magnitude <= 200 then
+MousePos = workspace.Map.Waterfall.IslandModel:FindFirstChild("Meshes/bambootree", true).Position
+Useskills("Melee", "Z")
+Useskills("Melee", "X")
+Useskills("Melee", "C")
+wait(0.5)
+Useskills("Sword", "Z")
+Useskills("Sword", "X")
+wait(0.5)
+Useskills("Blox Fruit", "Z")
+Useskills("Blox Fruit", "X")
+Useskills("Blox Fruit", "C")
+wait(0.5)
+Useskills("Gun", "Z")
+Useskills("Gun", "X")
+end
+until not _G.FarmBlazeEM or BackTODoJo()
+end
+end
+end)
+end
+end
+end)
+end
+
+spawn(function()
+while wait(0.1) do
+if _G.FarmBlazeEM then
+pcall(function()
+if workspace.EmberTemplate:FindFirstChild("Part") then
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = workspace.EmberTemplate.Part.CFrame
+end
+end)
+end
+end
+end)
+GRP_Prehistoric_Drago_Trial = t15.Prehistoric:AddLeftGroupbox("Drago Trial")
+
+do
+GetQuestDracoLevel = function()
+return replicated.Modules.Net:FindFirstChild("RF/InteractDragonQuest"):InvokeServer(unpack({ {
+NPC = "Dragon Wizard",
+Command = "Upgrade"
+} }))
+end
+end
+
+Toggle = GRP_Prehistoric_Drago_Trial:AddToggle("Tween_To_Upgrade_Droco_Trial", {
+Text = "Tween To Upgrade Droco Trial",
+Default = false,
+Callback = function(p242)
+_G.UPGDrago = p242
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.UPGDrago then
+if GetQuestDracoLevel() == false then
+return nil
+end
+
+if GetQuestDracoLevel() == true then
+if (CFrame.new(5814.42724609375, 1208.3267822265625, 884.57855224609375).Position - Root.Position).Magnitude >= 300 then
+_tp(CFrame.new(5814.42724609375, 1208.3267822265625, 884.57855224609375))
+else
+_tp(CFrame.new(5814.42724609375, 1208.3267822265625, 884.57855224609375))
+replicated.Modules.Net:FindFirstChild("RF/InteractDragonQuest"):InvokeServer(unpack({ {
+NPC = "Dragon Wizard",
+Command = "Upgrade"
+} }))
+end
+end
+end
+end)
+end
+end)
+end
+
+do
+Toggle = GRP_Prehistoric_Drago_Trial:AddToggle("Auto_Drago_(V1)", {
+Text = "Auto Drago (V1)",
+Default = false,
+Callback = function(p243)
+_G.DragoV1 = p243
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.DragoV1 and GetM("Dragon Egg") <= 0 then
+while true do
+wait()
+_G.Prehis_Find = true
+_G.Prehis_Skills = true
+_G.Prehis_DE = true
+
+if _G.DragoV1 then
+if GetM("Dragon Egg") >= 1 then
+break
+end
+else
+break
+end
+end
+
+_G.Prehis_Find = false
+_G.Prehis_Skills = false
+_G.Prehis_DE = false
+end
+end)
+end
+end)
+end
+
+do
+fireflower = GRP_Prehistoric_Drago_Trial:AddToggle("Auto_Drago_(V2)", {
+Text = "Auto Drago (V2)",
+Default = false,
+Callback = function(p244)
+_G.AutoFireFlowers = p244
+end
+})
+end
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.AutoFireFlowers then
+local FireFlowers = workspace:FindFirstChild("FireFlowers")
+local v1041 = GetConnectionEnemies("Forest Pirate")
+
+if v1041 then
+while true do
+wait()

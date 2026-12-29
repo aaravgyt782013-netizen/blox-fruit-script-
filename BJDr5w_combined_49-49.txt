@@ -1,0 +1,449 @@
+
+if HumanoidRootPart and v1503(child) and (HumanoidRootPart.Position - Position).Magnitude <= p360 then
+table.insert(t51, child)
+end
+end
+
+for _, player in ipairs(players) do
+if player ~= LocalPlayer3 and player.Character then
+local HumanoidRootPart = player.Character:FindFirstChild("HumanoidRootPart")
+
+if HumanoidRootPart and v1503(player.Character) and (HumanoidRootPart.Position - Position).Magnitude <= p360 then
+table.insert(t51, player.Character)
+end
+end
+end
+
+return t51
+end
+
+AttackNoCoolDown = function()
+local LocalPlayer4 = game:GetService("Players").LocalPlayer
+local Character = LocalPlayer4.Character
+
+if not Character then
+return
+end
+
+local v1518
+local v1519, v1520, v1521 = ipairs(Character:GetChildren())
+local v1522 = geniter(v1519, v1520, v1521)
+
+while true do
+local v1523 = table.pack(v1522())
+
+if not v1523[1] then
+break
+end
+
+local v1524 = v1523[3]
+
+if v1524:IsA("Tool") then
+v1518 = v1524
+
+break
+end
+end
+
+if not v1518 then
+return
+end
+
+local v1525 = v1505(Character, 60)
+
+if #v1525 == 0 then
+return
+end
+
+local ReplicatedStorage4 = game:GetService("ReplicatedStorage")
+local Modules = ReplicatedStorage4:FindFirstChild("Modules")
+
+if not Modules then
+return
+end
+
+local RERegisterAttack = ReplicatedStorage4:WaitForChild("Modules"):WaitForChild("Net"):WaitForChild("RE/RegisterAttack")
+local RERegisterHit = ReplicatedStorage4:WaitForChild("Modules"):WaitForChild("Net"):WaitForChild("RE/RegisterHit")
+
+if not RERegisterAttack or not RERegisterHit then
+return
+end
+
+local t52 = {}
+local v1531
+local v1532, v1533, v1534 = ipairs(v1525)
+
+for _, v1 in v1532, v1533, v1534 do
+if not v1:GetAttribute("IsBoat") then
+local t53 = {
+"RightLowerArm",
+"RightUpperArm",
+"LeftLowerArm",
+"LeftUpperArm",
+"RightHand",
+"LeftHand"
+}
+local PrimaryPart = v1:FindFirstChild(t53[math.random(#t53)]) or v1.PrimaryPart
+
+if PrimaryPart then
+table.insert(t52, {
+v1,
+PrimaryPart
+})
+v1531 = PrimaryPart
+end
+end
+end
+
+if not v1531 then
+return
+end
+
+RERegisterAttack:FireServer(0)
+
+local PlayerScripts = LocalPlayer4:FindFirstChild("PlayerScripts")
+
+if not PlayerScripts then
+return
+end
+
+local LocalScript = PlayerScripts:FindFirstChildOfClass("LocalScript")
+
+while not LocalScript do
+PlayerScripts.ChildAdded:Wait()
+LocalScript = PlayerScripts:FindFirstChildOfClass("LocalScript")
+end
+
+local SendHitsToServer
+
+if getsenv then
+local ok, result = pcall(getsenv, LocalScript)
+
+if ok and result then
+SendHitsToServer = result._G.SendHitsToServer
+end
+end
+
+local ok, result = pcall(function()
+return require(Modules.Flags).COMBAT_REMOTE_THREAD or false
+end)
+
+if ok and result and SendHitsToServer then
+SendHitsToServer(v1531, t52)
+elseif ok and not result then
+RERegisterHit:FireServer(v1531, t52)
+end
+end
+end
+
+CameraShakerR = require(game.ReplicatedStorage.Util.CameraShaker)
+CameraShakerR:Stop()
+
+do
+get_Monster = function()
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+local UpperTorso = child:FindFirstChild("UpperTorso") or child:FindFirstChild("Head")
+
+if child:FindFirstChild("HumanoidRootPart", true) and UpperTorso and (child.Head.Position - LocalPlayer2.Character.HumanoidRootPart.Position).Magnitude <= 50 then
+return true, UpperTorso.Position
+end
+end
+
+for _, child in pairs(workspace.SeaBeasts:GetChildren()) do
+if child:FindFirstChild("HumanoidRootPart") and child:FindFirstChild("Health") and child.Health.Value > 0 then
+return true, child.HumanoidRootPart.Position
+end
+end
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child:FindFirstChild("Health") and child.Health.Value > 0 and child:FindFirstChild("VehicleSeat") then
+return true, child.Engine.Position
+end
+end
+end
+end
+
+do
+Actived = function()
+local Tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+local v1554, v1555 = getconnections(Tool.Activated)
+
+for _, v1 in next, v1554, v1555 do
+if typeof(v1.Function) == "function" then
+getupvalues(v1.Function)
+end
+end
+end
+end
+
+do
+task.spawn(function()
+RunSer.Heartbeat:Connect(function()
+pcall(function()
+if not _G.Seriality then
+return
+end
+
+AttackNoCoolDown()
+
+local Tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool")
+local ToolTip = Tool.ToolTip
+local v1560 = get_Monster()
+
+if ToolTip == "Blox Fruit" and v1560 then
+local LeftClickRemote = Tool:FindFirstChild("LeftClickRemote")
+
+if LeftClickRemote then
+Actived()
+LeftClickRemote:FireServer(Vector3.new(0.01, -500, 0.01), 1, true)
+LeftClickRemote:FireServer(false)
+end
+end
+end)
+end)
+end)
+end
+
+local Players2 = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage4 = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+local LocalPlayer3 = Players2.LocalPlayer
+
+if not LocalPlayer3.Character then
+LocalPlayer3.CharacterAdded:Wait()
+end
+
+local function v1570(p361, p362)
+local _, result = pcall(function()
+return p361:WaitForChild(p362)
+end)
+
+return result
+end
+
+local enemies = v1570(Workspace, "Enemies")
+local characters = v1570(Workspace, "Characters")
+local modules = v1570(ReplicatedStorage4, "Modules")
+local net = v1570(modules, "Net")
+local t54 = {
+Rate = 2e-09,
+Enabled = true,
+IsAlive = function(p363)
+local Humanoid = p363:FindFirstChild("Humanoid")
+
+if Humanoid and Humanoid.Health > 0 then
+return true
+end
+
+return false
+end,
+GetNearbyTargets = function(p364, p365)
+local Position = p364:GetPivot().Position
+local t56 = {}
+local children = p365:GetChildren()
+
+for i = 1, #children do
+local v1582 = children[i]
+local Humanoid = v1582:FindFirstChild("Humanoid")
+local HumanoidRootPart = v1582:FindFirstChild("HumanoidRootPart")
+
+if Humanoid and HumanoidRootPart and Humanoid.Health > 0 and (HumanoidRootPart.Position - Position).Magnitude <= 60 then
+table.insert(t56, v1582)
+end
+end
+
+return t56
+end
+}
+
+local function getTargetParts(p366)
+local t57 = {}
+
+for i = 1, #p366 do
+local v1588 = p366[i]
+local Head = v1588:FindFirstChild("Head") or v1588.PrimaryPart
+
+if Head then
+table.insert(t57, {
+v1588,
+Head
+})
+end
+end
+
+return t57
+end
+
+t54.GetTargetParts = getTargetParts
+t54.GetAllTargets = function(p367)
+local v1590 = t54.GetNearbyTargets(p367, enemies)
+local v1591 = t54.GetNearbyTargets(p367, characters)
+local t58 = {}
+
+for i = 1, #v1590 do
+table.insert(t58, v1590[i])
+end
+
+for i = 1, #v1591 do
+table.insert(t58, v1591[i])
+end
+
+return t58
+end
+t54.ExecuteFastAttack = function()
+local Character = LocalPlayer3.Character
+
+if not Character then
+return
+end
+
+if not Character:FindFirstChildOfClass("Tool") then
+return
+end
+
+local v1596 = t54.GetAllTargets(Character)
+
+if #v1596 < 1 then
+return
+end
+
+local v1597 = t54.GetTargetParts(v1596)
+
+if #v1597 < 1 then
+return
+end
+
+local reRegisterHit = net["RE/RegisterHit"]
+
+net["RE/RegisterAttack"]:FireServer(t54.Rate)
+reRegisterHit:FireServer(v1597[1][2], v1597)
+end
+
+local u1599
+local attribute
+
+local function v1601()
+for _, v1 in ipairs({
+ReplicatedStorage4.Util,
+ReplicatedStorage4.Common,
+ReplicatedStorage4.Remotes,
+ReplicatedStorage4.Assets,
+ReplicatedStorage4.FX
+}) do
+local children = v1:GetChildren()
+
+for _, child in ipairs(children) do
+if child:IsA("RemoteEvent") and child:GetAttribute("Id") then
+u1599 = child
+attribute = child:GetAttribute("Id")
+end
+end
+
+v1.ChildAdded:Connect(function(child)
+if child:IsA("RemoteEvent") and child:GetAttribute("Id") then
+u1599 = child
+attribute = child:GetAttribute("Id")
+end
+end)
+end
+end
+
+v1601()
+
+local t55 = {
+Execute = function()
+local Character = LocalPlayer3.Character
+
+if not Character then
+return
+end
+
+local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart")
+
+if not HumanoidRootPart then
+return
+end
+
+local t59 = {}
+
+local function v1610(p368)
+local children = p368:GetChildren()
+
+for i = 1, #children do
+local v1613 = children[i]
+local Humanoid = v1613:FindFirstChild("Humanoid")
+local HumanoidRootPart2 = v1613:FindFirstChild("HumanoidRootPart")
+
+if Humanoid and HumanoidRootPart2 and Humanoid.Health > 0 and v1613 ~= Character and (HumanoidRootPart2.Position - HumanoidRootPart.Position).Magnitude <= 60 then
+local children2 = v1613:GetChildren()
+
+for _, v1 in ipairs(children2) do
+if v1:IsA("BasePart") then
+table.insert(t59, {
+v1613,
+v1
+})
+end
+end
+end
+end
+end
+
+v1610(enemies)
+v1610(characters)
+
+local Tool = Character:FindFirstChildOfClass("Tool")
+
+if #t59 > 0 and Tool and (Tool:GetAttribute("WeaponType") == "Melee" or Tool:GetAttribute("WeaponType") == "Sword") then
+local response = modules.Net.seed:InvokeServer()
+local reRegisterHit = net["RE/RegisterHit"]
+
+net["RE/RegisterAttack"]:FireServer()
+
+local Head = t59[1][1]:FindFirstChild("Head")
+
+if not Head then
+return
+end
+
+reRegisterHit:FireServer(Head, t59, {})
+
+if u1599 then
+local v1623 = math.floor(Workspace:GetServerTimeNow() / 10 % 10) + 1
+local RegisterHit = string.gsub("RE/RegisterHit", ".", function(p369)
+return string.char(bit32.bxor(string.byte(p369), v1623))
+end)
+local v1625 = bit32.bxor(attribute + 909090, response * 2)
+
+cloneref(u1599):FireServer(RegisterHit, v1625, Head, t59)
+end
+end
+end
+}
+
+local function v1626()
+require(ReplicatedStorage4.Util.CameraShaker):Stop()
+end
+
+do
+local function v1627()
+task.spawn(function()
+while task.wait(t54.Rate) do
+t54.ExecuteFastAttack()
+end
+end)
+RunService.Heartbeat:Connect(function()
+pcall(t55.Execute)
+end)
+end
+
+v1627()
+end
+
+lib:Notify({
+Title = "leakD  Hub X Banana [BloxFruit]",
+Description = "leakD  Hub X Banana [BloxFruit] loaded!",
+Icon = "rbxassetid://5009915795",
+Duration = 5
+})

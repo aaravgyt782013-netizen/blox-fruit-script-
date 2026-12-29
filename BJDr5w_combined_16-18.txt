@@ -1,0 +1,1494 @@
+_tp(v805.HumanoidRootPart.CFrame * CFrame.new(0, 20, 0))
+
+if not _G.CDK or not v805.Parent or v805.Humanoid.Health <= 0 then
+break
+end
+end
+
+if plr.Character:FindFirstChild("Tushita") then
+EquipWeapon("Tushita")
+elseif plr.Backpack:FindFirstChild("Tushita") then
+EquipWeapon("Tushita")
+_tp(v805.HumanoidRootPart.CFrame * CFrame.new(0, 20, 0))
+
+if not _G.CDK or not v805.Parent or v805.Humanoid.Health <= 0 then
+break
+end
+end
+end
+
+_tp(v805.HumanoidRootPart.CFrame * CFrame.new(0, 20, 0))
+until not _G.CDK or not v805.Parent or v805.Humanoid.Health <= 0
+else
+_tp(CFrame.new(-12318.193359375, 601.95184326171875, -6538.662109375))
+wait(0.5)
+_tp(workspace.Map.Turtle.Cursed.BossDoor.CFrame)
+end
+end
+end)
+until not wait(Sec)
+end
+end)
+end
+
+Q = GRP_Quests_Cursed_Dual_Katana:AddToggle("Auto_Yama_CDK", {
+Text = "Auto Yama CDK",
+Default = false,
+Callback = function(p175)
+_G.CDK_YM = p175
+end
+})
+
+do
+spawn(function()
+while wait() do
+pcall(function()
+if _G.CDK_YM then
+if tostring(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "OpenDoor")) ~= "opened" then
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "OpenDoor")
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "OpenDoor", true)
+elseif replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Finished == nil then
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Evil")
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Evil")
+elseif replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Finished == false then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) == -3 then
+QuestYama_1 = true
+QuestYama_2 = false
+QuestYama_3 = false
+
+repeat
+task.wait()
+
+if workspace.Enemies:FindFirstChild("Forest Pirate") then
+if GetConnectionEnemies("Forest Pirate") then
+_tp(workspace.Enemies:FindFirstChild("Forest Pirate").HumanoidRootPart.CFrame)
+end
+else
+_tp(CFrame.new(-13223.521484375, 428.19381713867188, -7766.06787109375))
+end
+until not (tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) ~= 1 and _G.CDK_YM)
+elseif tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) == -4 then
+QuestYama_1 = false
+QuestYama_2 = true
+QuestYama_3 = false
+
+for _, child in pairs(game:GetService("Players").LocalPlayer.QuestHaze:GetChildren()) do
+for k, v1 in pairs(t7) do
+if string.find(k, child.Name) and child.Value > 0 then
+if (v1.Position - Root.Position).Magnitude <= 1000 then
+if workspace.Enemies:FindFirstChild(k) then
+for _, child2 in pairs(workspace.Enemies:GetChildren()) do
+if child2:FindFirstChild("HumanoidRootPart") and child2:FindFirstChild("Humanoid") and child2:FindFirstChild("Humanoid").Health > 0 and child2:FindFirstChild("HazeESP") then
+while true do
+wait()
+t9.Kill(child2, _G.CDK_YM)
+
+if _G.CDK_YM then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) == 2 or not child2:FindFirstChild("HazeESP") or child2.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+end
+end
+
+continue
+end
+end
+
+_tp(v1)
+end
+end
+end
+elseif tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) == -5 then
+QuestYama_1 = false
+QuestYama_2 = false
+QuestYama_3 = true
+
+if workspace.Map:FindFirstChild("HellDimension") and (Root.Position - workspace.Map.HellDimension.Spawn.Position).Magnitude <= 1000 then
+for k in pairs(workspace.Map.HellDimension.Exit:GetChildren()) do
+if tonumber(k) == 2 then
+while true do
+task.wait()
+Root.CFrame = workspace.Map.HellDimension.Exit.CFrame
+
+if _G.CDK_YM then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) == 3 then
+break
+end
+else
+break
+end
+end
+end
+end
+
+EquipWeapon(_G.SelectWeapon)
+
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) ~= 3 then
+while true do
+task.wait()
+
+repeat
+task.wait()
+_tp(workspace.Map.HellDimension.Torch1.Particles.CFrame)
+
+for _, descendant in pairs(workspace.Map.HellDimension:GetDescendants()) do
+if descendant:IsA("ProximityPrompt") then
+fireproximityprompt(descendant)
+end
+end
+until (workspace.Map.HellDimension.Torch1.Particles.Position - Root.Position).Magnitude < 5
+
+wait(2)
+_G.T1Yama = true
+
+if _G.CDK_YM and not _G.T1Yama then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) ~= 3 then
+continue
+end
+end
+
+break
+end
+
+while true do
+task.wait()
+
+repeat
+task.wait()
+_tp(workspace.Map.HellDimension.Torch2.Particles.CFrame)
+
+for _, descendant in pairs(workspace.Map.HellDimension:GetDescendants()) do
+if descendant:IsA("ProximityPrompt") then
+fireproximityprompt(descendant)
+end
+end
+until (workspace.Map.HellDimension.Torch2.Particles.Position - Root.Position).Magnitude < 5
+
+wait(2)
+_G.T2Yama = true
+
+if not (_G.T2Yama or _G.CDK_YM == false) then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) ~= 3 then
+continue
+end
+end
+
+break
+end
+
+while true do
+wait()
+
+repeat
+task.wait()
+_tp(workspace.Map.HellDimension.Torch3.Particles.CFrame)
+
+for _, descendant in pairs(workspace.Map.HellDimension:GetDescendants()) do
+if descendant:IsA("ProximityPrompt") then
+fireproximityprompt(descendant)
+end
+end
+until (workspace.Map.HellDimension.Torch3.Particles.Position - Root.Position).Magnitude < 5
+
+wait(2)
+_G.T3Yama = true
+
+if not (_G.T3Yama or _G.CDK_YM == false) then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) ~= 3 then
+continue
+end
+end
+
+break
+end
+end
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if (child:FindFirstChild("HumanoidRootPart").Position - workspace.Map.HellDimension.Spawn.Position).Magnitude <= 300 then
+if child:FindFirstChild("HumanoidRootPart") and child:FindFirstChild("Humanoid") and child:FindFirstChild("Humanoid").Health > 0 then
+while true do
+task.wait()
+t9.Kill(child, _G.CDK_YM)
+
+if _G.CDK_YM and not (child.Humanoid.Health <= 0) and child.Parent then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) == 3 then
+break
+end
+else
+break
+end
+end
+end
+end
+end
+end
+end
+end
+end
+end)
+end
+end)
+end
+
+do
+spawn(function()
+while wait() do
+pcall(function()
+if _G.CDK_YM then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) == -5 then
+if not workspace.Map:FindFirstChild("HellDimension") or (Root.Position - workspace.Map.HellDimension.Spawn.Position).Magnitude > 1000 then
+local v821 = GetConnectionEnemies("Soul Reaper")
+
+if v821 then
+while true do
+task.wait()
+_tp(v821.HumanoidRootPart.CFrame)
+
+if not (v821.Humanoid.Health <= 0) and _G.CDK_YM and v821.Parent then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Evil) ~= 3 then
+if not workspace.Map:FindFirstChild("HellDimension") or not ((Root.Position - workspace.Map.HellDimension.Spawn.Position).Magnitude <= 1000) then
+continue
+end
+end
+
+break
+end
+
+break
+end
+elseif plr.Backpack:FindFirstChild("Hallow Essence") then
+repeat
+_tp(CFrame.new(-8932.322265625, 146.83154296875, 6062.55078125))
+task.wait()
+until (CFrame.new(-8932.322265625, 146.83154296875, 6062.55078125).Position - Root.Position).Magnitude <= 8
+
+EquipWeapon("Hallow Essence")
+else
+if plr.Character:FindFirstChild("Hallow Essence") then
+repeat
+_tp(CFrame.new(-8932.322265625, 146.83154296875, 6062.55078125))
+task.wait()
+until (CFrame.new(-8932.322265625, 146.83154296875, 6062.55078125).Position - Root.Position).Magnitude <= 8
+
+EquipWeapon("Hallow Essence")
+
+return
+end
+
+local ok4 = not replicated:FindFirstChild("Soul Reaper")
+
+if not ok4 then
+ok4 = not (replicated:FindFirstChild("Soul Reaper").Humanoid.Health > 0)
+end
+
+if ok4 then
+if not (replicated.Remotes.CommF_:InvokeServer("Bones", "Check") < 50) then
+replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+
+return
+end
+
+if workspace.Enemies:FindFirstChild("Soul Reaper") then
+replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+else
+if replicated:FindFirstChild("Soul Reaper") then
+replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+
+return
+end
+
+if workspace.Map:FindFirstChild("HellDimension") then
+replicated.Remotes.CommF_:InvokeServer("Bones", "Buy", 1, 1)
+
+return
+end
+
+local ok = workspace.Enemies:FindFirstChild("Reborn Skeleton")
+
+if not ok then
+ok = workspace.Enemies:FindFirstChild("Living Zombie")
+end
+
+local ok2 = ok
+
+if not ok2 then
+ok2 = workspace.Enemies:FindFirstChild("Domenic Soul")
+end
+
+local ok3 = ok2
+
+if not ok3 then
+ok3 = not not workspace.Enemies:FindFirstChild("Posessed Mummy")
+end
+
+if ok3 then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if (child.Name == "Reborn Skeleton" or child.Name == "Living Zombie" or child.Name == "Demonic Soul" or child.Name == "Posessed Mummy") and child:FindFirstChild("HumanoidRootPart") and child:FindFirstChild("Humanoid") and child:FindFirstChild("Humanoid").Health > 0 then
+while true do
+task.wait()
+t9.Kill(child, _G.CDK_YM)
+
+if _G.CDK_YM then
+if child.Humanoid.Health <= 0 or not child.Parent then
+break
+end
+else
+break
+end
+end
+end
+end
+else
+_tp(CFrame.new(-9515.2255859375, 164.0062255859375, 5785.38330078125))
+end
+end
+else
+_tp(replicated:FindFirstChild("Soul Reaper").HumanoidRootPart.CFrame)
+end
+end
+end
+end
+end
+end)
+end
+end)
+end
+
+Q = GRP_Quests_Cursed_Dual_Katana:AddToggle("Auto_Tushita_CDK", {
+Text = "Auto Tushita CDK",
+Default = false,
+Callback = function(p176)
+_G.CDK_TS = p176
+end
+})
+spawn(function()
+while wait() do
+pcall(function()
+if _G.CDK_TS then
+if tostring(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "OpenDoor")) ~= "opened" then
+wait(0.7)
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "OpenDoor")
+wait(0.3)
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "OpenDoor", true)
+elseif replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Finished == nil then
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "StartTrial", "Good")
+elseif replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Finished == false then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == -3 then
+QuestTushita_1 = true
+QuestTushita_2 = false
+QuestTushita_3 = false
+
+while true do
+wait()
+_tp(CFrame.new(-4602.5107421875, 16.446542739868164, -2880.998046875))
+
+if not ((CFrame.new(-4602.5107421875, 16.446542739868164, -2880.998046875).Position - game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Position).Magnitude <= 3) and _G.CDK_TS then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == 1 then
+break
+end
+else
+break
+end
+end
+
+if (CFrame.new(-4602.5107421875, 16.446542739868164, -2880.998046875).Position - game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+wait(0.7)
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "BoatQuest", workspace.NPCs:FindFirstChild("Luxury Boat Dealer"), "Check")
+wait(0.5)
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "BoatQuest", workspace.NPCs:FindFirstChild("Luxury Boat Dealer"))
+end
+
+wait(1)
+
+while true do
+wait()
+_tp(CFrame.new(4001.185302734375, 10.089399337768555, -2654.86328125))
+
+if not ((CFrame.new(4001.185302734375, 10.089399337768555, -2654.86328125).Position - game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Position).Magnitude <= 3) and _G.CDK_TS then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == 1 then
+break
+end
+else
+break
+end
+end
+
+if (CFrame.new(4001.185302734375, 10.089399337768555, -2654.86328125).Position - game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+wait(0.7)
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "BoatQuest", workspace.NPCs:FindFirstChild("Luxury Boat Dealer"), "Check")
+wait(0.5)
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "BoatQuest", workspace.NPCs:FindFirstChild("Luxury Boat Dealer"))
+end
+
+wait(1)
+
+while true do
+wait()
+_tp(CFrame.new(-9530.763671875, 7.245208740234375, -8375.5087890625))
+
+if not ((CFrame.new(-9530.763671875, 7.245208740234375, -8375.5087890625).Position - game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Position).Magnitude <= 3) and _G.CDK_TS then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == 1 then
+break
+end
+else
+break
+end
+end
+
+if (CFrame.new(-9530.763671875, 7.245208740234375, -8375.5087890625).Position - game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Position).Magnitude <= 10 then
+wait(0.7)
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "BoatQuest", workspace.NPCs:FindFirstChild("Luxury Boat Dealer"), "Check")
+wait(0.5)
+replicated.Remotes.CommF_:InvokeServer("CDKQuest", "BoatQuest", workspace.NPCs:FindFirstChild("Luxury Boat Dealer"))
+end
+
+wait(1)
+elseif tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == -4 then
+QuestTushita_1 = false
+QuestTushita_2 = true
+QuestTushita_3 = false
+
+while true do
+wait()
+_G.AutoRaidCastle = true
+
+if _G.CDK_TS then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == 2 then
+break
+end
+else
+break
+end
+end
+
+_G.AutoRaidCastle = false
+elseif tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == -5 then
+QuestTushita_1 = false
+QuestTushita_2 = false
+QuestTushita_3 = true
+
+if workspace.Enemies:FindFirstChild("Cake Queen") then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child.Name == "Cake Queen" and child:FindFirstChild("Humanoid") and child:FindFirstChild("HumanoidRootPart") and child.Humanoid.Health > 0 then
+while true do
+wait()
+t9.Kill(child, _G.CDK_TS)
+
+if _G.CDK_TS and child.Parent and not (child.Humanoid.Health <= 0) then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == 3 then
+break
+end
+else
+break
+end
+end
+end
+end
+else
+local ok = not replicated:FindFirstChild("Cake Queen")
+
+if not ok then
+ok = not (replicated:FindFirstChild("Cake Queen").Humanoid.Health > 0)
+end
+
+if ok then
+if (game.Players.LocalPlayer.Character.HumanoidRootPart.Position - workspace.Map.HeavenlyDimension.Spawn.Position).Magnitude <= 1000 then
+for k in pairs(workspace.Map.HeavenlyDimension.Exit:GetChildren()) do
+Ex = k
+end
+
+if Ex == 2 then
+while true do
+wait()
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = workspace.Map.HeavenlyDimension.Exit.CFrame
+
+if _G.CDK_TS then
+if tonumber(replicated.Remotes.CommF_:InvokeServer("CDKQuest", "Progress").Good) == 3 then
+break
+end
+else
+break
+end
+end
+end
+
+repeat
+wait()
+
+repeat
+wait()
+_tp(CFrame.new(-22529.6171875, 5275.77392578125, 3873.5712890625))
+
+for _, descendant in pairs(workspace.Map.HeavenlyDimension:GetDescendants()) do
+if descendant:IsA("ProximityPrompt") then
+fireproximityprompt(descendant)
+end
+end
+until (CFrame.new(-22529.6171875, 5275.77392578125, 3873.5712890625).Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude < 5
+
+wait(2)
+_G.DoneT1 = true
+until not _G.CDK_TS or _G.DoneT1
+
+repeat
+wait()
+
+repeat
+wait()
+_tp(CFrame.new(-22637.291015625, 5281.365234375, 3749.28857421875))
+
+for _, descendant in pairs(workspace.Map.HeavenlyDimension:GetDescendants()) do
+if descendant:IsA("ProximityPrompt") then
+fireproximityprompt(descendant)
+end
+end
+until (CFrame.new(-22637.291015625, 5281.365234375, 3749.28857421875).Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude < 5
+
+wait(2)
+_G.DoneT2 = true
+until _G.DoneT2 or _G.CDK_TS == false
+
+repeat
+wait()
+
+repeat
+task.wait()
+_tp(CFrame.new(-22791.14453125, 5277.16552734375, 3764.570068359375))
+
+for _, descendant in pairs(workspace.Map.HeavenlyDimension:GetDescendants()) do
+if descendant:IsA("ProximityPrompt") then
+fireproximityprompt(descendant)
+end
+end
+until (CFrame.new(-22791.14453125, 5277.16552734375, 3764.570068359375).Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude < 5
+
+wait(2)
+_G.DoneT3 = true
+until _G.DoneT3 or _G.CDK_TS == false
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if (child:FindFirstChild("HumanoidRootPart").Position - CFrame.new(-22695.7012, 5270.93652, 3814.42847, 0.11794927, 3.32185834e-08, 0.99301964, -8.73070718e-08, 1, -2.30819008e-08, -0.99301964, -8.3975138e-08, 0.11794927).Position).Magnitude <= 300 and child:FindFirstChild("HumanoidRootPart") and child:FindFirstChild("Humanoid") and child:FindFirstChild("Humanoid").Health > 0 then
+while true do
+wait()
+t9.Kill(child, _G.CDK_TS)
+
+if _G.CDK_TS then
+if child.Humanoid.Health <= 0 or not child.Parent then
+break
+end
+else
+break
+end
+end
+end
+end
+end
+else
+_tp(replicated:FindFirstChild("Cake Queen").HumanoidRootPart.CFrame * CFrame.new(0, 30, 0))
+end
+end
+end
+end
+end
+end)
+end
+end)
+GRP_Quests_True_Triple_Katana_Sword = t15.Quests:AddLeftGroupbox("True Triple Katana Sword")
+
+do
+GRP_Quests_True_Triple_Katana_Sword:AddButton({
+Text = "Buy Legendary Sword",
+Func = function()
+for i = 1, 3 do
+replicated.Remotes.CommF_:InvokeServer("LegendarySwordDealer", tostring(i))
+task.wait(0.3)
+end
+end
+})
+end
+
+do
+GRP_Quests_True_Triple_Katana_Sword:AddButton({
+Text = "Buy True Triple Katana Sword",
+Func = function()
+replicated.Remotes.CommF_:InvokeServer("MysteriousMan", "2")
+end
+})
+end
+
+do
+Q = GRP_Quests_True_Triple_Katana_Sword:AddToggle("Tween_to_Legendary_Sword_Dealer", {
+Text = "Tween to Legendary Sword Dealer",
+Default = false,
+Callback = function(p177)
+_G.Tp_LgS = p177
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+if _G.Tp_LgS then
+pcall(function()
+for _, child in pairs(replicated.NPCs:GetChildren()) do
+if child.Name == "Legendary Sword Dealer " then
+_tp(child.HumanoidRootPart.CFrame)
+end
+end
+end)
+end
+end
+end)
+GRP_Quests_Pole_God_Enal_s = t15.Quests:AddLeftGroupbox("Pole / God Enal's")
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Pole_V1", {
+Text = "Auto Pole V1",
+Default = false,
+Callback = function(p178)
+_G.AutoPole = p178
+end
+})
+spawn(function()
+while wait(Sec) do
+if _G.AutoPole then
+pcall(function()
+local v843 = GetConnectionEnemies("Thunder God")
+
+if v843 then
+while true do
+task.wait()
+t9.Kill(v843, _G.AutoPole)
+
+if _G.AutoPole then
+if not v843.Parent or v843.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+_tp(CFrame.new(-7994.984375, 5761.025390625, -2088.6479492188))
+end
+end)
+end
+end
+end)
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Pole_V2_[Beta]", {
+Text = "Auto Pole V2 [Beta]",
+Default = false,
+Callback = function(p179)
+_G.AutoPoleV2 = p179
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.AutoPoleV2 then
+if not GetBP("Pole (1st Form)") then
+replicated.Remotes.CommF_:InvokeServer("LoadItem", "Pole (1st Form)")
+end
+
+if not GetBP("Pole (2nd Form)") then
+replicated.Remotes.CommF_:InvokeServer("LoadItem", "Pole (2nd Form)")
+end
+
+if GetBP("Pole (1st Form)") and GetBP("Pole (1st Form)").Level.Value <= 179 then
+_G.Level = true
+elseif GetBP("Pole (1st Form)") and GetBP("Pole (1st Form)").Level.Value >= 180 then
+_G.Level = false
+end
+
+if not GetBP("Rumble Fruit") then
+return
+end
+
+local ok2 = not GetBP("Rumble Fruit").AwakenedMoves:FindFirstChild("Z")
+
+if not ok2 then
+ok2 = not GetBP("Rumble Fruit").AwakenedMoves:FindFirstChild("X")
+end
+
+local ok3 = ok2
+
+if not ok3 then
+ok3 = not GetBP("Rumble Fruit").AwakenedMoves:FindFirstChild("C")
+end
+
+local ok4 = ok3
+
+if not ok4 then
+ok4 = not GetBP("Rumble Fruit").AwakenedMoves:FindFirstChild("V")
+end
+
+local ok5 = ok4
+
+if not ok5 then
+ok5 = not GetBP("Rumble Fruit").AwakenedMoves:FindFirstChild("F")
+end
+
+if ok5 then
+local ok = replicated.Remotes.CommF_:InvokeServer("Awakener", "Check") == nil
+
+if not ok then
+ok = replicated.Remotes.CommF_:InvokeServer("Awakener", "Check") == 0
+end
+
+if ok then
+_G.SelectChip = "Rumble"
+
+local response = replicated.Remotes.CommF_:InvokeServer("RaidsNpc", "Select", _G.SelectChip)
+
+if response then
+response:Stop()
+end
+
+_G.Raiding = true
+_G.Auto_Awakener = true
+end
+else
+_G.SelectChip = nil
+_G.Raiding = false
+_G.Auto_Awakener = false
+
+if plr.Data.Fragments.Value >= 5000 then
+replicated.Remotes.CommF_:InvokeServer("Thunder God", "Talk")
+wait(Sec)
+replicated.Remotes.CommF_:InvokeServer("Thunder God", "Sure")
+end
+end
+end
+end)
+end
+end)
+end
+
+GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Saw_Sword", {
+Text = "Auto Saw Sword",
+Default = false,
+Callback = function(p180)
+_G.AutoSaw = p180
+end
+})
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if _G.AutoSaw then
+local v850 = GetConnectionEnemies("The Saw")
+
+if v850 then
+while true do
+task.wait()
+t9.Kill(v850, _G.AutoSaw)
+
+if _G.AutoSaw == false then
+break
+elseif v850.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(-784.89715576172, 72.427383422852, 1603.5822753906))
+end
+end
+end)
+end
+end)
+
+do
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Saber_Sword", {
+Text = "Auto Saber Sword",
+Default = false,
+Callback = function(p181)
+_G.AutoSaber = p181
+end
+})
+end
+
+spawn(function()
+while wait(0.2) do
+pcall(function()
+if _G.AutoSaber and plr.Data.Level.Value >= 200 then
+if not plr.Backpack:FindFirstChild("Saber") then
+if not plr.Character:FindFirstChild("Saber") then
+if workspace.Map.Jungle.Final.Part.Transparency ~= 0 then
+local ok2 = workspace.Enemies:FindFirstChild("Saber Expert")
+
+if not ok2 then
+ok2 = not not replicated:FindFirstChild("Saber Expert")
+end
+
+if ok2 then
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child.Name == "Saber Expert" and t9.Alive(child) then
+while true do
+task.wait()
+t9.Kill(child, _G.AutoSaber)
+
+if child.Humanoid.Health <= 0 then
+break
+elseif _G.AutoSaber == false then
+break
+end
+end
+
+if child.Humanoid.Health <= 0 then
+replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "PlaceRelic")
+end
+end
+end
+else
+_tp(CFrame.new(-1401.85046, 29.9773273, 8.81916237, 0.85820812, 8.76083845e-08, 0.513301849, -8.55007443e-08, 1, -2.77243419e-08, -0.513301849, -2.00944328e-08, 0.85820812))
+end
+elseif workspace.Map.Jungle.QuestPlates.Door.Transparency == 0 then
+if (CFrame.new(-1612.55884, 36.9774132, 148.719543, 0.37091279, 3.0717151e-09, -0.928667724, 3.97099491e-08, 1, 1.91679348e-08, 0.928667724, -4.39869794e-08, 0.37091279).Position - plr.Character.HumanoidRootPart.Position).Magnitude <= 100 then
+_tp(plr.Character.HumanoidRootPart.CFrame)
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Jungle.QuestPlates.Plate1.Button.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Jungle.QuestPlates.Plate2.Button.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Jungle.QuestPlates.Plate3.Button.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Jungle.QuestPlates.Plate4.Button.CFrame
+wait(0.5)
+plr.Character.HumanoidRootPart.CFrame = workspace.Map.Jungle.QuestPlates.Plate5.Button.CFrame
+wait(0.5)
+else
+_tp(CFrame.new(-1612.55884, 36.9774132, 148.719543, 0.37091279, 3.0717151e-09, -0.928667724, 3.97099491e-08, 1, 1.91679348e-08, 0.928667724, -4.39869794e-08, 0.37091279))
+end
+elseif workspace.Map.Desert.Burn.Part.Transparency == 0 then
+if plr.Backpack:FindFirstChild("Torch") then
+EquipWeapon("Torch")
+firetouchinterest(plr.Character.Torch.Handle, workspace.Map.Desert.Burn.Fire, 0)
+firetouchinterest(plr.Character.Torch.Handle, workspace.Map.Desert.Burn.Fire, 1)
+_tp(CFrame.new(1114.61475, 5.04679728, 4350.22803, -0.648466587, -1.28799094e-09, 0.761243105, -5.70652914e-10, 1, 1.20584542e-09, -0.761243105, 3.47544882e-10, -0.648466587))
+else
+if plr.Character:FindFirstChild("Torch") then
+EquipWeapon("Torch")
+firetouchinterest(plr.Character.Torch.Handle, workspace.Map.Desert.Burn.Fire, 0)
+firetouchinterest(plr.Character.Torch.Handle, workspace.Map.Desert.Burn.Fire, 1)
+_tp(CFrame.new(1114.61475, 5.04679728, 4350.22803, -0.648466587, -1.28799094e-09, 0.761243105, -5.70652914e-10, 1, 1.20584542e-09, -0.761243105, 3.47544882e-10, -0.648466587))
+
+return
+end
+
+_tp(CFrame.new(-1610.00757, 11.5049858, 164.001587, 0.984807551, -0.167722285, -0.0449818149, 0.17364943, 0.951244235, 0.254912198, 3.42372805e-05, -0.258850515, 0.965917408))
+end
+elseif replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "SickMan") ~= 0 then
+replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "GetCup")
+wait(0.5)
+EquipWeapon("Cup")
+wait(0.5)
+replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "FillCup", plr.Character.Cup)
+wait(Sec)
+replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "SickMan")
+elseif replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "RichSon") == nil then
+replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "RichSon")
+elseif replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "RichSon") == 0 then
+local ok = workspace.Enemies:FindFirstChild("Mob Leader")
+
+if not ok then
+ok = not not replicated:FindFirstChild("Mob Leader")
+end
+
+if ok then
+_tp(CFrame.new(-2967.59521, -4.91089821, 5328.70703, 0.342208564, -0.0227849055, 0.939347804, 0.0251603816, 0.999569714, 0.0150796166, -0.939287126, 0.0184739735, 0.342634559))
+
+for _, child in pairs(workspace.Enemies:GetChildren()) do
+if child.Name == "Mob Leader" and t9.Alive(child) then
+while true do
+task.wait()
+t9.Kill(child, _G.AutoSaber)
+
+if child.Humanoid.Health <= 0 then
+break
+elseif _G.AutoSaber == false then
+break
+end
+end
+end
+end
+end
+elseif replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "RichSon") == 1 then
+replicated.Remotes.CommF_:InvokeServer("ProQuestProgress", "RichSon")
+EquipWeapon("Relic")
+_tp(CFrame.new(-1404.91504, 29.9773273, 3.80598116, 0.876514494, 5.66906877e-09, 0.481375456, 2.53851997e-08, 1, -5.79995607e-08, -0.481375456, 6.30572643e-08, 0.876514494))
+end
+end
+end
+end
+end)
+end
+end)
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Cybrog", {
+Text = "Auto Cybrog",
+Default = false,
+Callback = function(p182)
+_G.AutoColShad = p182
+end
+})
+
+do
+spawn(function()
+while wait(0.2) do
+if _G.AutoColShad then
+pcall(function()
+local Cyborg = GetConnectionEnemies("Cyborg")
+
+if Cyborg then
+while true do
+task.wait()
+t9.Kill(Cyborg, _G.AutoColShad)
+
+if _G.AutoColShad == false then
+break
+elseif not Cyborg.Parent or Cyborg.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(6094.0249023438, 73.770050048828, 3825.7348632813))
+end
+end)
+end
+end
+end)
+end
+
+do
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Usoap's_Hat", {
+Text = "Auto Usoap's Hat",
+Default = false,
+Callback = function(p183)
+_G.AutoGetUsoap = p183
+end
+})
+end
+
+do
+spawn(function()
+while task.wait(Sec) do
+pcall(function()
+if _G.AutoGetUsoap then
+for _, child in pairs(workspace.Characters:GetChildren()) do
+if child.Name ~= plr.Name and child.Humanoid.Health > 0 and child:FindFirstChild("HumanoidRootPart") and child.Parent and (Root.Position - child.HumanoidRootPart.Position).Magnitude <= 230 then
+while true do
+task.wait()
+EquipWeapon(_G.SelectWeapon)
+_tp(child.HumanoidRootPart.CFrame * CFrame.new(1, 1, 2))
+
+if _G.AutoGetUsoap == false then
+break
+elseif child.Humanoid.Health <= 0 or not child.Parent or not child:FindFirstChild("HumanoidRootPart") or not child:FindFirstChild("Humanoid") then
+break
+end
+end
+end
+end
+end
+end)
+end
+end)
+end
+
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Bisento_V2", {
+Text = "Auto Bisento V2",
+Default = false,
+Callback = function(p184)
+_G.Greybeard = p184
+end
+})
+
+do
+spawn(function()
+while wait(Sec) do
+if _G.Greybeard then
+pcall(function()
+if GetWP("Bisento") then
+if GetWP("Bisento") then
+replicated.Remotes.CommF_:InvokeServer("LoadItem", "Bisento")
+
+local Greybeard = GetConnectionEnemies("Greybeard")
+
+if Greybeard then
+while true do
+wait()
+t9.Kill(Greybeard, _G.Greybeard)
+
+if _G.Greybeard == false then
+break
+elseif not Greybeard.Parent or Greybeard.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(-5023.38330078125, 28.652032852172852, 4332.3818359375))
+end
+end
+else
+replicated.Remotes.CommF_:InvokeServer("BuyItem", "Bisento")
+end
+end)
+end
+end
+end)
+end
+
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Warden_Sword", {
+Text = "Auto Warden Sword",
+Default = false,
+Callback = function(p185)
+_G.WardenBoss = p185
+end
+})
+
+do
+spawn(function()
+while wait(0.1) do
+if _G.WardenBoss then
+pcall(function()
+local v861 = GetConnectionEnemies("Chief Warden")
+
+if v861 then
+while true do
+wait()
+t9.Kill(v861, _G.WardenBoss)
+
+if _G.WardenBoss == false then
+break
+elseif not v861.Parent or v861.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(5206.92578, 0.997753382, 814.976746, 0.342041343, -0.00062915677, 0.939684749, 0.00191645394, 0.999998152, -2.80422337e-05, -0.939682961, 0.00181045406, 0.342041939))
+end
+end)
+end
+end
+end)
+end
+
+do
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Marine_Coat", {
+Text = "Auto Marine Coat",
+Default = false,
+Callback = function(p186)
+_G.MarinesCoat = p186
+end
+})
+end
+
+do
+spawn(function()
+while wait(0.1) do
+if _G.MarinesCoat then
+pcall(function()
+local v862 = GetConnectionEnemies("Vice Admiral")
+
+if v862 then
+while true do
+wait()
+t9.Kill(v862, _G.MarinesCoat)
+
+if _G.MarinesCoat == false then
+break
+elseif not v862.Parent or v862.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(-5006.5454101563, 88.032081604004, 4353.162109375))
+end
+end)
+end
+end
+end)
+end
+
+Q = GRP_Quests_Pole_God_Enal_s:AddToggle("Auto_Swan_Coat", {
+Text = "Auto Swan Coat",
+Default = false,
+Callback = function(p187)
+_G.SwanCoat = p187
+end
+})
+
+do
+spawn(function()
+while wait(0.1) do
+if _G.SwanCoat then
+pcall(function()
+local Swan = GetConnectionEnemies("Swan")
+
+if Swan then
+while true do
+wait()
+t9.Kill(Swan, _G.SwanCoat)
+
+if _G.SwanCoat == false then
+break
+elseif not Swan.Parent or Swan.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(5325.09619, 7.03906584, 719.570679, -0.309060812, 0, 0.951042235, 0, 1, 0, -0.951042235, 0, -0.309060812))
+end
+end)
+end
+end
+end)
+end
+
+GRP_Quests_Rengoku_Sword = t15.Quests:AddLeftGroupbox("Rengoku Sword")
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Rengoku_Sword", {
+Text = "Auto Rengoku Sword",
+Default = false,
+Callback = function(p188)
+_G.IceBossRen = p188
+end
+})
+
+do
+spawn(function()
+pcall(function()
+while wait(0.1) do
+if _G.IceBossRen then
+local v864 = GetConnectionEnemies("Awakened Ice Admiral")
+
+if v864 then
+while true do
+task.wait()
+t9.Kill(v864, _G.IceBossRen)
+
+if _G.IceBossRen == false then
+break
+elseif not v864.Parent or v864.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(5668.9780273438, 28.519989013672, -6483.3520507813))
+end
+end
+end
+end)
+end)
+end
+
+do
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Key_Rengoku", {
+Text = "Auto Key Rengoku",
+Default = false,
+Callback = function(p189)
+_G.KeysRen = p189
+end
+})
+end
+
+spawn(function()
+while wait(0.1) do
+pcall(function()
+if _G.KeysRen then
+if plr.Backpack:FindFirstChild(t1[3]) then
+EquipWeapon(t1[3])
+wait(0.1)
+_tp(CFrame.new(6571.1201171875, 299.23028564453, -6967.841796875))
+else
+if plr.Character:FindFirstChild(t1[3]) then
+EquipWeapon(t1[3])
+wait(0.1)
+_tp(CFrame.new(6571.1201171875, 299.23028564453, -6967.841796875))
+
+return
+end
+
+local v865 = GetConnectionEnemies(t1)
+
+if v865 then
+while true do
+task.wait()
+t9.Kill(v865, _G.KeysRen)
+
+if plr.Backpack:FindFirstChild(t1[3]) then
+break
+elseif _G.KeysRen == false or not v865.Parent or v865.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(5439.716796875, 84.420944213867, -6715.1635742188))
+end
+end
+end
+end)
+end
+end)
+
+do
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Dragon_Trident", {
+Text = "Auto Dragon Trident",
+Default = false,
+Callback = function(p190)
+_G.AutoTridentW2 = p190
+end
+})
+end
+
+spawn(function()
+while wait(0.1) do
+pcall(function()
+if _G.AutoTridentW2 then
+local v866 = GetConnectionEnemies("Tide Keeper")
+
+if v866 then
+while true do
+task.wait()
+t9.Kill(v866, _G.AutoTridentW2)
+
+if _G.AutoTridentW2 == false then
+break
+elseif not v866.Parent or v866.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(-3795.6423339844, 105.88877105713, -11421.307617188))
+end
+end
+end)
+end
+end)
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Long_Sword", {
+Text = "Auto Long Sword",
+Default = false,
+Callback = function(p191)
+_G.LongsWord = p191
+end
+})
+spawn(function()
+while wait(0.1) do
+pcall(function()
+if _G.LongsWord then
+local Diamond = GetConnectionEnemies("Diamond")
+
+if Diamond then
+while true do
+task.wait()
+t9.Kill(Diamond, _G.LongsWord)
+
+if _G.LongsWord == false then
+break
+elseif not Diamond.Parent or Diamond.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(-1576.7166748047, 198.59265136719, 13.724286079407))
+end
+end
+end)
+end
+end)
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Black_Spikey", {
+Text = "Auto Black Spikey",
+Default = false,
+Callback = function(p192)
+_G.BlackSpikey = p192
+end
+})
+spawn(function()
+while wait(0.1) do
+if _G.BlackSpikey then
+pcall(function()
+local Jeremy = GetConnectionEnemies("Jeremy")
+
+if Jeremy then
+while true do
+wait()
+t9.Kill(Jeremy, _G.BlackSpikey)
+
+if _G.BlackSpikey == false then
+break
+elseif not Jeremy.Parent or Jeremy.Humanoid.Health <= 0 then
+break
+end
+end
+else
+_tp(CFrame.new(2006.9261474609, 448.95666503906, 853.98284912109))
+end
+end)
+end
+end
+end)
+
+do
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Dark_Blade_V3", {
+Text = "Auto Dark Blade V3",
+Default = false,
+Callback = function(p193)
+_G.DarkBladev3 = p193
+end
+})
+end
+
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.DarkBladev3 and World2 then
+if not GetBP("Dark Blade") then
+replicated.Remotes.CommF_:InvokeServer("LoadItem", "Dark Blade")
+end
+
+if not (GetBP("Fist of Darkness") > 1) then
+_G.AutoFarmChest = true
+elseif not workspace.Enemies:FindFirstChild("Darkbeard") then
+_tp(CFrame.new(3677.08203125, 62.751937866211, -3144.8332519531))
+elseif GetConnectionEnemies("Darkbeard") then
+if GetBP("Fist of Darkness") >= 1 then
+while true do
+wait()
+_tp(CFrame.new(-5719.36376953125, 48.505905151367188, -782.9759521484375))
+
+if _G.DarkBladev3 then
+if Root.Position == CFrame.new(-5719.36376953125, 48.505905151367188, -782.9759521484375).Position then
+break
+end
+else
+break
+end
+end
+
+fireclickdetector(workspace.Map.GraveIsland.Mountain.Rocks.Button.ClickDetector)
+end
+end
+end
+end)
+end
+end)
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Midnight_Blade", {
+Text = "Auto Midnight Blade",
+Default = false,
+Callback = function(p194)
+_G.AutoEcBoss = p194
+end
+})
+spawn(function()
+while wait(Sec) do
+pcall(function()
+if _G.AutoEcBoss then
+if GetM("Ectoplasm") >= 99 then
+replicated.Remotes.CommF_:InvokeServer("Ectoplasm", "Buy", 3)
+elseif GetM("Ectoplasm") <= 99 then
+local v869 = GetConnectionEnemies("Cursed Captain")
+
+if v869 then
+while true do
+wait()
+t9.Kill(v869, _G.AutoEcBoss)
+
+if _G.AutoEcBoss then
+if not v869.Parent or v869.Humanoid.Health <= 0 then
+break
+end
+else
+break
+end
+end
+else
+replicated.Remotes.CommF_:InvokeServer("requestEntrance", Vector3.new(923.21252441406, 126.9760055542, 32852.83203125))
+wait(0.5)
+_tp(CFrame.new(916.928589, 181.092773, 33422))
+end
+end
+end
+end)
+end
+end)
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Darkbeard", {
+Text = "Auto Darkbeard",
+Default = false,
+Callback = function(p195)
+_G.Auto_Def_DarkCoat = p195
+end
+})
+
+do
+spawn(function()
+while wait(0.1) do
+if _G.Auto_Def_DarkCoat then
+pcall(function()
+local ok = not GetBP("Fist of Darkness")
+
+if not ok then
+ok = workspace.Enemies:FindFirstChild("Darkbeard")
+end
+
+if not ok then
+_tp(CFrame.new(3677.08203125, 62.751937866211, -3144.8332519531))
+elseif GetConnectionEnemies("Darkbeard") then
+local Darkbeard = GetConnectionEnemies("Darkbeard")
+
+if Darkbeard then
+while true do
+wait()
+t9.Kill(Darkbeard, _G.Auto_Def_DarkCoat)
+
+if _G.Auto_Def_DarkCoat == false then
+break
+elseif not Darkbeard.Parent or Darkbeard.Humanoid.Helath <= 0 then
+break
+end
+end
+end
+elseif not (GetBP("Fist of Darkness") or GetConnectionEnemies("Darkbeard")) then
+while true do
+wait(0.1)
+_G.AutoFarmChest = true
+
+if _G.Auto_Def_DarkCoat then
+if GetBP("Fist of Darkness") or GetConnectionEnemies("Darkbeard") then
+break
+end
+else
+break
+end
+end
+
+_G.AutoFarmChest = false
+end
+end)
+end
+end
+end)
+end
+
+do
+Q = GRP_Quests_Rengoku_Sword:AddToggle("Auto_Unlocked_DonSwan", {
+Text = "Auto Unlocked DonSwan",
+Default = false,
+Callback = function(p196)
+_G.Auto_DonAcces = p196
+end
+})
+end
+
+spawn(function()
+while wait(0.1) do
+if _G.Auto_DonAcces then
+pcall(function()
+if replicated.Remotes.CommF_:InvokeServer("GetUnlockables").FlamingoAccess == nil and plr.Data.Level.Value >= 1500 then
+FruitPrice = {}
+FruitStore = {}
+
+local next_ = next
+local response, v874 = replicated:WaitForChild("Remotes").CommF_:InvokeServer("GetFruits")
+
+for _, v1 in next_, response, v874 do
